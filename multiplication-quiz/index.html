@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مغامرة الضرب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرِح ومشجّع لطفل في الصف الثالث، بلا عقاب
+   IDEA: دفتر تمارين ملوّن تقوده بومة معلّمة تحتفل وتشرح
+   PICTURE: البومة "بومي" + رسوم متحركة للمجموعات والشبكات والقفز
+   COLOUR and TYPE: فيروزي عريض، أصفر شمسي، مرجاني؛ Baloo Bhaijaan 2
+   LAYOUT: عمود واحد للجوال، بطاقة سؤال كبيرة، لوحة تصحيح تنزلق تحتها */
+:root{color-scheme:light dark;--bg:light-dark(#17b3a4,#0b302d);--card:light-dark(#fff,#143c39);--ink:light-dark(#1d2433,#eef7f5);--soft:light-dark(#eefaf8,#1b4945);--line:light-dark(#d6efeb,#2a5a55);--sun:#ffd23f;--coral:#ff6b6b;--ok:#1fbf5f;--no:#ef4444;--blue:#2f6fed}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ctext x='12' y='40' font-size='30' fill='%23ffffff' fill-opacity='.12' font-family='Arial'%3E%C3%97%3C/text%3E%3Ctext x='56' y='82' font-size='22' fill='%23ffffff' fill-opacity='.09' font-family='Arial'%3E%2B%3C/text%3E%3C/svg%3E");color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.pop{animation:pop .45s var(--d,0s) both cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.4) translateY(10px)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:12px}
+.top h1{font-size:22px;margin:0;flex:1;line-height:1.2}
+.chip{background:rgba(0,0,0,.18);border-radius:99px;padding:6px 14px;font-weight:800;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.18);font-size:20px;color:#fff}
+</style>
+<header class="top">
+  <h1>مغامرة الضرب ✖️</h1>
+  <span class="chip" id="starChip">⭐ ٠</span>
+  <button class="ib" id="sndBtn" aria-label="الصوت">🔊</button>
+</header>
+
+<style>
+.card{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 10px 0 rgba(0,0,0,.12),0 20px 40px rgba(0,0,0,.12);position:relative}
+.hero{text-align:center}
+.owl{width:150px;height:auto;display:block;margin:0 auto}
+.owl .lid{transform-box:fill-box;transform-origin:center top;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.owl.happy{animation:jump .6s 2}
+.owl.sad{animation:tilt 1.2s}
+@keyframes jump{50%{transform:translateY(-22px) rotate(4deg)}}
+@keyframes tilt{30%,70%{transform:rotate(-9deg)}}
+.hz{display:flex;justify-content:center;gap:8px;font-size:clamp(40px,12vw,64px);font-weight:800;direction:rtl}
+.hz span{background:var(--sun);color:#3a2a00;border-radius:18px;padding:0 14px;box-shadow:0 6px 0 #c9a100;animation:bob 2.4s infinite}
+.hz span:nth-child(2n){background:var(--coral);color:#fff;box-shadow:0 6px 0 #c94848}
+.hz span:nth-child(2){animation-delay:.2s}.hz span:nth-child(3){animation-delay:.4s}.hz span:nth-child(4){animation-delay:.6s}.hz span:nth-child(5){animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.em{font-size:56px;line-height:1;flex:none}.em.happy{animation:jump .6s 2}.em.sad{animation:tilt 1.2s}
+.hero h2{font-size:clamp(30px,8vw,44px);line-height:1.1;margin:6px 0 4px;text-wrap:balance}
+.hero p{margin:0 0 16px;opacity:.8}
+.name{width:100%;font:inherit;font-size:18px;padding:12px 16px;border-radius:18px;border:3px solid var(--line);background:var(--soft);color:var(--ink);text-align:center;margin-bottom:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.big{border-radius:22px;padding:14px 16px;font-weight:800;font-size:19px;background:var(--sun);color:#3a2a00;box-shadow:0 6px 0 #c9a100;transition:transform .1s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c9a100}
+.big small{display:block;font-weight:500;font-size:14px;opacity:.75}
+.big.b2{background:var(--coral);color:#fff;box-shadow:0 6px 0 #c94848}
+.big.b3{background:var(--blue);color:#fff;box-shadow:0 6px 0 #1c4bb0}
+.go1{width:100%;font-size:26px;padding:18px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.best{margin-top:14px;font-size:15px;opacity:.75}
+.how{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.how span{background:var(--soft);border-radius:99px;padding:4px 12px;font-size:14px}
+</style>
+<section id="start" class="card hero">
+  <div class="hz"><span>٣</span><span>×</span><span>٤</span><span>=</span><span>١٢</span></div>
+  <h2>أهلًا يا بطل!</h2>
+  <p>اختبار الضرب للصف الثالث. إذا أخطأت لا تقلق، سنشرح لك الحل بالرسوم المتحركة.</p>
+  <button class="big b2 go1" id="go">▶️ ابدأ الاختبار</button>
+  <div class="how"><span>اختيار من متعدد</span><span>صح أو خطأ</span><span>اكتب الناتج</span><span>تصحيح بالرسم</span></div>
+  <p class="best" id="best"></p>
+</section>
+
+<style>
+.track{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:0 0 12px}
+.track i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s}
+.track i.now{background:#fff;transform:scale(1.35);box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+.track i.ok{background:var(--sun)}.track i.no{background:var(--coral)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.qn{background:var(--soft);border-radius:99px;padding:3px 14px;font-weight:800;font-size:15px}
+.tag{font-size:14px;opacity:.7;flex:1}
+.say{width:44px;height:44px;border-radius:50%;background:var(--soft);font-size:20px}
+.qt{font-size:clamp(21px,5.4vw,27px);font-weight:800;line-height:1.4;margin:6px 0 12px;text-wrap:pretty}
+.pic{display:flex;justify-content:center;margin:4px 0 14px}
+.gr{display:grid;gap:4px;--cs:26px;grid-auto-rows:var(--cs)}
+.cell{display:block;width:var(--cs);height:var(--cs);background:#7fd3ff;border:2px solid #2f8fd8;border-radius:5px}
+.cell.r{border-radius:50%;background:var(--sun);border-color:#e2a900}
+.emo{font-size:34px;line-height:1.25;text-align:center;letter-spacing:4px}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.op{border-radius:20px;padding:14px 8px;font-size:22px;font-weight:800;background:var(--soft);border:3px solid var(--line);box-shadow:0 5px 0 var(--line);transition:transform .1s,background .2s;min-height:64px;white-space:nowrap}
+.op:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.op.good{background:var(--ok);border-color:#14974a;color:#fff;box-shadow:0 5px 0 #14974a;animation:pop .4s both}
+.op.bad{background:var(--no);border-color:#b52a2a;color:#fff;box-shadow:0 5px 0 #b52a2a;animation:shake .5s}
+.op:disabled{cursor:default}
+.op.dim{opacity:.45}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.tf .op{font-size:26px}
+.disp{grid-column:1/-1;text-align:center;font-size:40px;font-weight:800;min-height:70px;border-radius:20px;background:var(--soft);border:3px dashed var(--line);display:flex;align-items:center;justify-content:center}
+.disp.bad{border-color:var(--no);color:var(--no);animation:shake .5s}.disp.good{border-color:var(--ok);color:var(--ok)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;grid-column:1/-1}
+.pad .op{font-size:24px;min-height:56px;padding:8px}
+.pad .go{background:var(--blue);color:#fff;border-color:#1c4bb0;box-shadow:0 5px 0 #1c4bb0}
+</style>
+<section id="quiz" hidden>
+  <div class="track" id="track"></div>
+  <div class="card" id="qcard">
+    <div class="qhead"><span class="qn" id="qn"></span><span class="tag" id="tag"></span><button class="say" id="say" aria-label="اقرأ السؤال">🔈</button></div>
+    <div class="qt" id="qt"></div>
+    <div class="pic" id="pic"></div>
+    <div class="ans" id="ans"></div>
+  </div>
+
+<style>
+.fb{margin-top:16px}
+.fb .card{border:4px solid var(--ok)}
+.fb .card.wr{border-color:var(--coral)}
+.fbh{display:flex;align-items:center;gap:12px}
+.fbh svg{width:74px;flex:none}
+.fbh h3{margin:0;font-size:24px;line-height:1.2}
+.fbh p{margin:0;font-size:15px;opacity:.8}
+.cmpline{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.cmpline span{border-radius:14px;padding:4px 12px;font-weight:800}
+.cmpline .x{background:#ffe3e3;color:#b52a2a}.cmpline .v{background:#dcf8e7;color:#127a3c}
+.viz{background:var(--soft);border-radius:20px;padding:14px;margin:12px 0;overflow-x:auto;text-align:center}
+.vt{font-weight:800;margin:0 0 8px;font-size:16px}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-start;background:var(--card);border-radius:14px;padding:4px 10px;margin:5px 0;border:2px solid var(--line)}
+.grp .gi{font-size:22px}
+.grp .it{font-size:20px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--coral)}
+.run{margin-inline-start:auto;background:var(--sun);color:#3a2a00;border-radius:99px;padding:0 10px;font-weight:800}
+.eq{font-size:24px;font-weight:800;margin:12px 0 0;color:var(--blue)}
+:root[data-theme=dark] .eq{color:#8fb4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .eq{color:#8fb4ff}}
+.hops{display:flex;flex-wrap:wrap;gap:16px 8px;justify-content:center;padding-top:16px}
+.hop{position:relative;min-width:46px;height:46px;border-radius:50%;background:var(--card);border:3px solid var(--blue);display:grid;place-items:center;font-size:18px}
+.hop small{position:absolute;top:-19px;font-size:12px;color:var(--coral);font-weight:800}
+.hop.last{background:var(--sun);border-color:#e2a900;color:#3a2a00}
+.swapbox{display:grid;place-items:center;margin:0 auto}
+.swp{animation:spin 1s 1.4s both ease-in-out}
+@keyframes spin{to{transform:rotate(90deg)}}
+.boxes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.zb{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:4px 10px;font-size:24px;line-height:1.2}
+.zb b{display:block;font-size:18px;color:var(--coral)}
+.mirror{font-size:34px;font-weight:800}.mirror b{background:var(--sun);color:#3a2a00;border-radius:14px;padding:0 12px}
+.ln{font-size:20px;font-weight:700;margin:6px 0;background:var(--card);border-radius:14px;padding:6px 12px}
+.cmp{display:flex;align-items:center;gap:10px;margin:8px 0}
+.cmp span:first-child{width:70px;font-weight:800;flex:none}
+.bar{background:var(--coral);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;text-align:start;transform-origin:right}
+.tip{font-size:18px;line-height:1.7;margin:4px 0 14px}
+.next{width:100%}
+</style>
+  <div class="fb" id="fb"></div>
+</section>
+
+<style>
+.res{text-align:center}
+.stars{font-size:58px;letter-spacing:8px;margin:6px 0}
+.stars span{display:inline-block}
+.stars .off{filter:grayscale(1);opacity:.3}
+.cert{border:5px double #e2a900;border-radius:22px;padding:16px;margin:14px 0;background:light-dark(#fffbea,#2b3a1e)}
+.cert h3{margin:0;font-size:24px}.cert .who{font-size:clamp(28px,8vw,40px);font-weight:800;color:var(--coral);line-height:1.2;margin:4px 0}
+.score{font-size:46px;font-weight:800;line-height:1}
+.mis{text-align:start;margin:16px 0}
+.mis h4{margin:0 0 8px;font-size:19px}
+.mi{background:var(--soft);border-radius:16px;padding:10px 14px;margin:8px 0;font-size:16px}
+.mi b{color:var(--ok)}
+.btns{display:grid;gap:12px}
+</style>
+<section id="end" class="card res" hidden></section>
+
+<style>
+.cf{position:fixed;top:-20px;width:11px;height:16px;border-radius:3px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.bub{position:fixed;inset-inline-start:12px;bottom:14px;background:#fff;color:#1d2433;border-radius:20px;padding:8px 16px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:40;animation:pop .4s both;max-width:70vw}
+</style>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=s=>String(s).replace(/\d/g,d=>AR[d]);
+
+const OWL=`<path d="M30 30 L38 6 L50 26Z M90 30 L82 6 L70 26Z" fill="#c96a1e"/>
+<ellipse cx="60" cy="76" rx="46" ry="52" fill="#f2913a"/>
+<ellipse cx="60" cy="92" rx="30" ry="32" fill="#ffe2b8"/>
+<path d="M66 100 q6 6 12 0 M50 110 q6 6 12 0 M60 88 q6 6 12 0" stroke="#e9b77a" stroke-width="3" fill="none"/>
+<ellipse cx="16" cy="84" rx="10" ry="24" fill="#d97a26" transform="rotate(14 16 84)"/>
+<ellipse cx="104" cy="84" rx="10" ry="24" fill="#d97a26" transform="rotate(-14 104 84)"/>
+<circle cx="42" cy="56" r="17" fill="#fff"/><circle cx="78" cy="56" r="17" fill="#fff"/>
+<circle class="pu" cx="44" cy="58" r="8" fill="#1d2433"/><circle class="pu" cx="76" cy="58" r="8" fill="#1d2433"/>
+<circle cx="47" cy="55" r="2.6" fill="#fff"/><circle cx="79" cy="55" r="2.6" fill="#fff"/>
+<rect class="lid" x="25" y="39" width="34" height="34" rx="17" fill="#f2913a"/><rect class="lid" x="61" y="39" width="34" height="34" rx="17" fill="#f2913a"/>
+<path d="M54 68 L66 68 L60 80Z" fill="#ffd23f"/>
+<path d="M44 126 v6 M50 126 v6 M70 126 v6 M76 126 v6" stroke="#e2a900" stroke-width="4" stroke-linecap="round"/>
+<path d="M60 4 L98 18 L60 32 L22 18Z" fill="#1d2433"/><path d="M42 24 v10 h36 v-10" fill="#1d2433"/>
+<path d="M96 18 v18" stroke="#ffd23f" stroke-width="3"/><circle cx="96" cy="38" r="4" fill="#ffd23f"/>`;
+
+
+/* ---------- بنك الأسئلة (من أوراق العمل) ---------- */
+const G=(g,n,i,it)=>({k:'groups',g,n,i,it});
+const H=(s,n,eq)=>({k:'hops',s,n,eq});
+const B=[
+{t:'mc',q:'ما إشارة الضرب؟',o:['+','−','×','÷'],a:'×',v:{k:'lines',l:['× هذه إشارة الضرب','نقرؤها: «في»','3 × 2 نقرؤها: ثلاثة في اثنين']},tip:'إشارة الضرب تشبه حرف x صغيرًا. أما + فللجمع، و − للطرح، و ÷ للقسمة.'},
+{t:'mc',q:'تشرب مها كوبين من الحليب يوميًا، فكم كوبًا تشرب في أسبوع؟',o:[14,13,12,41],a:14,v:G(7,2,'📅','🥛'),tip:'الأسبوع 7 أيام، وفي كل يوم كوبان. نعدّ: 2، 4، 6 … 14. إذن 7 × 2 = 14.'},
+{t:'mc',q:'10 طلاب مع كل طالب قلمان. ما عدد الأقلام كلها؟',o:[10,20,30,40],a:20,v:G(10,2,'🧒','✏️'),tip:'10 طلاب × 2 قلم = 20 قلمًا. الضرب في 2 يعني مضاعفة العدد: 10 + 10 = 20.'},
+{t:'num',q:'كم جناحًا لطائرين؟',pic:{k:'emo',r:['🐦 🐦']},a:4,v:G(2,2,'🐦','🪶'),tip:'لكل طائر جناحان. طائران × 2 = 4 أجنحة.'},
+{t:'mc',q:'إذا كان للعنكبوت 8 أرجل، فكم رجلًا لعنكبوتين؟',o:[8,10,16,61],a:16,v:G(2,8,'🕷️','dot'),tip:'العنكبوت الواحد له 8 أرجل، والعنكبوتان: 8 + 8 = 16، أي 2 × 8 = 16.'},
+{t:'mc',q:'ثلاثة طلاب، مع كل واحد منهم ريالان. ما عدد الريالات مع الطلاب الثلاثة؟',o:[3,6,5,4],a:6,v:G(3,2,'🧒','🪙'),tip:'3 طلاب × 2 ريال = 6 ريالات.'},
+{t:'mc',q:'قرأ خالد 8 كتب، كل كتاب فيه 4 فصول. فما عدد الفصول التي قرأها؟',o:[28,32,35,40],a:32,v:G(8,4,'📘','dot'),tip:'8 كتب في كل منها 4 فصول. نعدّ بالأربعات: 4، 8، 12، 16، 20، 24، 28، 32. إذن 8 × 4 = 32.'},
+{t:'mc',q:'ما جملة الضرب التي تعبّر عن الشبكة؟',pic:{k:'grid',r:3,c:6},o:['3 × 6 = 18','3 + 6 = 9','6 × 6 = 36','2 × 6 = 12'],a:'3 × 6 = 18',v:{k:'grid',r:3,c:6},tip:'نعدّ الصفوف (3) ونعدّ المربعات في كل صف (6)، ثم نضرب: 3 × 6 = 18.'},
+{t:'mc',q:'اختر جملة الضرب المناسبة للشبكة:',pic:{k:'grid',r:2,c:4},o:['2 × 4 = 8','2 + 4 = 6','4 × 4 = 16','2 × 2 = 4'],a:'2 × 4 = 8',v:{k:'grid',r:2,c:4},tip:'صفان، في كل صف 4 مربعات: 2 × 4 = 8.'},
+{t:'mc',q:'ما جملة الضرب المناسبة للصورة؟',pic:{k:'grid',r:3,c:4,round:1},o:['3 × 4 = 8','3 × 4 = 12','12 × 3 = 4','12 × 4 = 3'],a:'3 × 4 = 12',v:{k:'grid',r:3,c:4,round:1},tip:'3 صفوف، في كل صف 4 دوائر: 3 × 4 = 12.'},
+{t:'num',q:'كم تفاحة في الصورة؟ اكتب ناتج الضرب.',pic:{k:'emo',r:['🍎🍎🍎🍎🍎','🍎🍎🍎🍎🍎']},a:10,v:G(2,5,'','🍎'),tip:'صفان، في كل صف 5 تفاحات: 2 × 5 = 10.'},
+{t:'mc',q:'إذا كان 7 × 5 = 35 فإن 5 × 7 = ؟',o:[30,35,40,45],a:35,v:{k:'swap',a:5,b:7},tip:'خاصية الإبدال: إذا بدّلنا مكان العددين يبقى الناتج نفسه. 7 × 5 = 5 × 7 = 35.'},
+{t:'mc',q:'إذا كان 9 × 4 = 36 فإن 4 × 9 = ؟',o:[28,30,34,36],a:36,v:{k:'swap',a:4,b:9},tip:'خاصية الإبدال: 9 × 4 = 4 × 9 = 36. لا نحتاج أن نحسب من جديد!'},
+{t:'mc',q:'قُسمت فطيرة إلى 5 صفوف، في كل صف 4 قطع. ما عدد القطع كلها؟',o:[9,10,15,20],a:20,v:{k:'grid',r:5,c:4},tip:'5 صفوف × 4 قطع = 20 قطعة. انتبه: 5 + 4 = 9 جمع وليس ضربًا.'},
+{t:'mc',q:'اشترى خالد ملابس بـ 90 ريالًا. كم ورقة نقدية من فئة 10 ريالات دفع؟',o:[3,6,9,12],a:9,v:H(10,9,'9 × 10 = 90'),tip:'نعدّ بالعشرات: 10، 20، 30 … 90. عددنا 9 أوراق، إذن 9 × 10 = 90.'},
+{t:'mc',q:'أيّ مما يأتي يُستعمل لإيجاد عدد الأصابع في يديك ورجليك؟',o:['4 × 5','4 + 5','5 − 4','5 + 4'],a:'4 × 5',v:G(4,5,['✋','✋','🦶','🦶'],'dot'),tip:'لديك يدان ورجلان = 4، وفي كل واحدة 5 أصابع: 4 × 5 = 20 إصبعًا.'},
+{t:'mc',q:'أيّ الجمل تُستعمل لإيجاد عدد أصابع اليدين عند 7 أشخاص؟',o:['7 × 10','7 + 10','7 × 5','10 − 7'],a:'7 × 10',v:H(10,7),tip:'لكل شخص 10 أصابع في يديه، ولدينا 7 أشخاص: 7 × 10 = 70.'},
+{t:'mc',q:'تحفظ ليلى 10 آيات من القرآن الكريم يوميًا. أيّ جملة تبيّن ما تحفظه في 5 أيام؟',o:['10 + 5','5 × 10','10 − 5','10 ÷ 5'],a:'5 × 10',v:H(10,5),tip:'5 أيام، وفي كل يوم 10 آيات: 5 × 10 = 50 آية.'},
+{t:'num',q:'ما العدد الذي يجعل الجملة صحيحة؟  12 + 8 = ▢ + 2',a:18,v:{k:'lines',l:['12 + 8 = 20','▢ + 2 = 20','18 + 2 = 20 ✓']},tip:'نحسب الطرف الأول: 20. ثم نسأل: ما العدد الذي إذا أضفنا إليه 2 صار 20؟ إنه 18.'},
+{t:'mc',q:'ما العدد الذي إذا ضربته في 3859 كان الناتج 3859؟',o:[0,1,2,10],a:1,v:{k:'one',n:3859},tip:'أي عدد × 1 = العدد نفسه. هذه خاصية العنصر المحايد.'},
+{t:'mc',q:'كم رجلًا لثماني حيّات؟ 🐍',o:[0,8,16,12],a:0,v:{k:'zero',g:8,i:'🐍'},tip:'الحيّة ليس لها أرجل (0). إذن 8 × 0 = 0.'},
+{t:'mc',q:'وجد قبطان 3 صناديق فارغة من الجواهر. كم جوهرة في هذه الصناديق؟',o:[0,1,2,3],a:0,v:{k:'zero',g:3,i:'📦'},tip:'كل صندوق فيه 0 جواهر: 3 × 0 = 0.'},
+{t:'num',q:'▢ × 4 = 0',a:0,v:{k:'zero',g:4,i:'🧺'},tip:'الناتج صفر، فلا بد أن يكون أحد العددين صفرًا: 0 × 4 = 0.'},
+{t:'num',q:'684 × ▢ = 684',a:1,v:{k:'one',n:684},tip:'الناتج هو العدد نفسه، إذن ضربناه في 1.'},
+{t:'mc',q:'حدّد النمط واكتب العدد التالي: 4، 8، 12، 16، …',o:[12,15,18,20],a:20,v:H(4,5,'نضيف 4 كل مرة: 16 + 4 = 20'),tip:'كل عدد يزيد 4 عن الذي قبله. هذا جدول ضرب 4.'},
+{t:'mc',q:'هذه أعداد من جدول الضرب: 4، 6، 8، 10، 12، 14، 16، 18. من جدول أي عدد؟',o:[2,3,4,6],a:2,v:H(2,9,'كل عدد يزيد 2 ← جدول العدد 2'),tip:'الفرق بين كل عددين متتاليين هو 2، إذن هي من جدول ضرب العدد 2.'},
+{t:'mc',q:'في موقف السيارات 3 صفوف، وفي كل صف 6 سيارات. كم عدد السيارات؟',o:[12,15,18,21],a:18,v:G(3,6,'','🚗'),tip:'3 صفوف × 6 سيارات = 18 سيارة.'},
+{t:'mc',q:'في مسرح المدرسة 6 صفوف من المقاعد، في كل صف 10 مقاعد. كم شخصًا يسع المسرح؟',o:[16,50,60,70],a:60,v:H(10,6),tip:'6 × 10 = 60. عند الضرب في 10 نضع صفرًا بجانب العدد: 6 ← 60.'},
+{t:'mc',q:'عند ضرب عدد في نفسه كان الناتج 16. ما هذا العدد؟',o:[2,3,4,5],a:4,v:{k:'grid',r:4,c:4},tip:'4 × 4 = 16. (2 × 2 = 4 و 3 × 3 = 9 و 5 × 5 = 25)'},
+{t:'mc',q:'ما العدد الذي إذا ضُرب في 4 كان الناتج 28؟',o:[5,6,7,8],a:7,v:H(4,7),tip:'نعدّ بالأربعات حتى نصل إلى 28: عددنا 7 قفزات، إذن 7 × 4 = 28.'},
+{t:'mc',q:'الطريقة التي لا تساعد على إيجاد ناتج 5 × 6 هي:',o:['العد القفزي','عمل شبكة','رسم صورة','التقريب'],a:'التقريب',v:{k:'lines',l:['العد القفزي: 6، 12، 18، 24، 30 ✓','عمل شبكة: 5 صفوف × 6 ✓','رسم صورة: 5 مجموعات في كل منها 6 ✓','التقريب: يعطي ناتجًا تقريبيًا فقط ✗']},tip:'التقريب لا يعطينا الناتج الصحيح بالضبط، أما الطرق الأخرى فتعطي 30.'},
+{t:'tf',q:'الضرب عملية إبدالية، لذلك 3 × 5 = 5 × 3',a:true,v:{k:'swap',a:3,b:5},tip:'صحيح! كلاهما يساوي 15، فتبديل العددين لا يغيّر الناتج.'},
+{t:'tf',q:'عند ضرب أي عدد في صفر يكون الناتج صفرًا',a:true,v:{k:'zero',g:5,i:'🧺'},tip:'صحيح! 5 سلال فارغة فيها 0 أشياء: 5 × 0 = 0.'},
+{t:'tf',q:'ناتج 3 × 2 أكبر من ناتج 2 × 5',a:false,v:{k:'cmp',p:[[3,2],[2,5]]},tip:'3 × 2 = 6 و 2 × 5 = 10، والعدد 6 أصغر من 10، فالعبارة خاطئة.'},
+{t:'tf',q:'9 × 5 = 40',a:false,v:H(5,9),tip:'9 × 5 = 45 وليس 40. (8 × 5 هي التي تساوي 40)'},
+{t:'tf',q:'8 × 2 = 16',a:true,v:H(2,8),tip:'صحيح! 8 + 8 = 16.'},
+{t:'tf',q:'حاصل ضرب 3 × 1 = 1',a:false,v:G(3,1,'','⭐'),tip:'3 مجموعات في كل منها شيء واحد = 3. أي عدد × 1 = العدد نفسه.'},
+{t:'tf',q:'10 × 3 = 30',a:true,v:H(10,3),tip:'صحيح! 10، 20، 30.'},
+{t:'tf',q:'عندما أضرب عددًا في 5 أحصل دائمًا على 0 أو 5 في منزلة الآحاد',a:true,v:H(5,6),tip:'صحيح! انظر: 5، 10، 15، 20، 25، 30… الآحاد دائمًا 5 أو 0.'},
+{t:'mc',q:'قال علي: 4 × 3 = 12 و 3 × 4 = 12. وقال سالم: 4 + 4 + 4 = 12. من استعمل خاصية الإبدال؟',o:['علي','سالم'],a:'علي',v:{k:'swap',a:3,b:4},tip:'علي بدّل مكان العددين والناتج بقي 12، وهذه خاصية الإبدال. سالم استعمل الجمع المتكرر، وهو صحيح لكنه ليس إبدالًا.'},
+{t:'mc',q:'قالت غالية: 8 × 4 = 8 + 4 = 12. وقالت أفنان: 8 × 4 = 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 = 32. من إجابتها صحيحة؟',o:['غالية','أفنان'],a:'أفنان',v:G(8,4,'','dot'),tip:'غالية جمعت العددين، والضرب ليس جمعًا! 8 × 4 تعني 8 مجموعات في كل منها 4 = 32.'},
+{t:'num',q:'يمشي محمد 3 كيلومترات في اليوم. كم كيلومترًا يمشي في 7 أيام؟',a:21,v:H(3,7),tip:'7 أيام × 3 كيلومترات = 21 كيلومترًا.'},
+{t:'num',q:'مع 5 أطفال أعلام، وكل طفل يحمل علمين. كم علمًا معهم؟',a:10,v:G(5,2,'🧒','🚩'),tip:'5 أطفال × 2 علم = 10 أعلام.'},
+{t:'num',q:'6 × 4 = ▢',a:24,v:G(6,4,'','dot'),tip:'6 مجموعات في كل منها 4: 4، 8، 12، 16، 20، 24.'},
+{t:'num',q:'5 × 5 = ▢',a:25,v:{k:'grid',r:5,c:5},tip:'5 صفوف × 5 = 25.'},
+{t:'num',q:'3 × 9 = ▢',a:27,v:G(3,9,'','dot'),tip:'3 مجموعات في كل منها 9: 9 + 9 + 9 = 27.'},
+{t:'num',q:'7 × 2 = ▢',a:14,v:H(2,7),tip:'7 × 2 تعني مضاعفة 7: 7 + 7 = 14.'},
+{t:'num',q:'10 × 9 = ▢',a:90,v:H(10,9),tip:'عند الضرب في 10 نضع صفرًا بجانب العدد: 9 ← 90.'},
+{t:'num',q:'9 × 0 = ▢',a:0,v:{k:'zero',g:9,i:'🧺'},tip:'أي عدد × 0 = 0.'},
+{t:'num',q:'1 × 7 = ▢',a:7,v:{k:'one',n:7},tip:'أي عدد × 1 = العدد نفسه.'},
+{t:'num',q:'8 × 5 = ▢',a:40,v:H(5,8),tip:'نعدّ بالخمسات 8 مرات: 5، 10، 15، 20، 25، 30، 35، 40.'},
+{t:'mc',q:'معنى 3 × 2 هو:',o:['2 + 2 + 2','2 + 2','2 − 2 − 2','2 × 2'],a:'2 + 2 + 2',v:G(3,2,'','dot'),tip:'3 × 2 تعني 3 مجموعات في كل منها 2، أي 2 + 2 + 2 = 6.'},
+{t:'mc',q:'وزّعت أم قطعًا من البسكويت على أولادها الثلاثة، فأخذ كل منهم 5 قطع. فكم قطعة وزّعت؟',o:[5,10,15,20],a:15,v:G(3,5,'🧒','🍪'),tip:'3 أولاد × 5 قطع = 15 قطعة.'},
+{t:'mc',q:'حدّد جملة الضرب الخطأ:',o:['1 × 10 = 5 × 2','2 × 3 = 6 × 1','5 × 4 = 10 × 2','4 × 3 = 2 × 5'],a:'4 × 3 = 2 × 5',v:{k:'cmp',p:[[4,3],[2,5]]},tip:'4 × 3 = 12 و 2 × 5 = 10، والطرفان غير متساويين. أما الجمل الأخرى فطرفاها متساويان (10 = 10، 6 = 6، 20 = 20).'},
+{t:'mc',q:'ما العدد الذي إذا ضربته في 925 كان الناتج 925؟',o:[0,1,2,10],a:1,v:{k:'one',n:925},tip:'أي عدد × 1 = العدد نفسه.'},
+{t:'num',q:'في الموقف 15 سيارة بيضاء، و 8 سيارات سوداء، و 12 سيارة مختلفة الألوان. كم سيارة في الموقف؟',a:35,v:{k:'lines',l:['أفهم: 15 بيضاء و 8 سوداء و 12 ملوّنة','أخطط: أجمع الأعداد الثلاثة','أحل: 15 + 8 = 23','23 + 12 = 35 ✓','أتحقق: 12 + 8 + 15 = 35 ✓']},tip:'الخطوات الأربع: أفهم ← أخطط ← أحل ← أتحقق. المجموع 35 سيارة.'},
+{t:'mc',q:'اكتب جملة الضرب المناسبة للشبكة:',pic:{k:'grid',r:2,c:3},o:['2 × 3 = 6','2 + 3 = 5','3 × 3 = 9','2 × 2 = 4'],a:'2 × 3 = 6',v:{k:'grid',r:2,c:3},tip:'صفان، في كل صف 3 مربعات: 2 × 3 = 6.'},
+{t:'mc',q:'ما جملة الضرب التي تعبّر عن الشبكة؟',pic:{k:'grid',r:4,c:6},o:['5 × 7 = 35','6 × 6 = 36','3 × 8 = 24','4 × 6 = 24'],a:'4 × 6 = 24',v:{k:'grid',r:4,c:6},tip:'4 صفوف، في كل صف 6 مربعات: 4 × 6 = 24.'},
+{t:'tf',q:'3 × 3 = 10',a:false,v:G(3,3,'','dot'),tip:'3 × 3 = 9 وليس 10: 3 + 3 + 3 = 9.'},
+{t:'tf',q:'من طرق إيجاد ناتج الضرب: عمل شبكة',a:true,v:{k:'grid',r:3,c:4},tip:'صحيح! الشبكة تساعدنا: نعدّ الصفوف وما في كل صف ثم نضرب.'},
+{t:'tf',q:'إذا كانت 3 × 5 = 15 فإن 5 × 3 = 12',a:false,v:{k:'swap',a:3,b:5},tip:'خاصية الإبدال: 5 × 3 = 15 أيضًا، وليس 12.'},
+{t:'num',q:'إذا كان 5 × 2 = 10 فإن 2 × ▢ = 10',a:5,v:{k:'swap',a:2,b:5},tip:'بالإبدال: 2 × 5 = 10.'},
+{t:'num',q:'إذا كان 3 × 9 = 27 فإن 9 × 3 = ▢',a:27,v:{k:'swap',a:3,b:9},tip:'بالإبدال يبقى الناتج 27.'},
+{t:'num',q:'إذا كان 9 × 2 = 18 فإن 2 × ▢ = 18',a:9,v:{k:'swap',a:2,b:9},tip:'بالإبدال: 2 × 9 = 18.'},
+{t:'num',q:'إذا كان 3 × 7 = 21 فإن 7 × ▢ = 21',a:3,v:{k:'swap',a:3,b:7},tip:'بالإبدال: 7 × 3 = 21.'},
+{t:'num',q:'إذا كان 3 × 5 = 15 فإن ▢ × 3 = 15',a:5,v:{k:'swap',a:3,b:5},tip:'بالإبدال: 5 × 3 = 15.'},
+{t:'num',q:'▢ × 7 = 7',a:1,v:{k:'one',n:7},tip:'الناتج هو العدد نفسه، إذن ضربناه في 1.'},
+{t:'num',q:'▢ × 8 = 0',a:0,v:{k:'zero',g:8,i:'🧺'},tip:'الناتج صفر، إذن العدد المجهول صفر: 0 × 8 = 0.'},
+{t:'num',q:'3 × 5 = ▢',a:15,v:H(5,3),tip:'5، 10، 15. إذن 3 × 5 = 15.'},
+{t:'num',q:'10 × 5 = ▢',a:50,v:H(10,5),tip:'عند الضرب في 10 نضع صفرًا بجانب العدد: 5 ← 50.'},
+{t:'num',q:'7 × 5 = ▢',a:35,v:H(5,7),tip:'نعدّ بالخمسات 7 مرات: 5، 10، 15، 20، 25، 30، 35.'},
+{t:'num',q:'4 × 0 = ▢',a:0,v:{k:'zero',g:4,i:'🧺'},tip:'أي عدد × 0 = 0.'},
+{t:'num',q:'9 × 1 = ▢',a:9,v:{k:'one',n:9},tip:'أي عدد × 1 = العدد نفسه.'},
+{t:'num',q:'4 × 3 = ▢',a:12,v:G(4,3,'','dot'),tip:'4 مجموعات في كل منها 3: 3، 6، 9، 12.'},
+{t:'num',q:'8 × 3 = ▢',a:24,v:H(3,8),tip:'نعدّ بالثلاثات 8 مرات: 3، 6، 9، 12، 15، 18، 21، 24.'},
+{t:'num',q:'10 × 7 = ▢',a:70,v:H(10,7),tip:'عند الضرب في 10 نضع صفرًا بجانب العدد: 7 ← 70.'},
+{t:'num',q:'2 × 10 = ▢',a:20,v:H(10,2),tip:'10 + 10 = 20.'}
+];
+const TAG={mc:'اختر الإجابة الصحيحة',tf:'صح أم خطأ؟',num:'اكتب الإجابة بالأزرار'};
+
+/* ---------- الصوت ---------- */
+let snd=true,ctx=null;
+function tone(f,d,t='sine',at=0){if(!snd)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+at;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ctx.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const sGood=()=>{tone(660,.15,'triangle');tone(880,.15,'triangle',.12);tone(1175,.25,'triangle',.24)};
+const sBad=()=>{tone(300,.25,'sine');tone(240,.35,'sine',.18)};
+const sClick=()=>tone(520,.05,'square');
+$('sndBtn').onclick=()=>{snd=!snd;$('sndBtn').textContent=snd?'🔊':'🔇';if(!snd)try{speechSynthesis.cancel()}catch(e){}};
+function speak(t){if(!snd)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- رسوم الشرح ---------- */
+const D=x=>`style="--d:${x.toFixed(2)}s"`;
+function cells(r,c,round,anim){let h='';for(let i=0;i<r;i++)for(let j=0;j<c;j++)h+=`<i class="cell${round?' r':''}${anim?' pop':''}" ${anim?D(i*.3+j*.04):''}></i>`;return `<div class="gr" style="grid-template-columns:repeat(${c},var(--cs))">${h}</div>`}
+function viz(v){
+ if(!v)return'';
+ if(v.k==='groups'){let h='<p class="vt">نرسم مجموعات ونعدّ 👇</p>';for(let r=0;r<v.g;r++){const ic=Array.isArray(v.i)?v.i[r%v.i.length]:v.i;let it='';for(let j=0;j<v.n;j++)it+=v.it==='dot'?'<i class="dot"></i>':`<span class="it">${v.it}</span>`;h+=`<div class="grp pop" ${D(r*.4)}>${ic?`<span class="gi">${ic}</span>`:''}${it}<b class="run">${ar((r+1)*v.n)}</b></div>`}
+  const add=v.g<=6?`<p class="ln pop" ${D(v.g*.4+.2)}>${ar(Array(v.g).fill(v.n).join(' + '))} = ${ar(v.g*v.n)}</p>`:'';
+  return h+add+`<p class="eq pop" ${D(v.g*.4+.7)}>${ar(`${v.g} × ${v.n} = ${v.g*v.n}`)}</p>`}
+ if(v.k==='grid')return `<p class="vt">نعدّ الصفوف ثم ما في كل صف 👇</p><div style="display:flex;justify-content:center">${cells(v.r,v.c,v.round,1)}</div><p class="eq pop" ${D(v.r*.3+.5)}>${ar(v.r)} صفوف × ${ar(v.c)} في كل صف = ${ar(v.r*v.c)}</p>`;
+ if(v.k==='hops'){let h='<p class="vt">نعدّ قفزًا 🐸</p><div class="hops">';for(let k=1;k<=v.n;k++)h+=`<b class="hop pop${k===v.n?' last':''}" ${D(k*.32)}><small>+${ar(v.s)}</small>${ar(v.s*k)}</b>`;return h+`</div><p class="eq pop" ${D(v.n*.32+.5)}>${ar(v.eq||`${v.n} × ${v.s} = ${v.n*v.s}`)}</p>`}
+ if(v.k==='swap'){const m=Math.max(v.a,v.b)*30;return `<p class="vt">شاهد الشبكة وهي تدور 🔄</p><div class="swapbox" style="width:${m}px;height:${m}px"><div class="swp">${cells(v.a,v.b,1,0)}</div></div><p class="eq pop" ${D(.3)}>${ar(`${v.a} × ${v.b} = ${v.a*v.b}`)}</p><p class="eq pop" ${D(2.5)}>بعد الدوران: ${ar(`${v.b} × ${v.a} = ${v.a*v.b}`)} — الناتج نفسه!</p>`}
+ if(v.k==='zero'){let h='<p class="vt">كل واحد فيه صفر 👇</p><div class="boxes">';for(let i=0;i<v.g;i++)h+=`<div class="zb pop" ${D(i*.18)}>${v.i}<b>${ar(0)}</b></div>`;return h+`</div><p class="eq pop" ${D(v.g*.18+.4)}>${ar(`${v.g} × 0 = 0`)}</p>`}
+ if(v.k==='one')return `<p class="vt">المرآة السحرية 🪞</p><div class="mirror pop"><b>${ar(v.n)}</b> × ${ar(1)} = <b>${ar(v.n)}</b></div><p class="eq pop" ${D(.8)}>أي عدد × ١ = العدد نفسه</p>`;
+ if(v.k==='lines')return v.l.map((l,i)=>`<p class="ln pop" ${D(i*.7)}>${ar(l)}</p>`).join('');
+ if(v.k==='cmp')return '<p class="vt">نقارن الناتجين 📏</p>'+v.p.map(([a,b],i)=>`<div class="cmp pop" ${D(i*.6)}><span>${ar(`${a} × ${b}`)}</span><span class="bar" style="width:${a*b*7}%">${ar(a*b)}</span></div>`).join('');
+ return'';
+}
+function pic(p){if(!p)return'';if(p.k==='grid')return cells(p.r,p.c,p.round,0);if(p.k==='emo')return `<div class="emo">${p.r.map(x=>`<div>${x}</div>`).join('')}</div>`;return''}
+
+/* ---------- الحالة ---------- */
+const PRAISE=['ممتاز! 🌟','أنت بطل! 💪','رائع جدًا! 🎉','إجابة ذكية! 🧠','ما شاء الله! 👏','أحسنت! 🏅'];
+let S={};
+let stars=0;
+const owlBig=(cls)=>`<span class="em ${cls}" aria-hidden="true">${cls==='happy'?'🌟':'✏️'}</span>`;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){for(const s of ['start','quiz','end'])$(s).hidden=s!==id;window.scrollTo({top:0,behavior:'smooth'})}
+function bubble(t){document.querySelectorAll('.bub').forEach(b=>b.remove());const b=document.createElement('div');b.className='bub';b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),2600)}
+function confetti(){const C=['#ffd23f','#ff6b6b','#2f6fed','#1fbf5f','#fff','#ff9f1c'];for(let i=0;i<40;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=C[i%C.length];c.style.animationDuration=(1.4+Math.random()*1.4)+'s';c.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+function best(){try{const b=localStorage.getItem('mulBest');$('best').textContent=b?'🏅 أفضل نتيجة لك: '+b:''}catch(e){}}
+best();
+
+function start(list,fix){S={list,i:0,score:0,wrong:[],fix,res:[]};show('quiz');ask()}
+$('go').onclick=()=>{sClick();start(shuffle(B),false)};
+
+function ask(){
+ const q=S.list[S.i];S.cur=q;S.done=false;
+ $('track').innerHTML=S.list.map((_,k)=>`<i class="${k===S.i?'now':S.res[k]===1?'ok':S.res[k]===0?'no':''}"></i>`).join('');
+ $('qn').textContent=(S.fix?'تصحيح ':'سؤال ')+ar(S.i+1)+' من '+ar(S.list.length);
+ $('tag').textContent=TAG[q.t];
+ $('qt').textContent=ar(q.q);
+ $('pic').innerHTML=pic(q.pic);$('pic').hidden=!q.pic;
+ $('fb').innerHTML='';
+ const A=$('ans');A.className='ans';
+ if(q.t==='mc'){A.innerHTML=shuffle(q.o).map(o=>`<button class="op" data-v="${o}">${ar(o)}</button>`).join('');A.querySelectorAll('.op').forEach(b=>b.onclick=()=>check(b.dataset.v,b))}
+ else if(q.t==='tf'){A.classList.add('tf');A.innerHTML=`<button class="op" data-v="true">✓ صح</button><button class="op" data-v="false">✗ خطأ</button>`;A.querySelectorAll('.op').forEach(b=>b.onclick=()=>check(b.dataset.v,b))}
+ else{S.typed='';A.innerHTML=`<div class="disp" id="disp">؟</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="op" data-k="${n}">${ar(n)}</button>`).join('')}<button class="op" data-k="del" aria-label="مسح">⌫</button><button class="op" data-k="0">${ar(0)}</button><button class="op go" data-k="ok">تحقّق</button></div>`;
+  A.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>key(b.dataset.k))}
+ $('qcard').classList.remove('pop');void $('qcard').offsetWidth;$('qcard').classList.add('pop');
+}
+function key(k){if(S.done)return;sClick();if(k==='del')S.typed=S.typed.slice(0,-1);else if(k==='ok'){if(S.typed==='')return bubble('اكتب عددًا أولًا ✍️');return check(S.typed,$('disp'))}else if(S.typed.length<4)S.typed=(S.typed==='0'?'':S.typed)+k;$('disp').textContent=S.typed?ar(S.typed):'؟'}
+document.addEventListener('keydown',e=>{if($('quiz').hidden||!S.cur||S.cur.t!=='num'||S.done)return;if(/^[0-9٠-٩]$/.test(e.key))key(String('٠١٢٣٤٥٦٧٨٩'.indexOf(e.key)>=0?'٠١٢٣٤٥٦٧٨٩'.indexOf(e.key):e.key));else if(e.key==='Backspace')key('del');else if(e.key==='Enter')key('ok')});
+$('say').onclick=()=>speak(ar(S.cur.q).replace('▢','كم'));
+
+function check(val,el){
+ if(S.done)return;S.done=true;
+ const q=S.cur,ok=String(val)===String(q.a);
+ const fmt=x=>q.t==='tf'?(String(x)==='true'?'✓ صح':'✗ خطأ'):ar(x);
+ document.querySelectorAll('#ans .op').forEach(b=>{b.disabled=true;if(b.dataset.v!==undefined){if(b.dataset.v===String(q.a))b.classList.add('good');else if(b!==el)b.classList.add('dim')}});
+ S.res[S.i]=ok?1:0;
+ if(ok){S.score++;stars++;$('starChip').textContent='⭐ '+ar(stars);el.classList.add('good');sGood();confetti();bubble(PRAISE[Math.random()*PRAISE.length|0])}
+ else{el.classList.add('bad');sBad();S.wrong.push(q);bubble('لا بأس! سنفهمها معًا 💡')}
+ const last=S.i===S.list.length-1;
+ $('fb').innerHTML=`<div class="card pop ${ok?'':'wr'}">
+  <div class="fbh">${owlBig(ok?'happy':'sad')}<div><h3>${ok?PRAISE[Math.random()*PRAISE.length|0]:'خطأ صغير… نصحّحه الآن ✏️'}</h3><p>${ok?'إجابتك صحيحة. هل تريد أن ترى لماذا؟':'كل الأبطال يتعلّمون من أخطائهم.'}</p></div></div>
+  ${ok?'':`<div class="cmpline"><span class="x">إجابتك: ${fmt(val)} ✗</span><span class="v">الصحيح: ${fmt(q.a)} ✓</span></div>`}
+  <div id="exp" ${ok?'hidden':''}><div class="viz">${viz(q.v)}</div><p class="tip">💡 ${ar(q.tip)}</p></div>
+  <div class="btns">${ok?'<button class="big b3" id="why">🔍 أرني الشرح</button>':'<button class="big b3" id="rep">🔁 أعد الرسم</button>'}<button class="big next" id="nx">${last?'🏁 النتيجة':(ok?'التالي ⬅':'فهمت! التالي ⬅')}</button></div></div>`;
+ if(ok)$('why').onclick=()=>{$('exp').hidden=false;$('why').remove();speak(ar(q.tip))};
+ else{$('rep').onclick=()=>{const x=$('exp').querySelector('.viz');x.innerHTML=viz(q.v)};setTimeout(()=>speak(ar(q.tip)),400)}
+ $('nx').onclick=()=>{sClick();try{speechSynthesis.cancel()}catch(e){};if(last)end();else{S.i++;ask()}};
+ setTimeout(()=>$('fb').scrollIntoView({behavior:'smooth',block:'start'}),ok?500:250);
+}
+
+function end(){
+ const n=S.list.length,p=S.score/n,st=p>=.9?3:p>=.7?2:1;
+ const msg=p===1?'علامة كاملة! أنت بطل الضرب 🏆':p>=.7?'عمل رائع! أنت قريب من القمة 🚀':'بداية جيدة! صحّح أخطاءك وستصبح بطلًا 💪';
+ const nm='بطل الضرب 🦸';
+ if(!S.fix)try{localStorage.setItem('mulBest',ar(S.score)+' من '+ar(n))}catch(e){}
+ const E=$('end');
+ E.innerHTML=`<span class="em happy" style="font-size:80px">🏆</span><div class="stars">${[0,1,2].map(i=>`<span class="pop ${i<st?'':'off'}" ${D(.3+i*.35)}>⭐</span>`).join('')}</div>
+ <div class="score">${ar(S.score)} / ${ar(n)}</div><p>${msg}</p>
+ <div class="cert pop" ${D(1.2)}><h3>🎓 شهادة ${S.fix?'تصحيح الأخطاء':'إتمام مغامرة الضرب'}</h3><div class="who"></div><p style="margin:0">أجاب بشكل صحيح عن ${ar(S.score)} من ${ar(n)} سؤالًا</p></div>
+ ${S.wrong.length?`<div class="mis"><h4>📝 أخطاء نراجعها:</h4>${S.wrong.map(q=>`<div class="mi">${ar(q.q)}<br>الإجابة الصحيحة: <b>${q.t==='tf'?(q.a?'✓ صح':'✗ خطأ'):ar(q.a)}</b></div>`).join('')}</div>`:''}
+ <div class="btns">${S.wrong.length?'<button class="big b2" id="fix">🛠️ صحّح أخطائي الآن</button>':''}<button class="big" id="again">🎲 اختبار جديد</button></div>`;
+ E.querySelector('.who').textContent=nm;
+ show('end');if(p>=.7){confetti();setTimeout(confetti,700)}sGood();best();
+ const f=$('fix');if(f)f.onclick=()=>{sClick();start(shuffle(S.wrong),true)};
+ $('again').onclick=()=>{sClick();show('start')};
+}
+}
+</script>
+</body>
+</html>
