@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALC Book 5 — دفتر المذاكرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F7; --card:#FFFFFF; --ink:#16213E; --muted:#5B6787; --line:#DCE3EE;
+  --marker:#FFD23F; --marker-soft:#FFF4C7; --ok:#1F9D7A; --ok-soft:#DDF4EC; --bad:#D64545; --bad-soft:#FBE3E3;
+  --hero:#16213E; --L1:#3A6FF7; --L2:#0FA37F; --L3:#EE7A1A; --L4:#8A55F0; --L5:#E0A800;
+  --L1s:#E5EDFF; --L2s:#DDF5EE; --L3s:#FDEBDB; --L4s:#EEE6FE; --L5s:#FFF4C7;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1424; --card:#172038; --ink:#E6ECF5; --muted:#9AA6C2; --line:#28334F;
+  --marker:#E8B923; --marker-soft:#3A3315; --ok:#3CC79C; --ok-soft:#173A31; --bad:#F06B6B; --bad-soft:#3E1E22; --hero:#0A1020;
+  --L1s:#1B2950; --L2s:#123A32; --L3s:#3D2714; --L4s:#2B1F4D; --L5s:#3A3315;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E1424; --card:#172038; --ink:#E6ECF5; --muted:#9AA6C2; --line:#28334F;
+  --marker:#E8B923; --marker-soft:#3A3315; --ok:#3CC79C; --ok-soft:#173A31; --bad:#F06B6B; --bad-soft:#3E1E22; --hero:#0A1020;
+  --L1s:#1B2950; --L2s:#123A32; --L3s:#3D2714; --L4s:#2B1F4D; --L5s:#3A3315;
+}
+html,body{height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.75;font-size:16px;padding-bottom:84px}
+.en{font-family:"Lexend","Segoe UI",Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 30px}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+mark{background:none;color:var(--lc,var(--ink));font-weight:700;padding:0}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.top .logo{font-family:Lexend;font-weight:700;background:var(--hero);color:var(--marker);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.top h1{font-size:16px;margin:0;line-height:1.3;flex:1}
+.top h1 small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.top .pill{font-family:Lexend;font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+.credit{background:var(--hero);color:#fff;text-align:center;font-size:13.5px;padding:7px 12px;letter-spacing:.2px}
+.credit b{color:var(--marker)}
+/* ---------- bottom tabs ---------- */
+nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bottom .row{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr)}
+.nb{border:0;background:none;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:var(--muted);font-size:11.5px;position:relative}
+.nb .ic{font-size:20px;line-height:1.2;transition:transform .25s}
+.nb[aria-selected="true"]{color:var(--ink);font-weight:700}
+.nb[aria-selected="true"] .ic{transform:translateY(-2px) scale(1.12)}
+.nb[aria-selected="true"]::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--marker)}
+
+section.view{display:none;padding-top:18px}
+section.view.on{display:block;animation:in .35s ease-out}
+h2{font-size:24px;margin:0 0 2px;line-height:1.35}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+
+/* ---------- home ---------- */
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:22px;display:flex;gap:18px;align-items:center;position:relative;overflow:hidden;margin-bottom:16px}
+.hero::after{content:"5";position:absolute;inset-inline-end:-10px;bottom:-60px;font-family:Lexend;font-weight:700;font-size:220px;color:rgba(255,210,63,.1);line-height:1;pointer-events:none}
+.hero h2{font-size:clamp(22px,5.5vw,30px);color:#fff}
+.hero p{margin:4px 0 12px;opacity:.82;font-size:15px}
+.ring{flex:0 0 auto;position:relative;width:104px;height:104px}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:Lexend;font-weight:700;font-size:24px}
+.ring .num small{display:block;font-size:11px;font-weight:400;opacity:.7;text-align:center;font-family:"IBM Plex Sans Arabic"}
+.go{border:0;background:var(--marker);color:#16213E;border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;position:relative;z-index:1}
+.lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.lesson{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;text-align:start;cursor:pointer;display:flex;gap:10px;align-items:center;transition:transform .15s}
+.lesson:active{transform:scale(.98)}
+.lesson .ln{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--ls);color:var(--lc);font-family:Lexend;font-weight:700;font-size:22px}
+.lesson b{display:block;font-size:15px;line-height:1.4}
+.lesson small{color:var(--muted);font-size:12.5px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;text-align:start;cursor:pointer;display:flex;gap:10px;align-items:center}
+.tile .ic{font-size:26px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--paper);flex:0 0 auto}
+.tile b{display:block;font-size:15px}
+.tile small{color:var(--muted);font-size:12.5px}
+
+/* ---------- rules ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.chip{scroll-snap-align:start;flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:7px 12px;font-size:14px;cursor:pointer;text-align:start;min-width:128px;position:relative}
+.chip b{display:block;font-size:11.5px;color:var(--lc);font-weight:700}
+.chip[aria-pressed="true"]{border-color:var(--lc);background:var(--ls)}
+.chip .done{position:absolute;top:5px;inset-inline-end:8px;font-size:11px;font-family:Lexend;color:var(--ok);font-weight:700}
+.rulecard{border-top:6px solid var(--lc)}
+.tag{display:inline-block;font-size:12.5px;color:var(--lc);background:var(--ls);border-radius:999px;padding:1px 10px;margin-bottom:8px;font-weight:700}
+.rule-title{font-size:23px;margin:0}
+.rule-en{color:var(--muted);font-size:14px;display:block;margin-bottom:10px}
+.formula{background:var(--ls);border-radius:12px;padding:12px 14px;font-size:16.5px;font-weight:500;margin:12px 0;overflow-x:auto;text-align:left;border-inline-end:5px solid var(--lc)}
+.viz{overflow-x:auto;margin:12px 0}
+.viz table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;min-width:300px}
+.viz th{background:var(--lc);color:#fff;font-weight:500;padding:6px 10px}
+.viz th:first-child{border-radius:0 10px 0 0}.viz th:last-child{border-radius:10px 0 0 0}
+.viz td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center}
+.senses{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.senses div{flex:1;min-width:58px;text-align:center;background:var(--paper);border-radius:12px;padding:8px 4px;font-size:13px}
+.senses div span{font-size:24px;display:block}
+.examples{list-style:none;padding:0;margin:8px 0}
+.examples li{padding:10px 0;border-bottom:1px dashed var(--line)}
+.examples li:last-child{border-bottom:0}
+.examples .en{font-size:17px;display:block;text-align:left}
+.examples small{color:var(--muted)}
+.speak{border:0;background:var(--paper);border-radius:8px;cursor:pointer;font-size:13px;padding:1px 7px;margin-inline-start:4px}
+.mistake{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mistake div{border-radius:12px;padding:10px;font-size:15px;text-align:left}
+.mistake .x{background:var(--bad-soft)}.mistake .x span.w{text-decoration:line-through;text-decoration-color:var(--bad)}
+.mistake .v{background:var(--ok-soft)}
+.mistake .lbl{display:block;font-family:"IBM Plex Sans Arabic";font-size:12px;text-align:right;color:var(--muted)}
+.tip{margin:12px 0 0;font-size:15px;background:var(--marker-soft);border-radius:12px;padding:8px 12px}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.qhead h3{margin:0;font-size:18px}
+.prog{height:6px;background:var(--paper);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.prog span{display:block;height:100%;background:var(--lc,var(--ink));transition:width .4s}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:transparent;font-size:11px;color:var(--muted);cursor:pointer;padding:0;font-family:Lexend}
+.dot.cur{border-color:var(--ink);color:var(--ink);font-weight:700}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.score{font-family:Lexend;font-weight:700;font-size:15px;white-space:nowrap}
+.qtext{font-size:19px;text-align:left;margin:10px 0 14px;line-height:1.6}
+.qtext.ar{text-align:right;direction:rtl;font-family:"IBM Plex Sans Arabic"}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink);text-align:center;transition:all .25s}
+.blank.filled{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;direction:ltr;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-family:Lexend;font-size:16px;cursor:pointer;transition:transform .12s,border-color .2s,background .2s}
+.opt.arabic{direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic"}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:700;font-family:Lexend}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft);animation:pop .35s}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);animation:shake .4s}
+.opt:disabled{cursor:default}
+.why{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:15px;display:none;animation:in .3s}
+.why.show{display:block}.why.ok{background:var(--ok-soft)}.why.bad{background:var(--bad-soft)}
+.qnav{display:flex;justify-content:space-between;margin-top:14px;gap:8px}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--card)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* ---------- words ---------- */
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:7px 6px;cursor:pointer;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card);font-weight:700}
+.search{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 14px;font:inherit;margin-bottom:10px}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.filters button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:13.5px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fc,var(--ink));border-color:var(--fc,var(--ink));color:#fff}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.word{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;border-inline-start:4px solid var(--lc);animation:in .3s both}
+.word .t{flex:1;min-width:0}
+.word .en{font-weight:700;font-size:16px;display:block}
+.word .ar{font-size:14.5px;color:var(--muted)}
+.word .pos{font-size:11px;font-family:Lexend;color:var(--lc);background:var(--ls);border-radius:6px;padding:0 6px;margin-inline-start:6px}
+.word.known{opacity:.55}
+.word .star{border:0;background:none;cursor:pointer;font-size:18px;padding:2px}
+.count{font-size:13px;color:var(--muted);margin-bottom:8px}
+.fc-wrap{perspective:900px;height:230px;margin:10px 0 14px}
+.fc{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1);cursor:pointer;border:0;background:none;padding:0}
+.fc.on{transform:rotateY(180deg)}
+.fc .s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px}
+.fc .fr{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--lc)}
+.fc .fr .en{font-size:34px;font-weight:700}
+.fc .bk{background:var(--lc);color:#fff;transform:rotateY(180deg)}
+.fc .bk .ar{font-size:30px;font-weight:700}
+.fc small{opacity:.7;font-size:13px}
+.fc-ctrl{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* ---------- opposites ---------- */
+.opgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:16px}
+.op{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:0;cursor:pointer;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;overflow:hidden;text-align:center;min-height:86px}
+.op .a,.op .b{padding:10px 6px;display:flex;flex-direction:column;justify-content:center}
+.op .a{background:var(--L1s)}
+.op .b{background:var(--L3s);position:relative}
+.op .en{font-weight:700;font-size:16px}
+.op small{font-size:12.5px;color:var(--muted)}
+.op .mid{display:grid;place-items:center;padding:0 6px;font-size:18px;color:var(--muted);transition:transform .4s}
+.op .b .cov{position:absolute;inset:0;background:var(--L3);color:#fff;display:grid;place-items:center;font-size:22px;transition:transform .45s cubic-bezier(.6,0,.3,1)}
+.op.on .b .cov{transform:translateX(-101%)}
+.op.on .mid{transform:rotate(180deg)}
+.ophint{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+
+/* ---------- book exercises ---------- */
+let bkL=1,bkI=null;
+function renderBook(){
+  $("#bkF").innerHTML=[1,2,3,4].map(l=>`<button data-bl="${l}" style="--fc:var(--L${l})" aria-pressed="${bkL===l}">الدرس ${l}</button>`).join("");
+  $("#bkF").querySelectorAll("[data-bl]").forEach(b=>b.onclick=()=>{bkL=+b.dataset.bl;bkI=null;renderBook()});
+  const sets=BOOKEX.map((b,i)=>[b,i]).filter(([b])=>b.l===bkL);
+  if(bkI===null||BOOKEX[bkI].l!==bkL)bkI=sets[0][1];
+  $("#bkList").innerHTML=sets.map(([b,i])=>{const x=sc("B"+i,b.q);const p=b.src.split(" · ");return `<button class="tile" data-bi="${i}" style="${LC(b.l)};${i===bkI?"border-color:var(--lc);background:var(--ls)":""}"><span class="ic">${p[0]==="Homework"?"📒":"🧪"}</span><span><b class="en" style="text-align:right">${p[0]}</b><small class="en" style="display:block;text-align:right">${p[2]}</small><small>✅ ${x.c}/${b.q.length}</small></span></button>`}).join("");
+  $("#bkList").querySelectorAll("[data-bi]").forEach(b=>b.onclick=()=>{bkI=+b.dataset.bi;renderBook();$("#bkQuiz").scrollIntoView({behavior:"smooth",block:"start"})});
+  const B=BOOKEX[bkI];$("#bkQuiz").setAttribute("style",LC(B.l));
+  makeQuiz($("#bkQuiz"),"B"+bkI,B.q,B.src);
+}
+renderBook();
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:14px}
+.play{width:66px;height:66px;border-radius:50%;border:0;background:var(--marker);color:#16213E;font-size:24px;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;position:relative}
+.play.playing::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--marker);animation:ring 1.2s infinite}
+@keyframes ring{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
+.wave{display:flex;gap:3px;align-items:center;height:40px;flex:1}
+.wave i{flex:1;max-width:6px;background:var(--line);border-radius:3px;height:20%}
+.wave.on i{background:var(--ink);animation:bar 1s ease-in-out infinite}
+@keyframes bar{50%{height:100%}}
+.speed{display:flex;gap:6px}
+.speed button{border:1.5px solid var(--line);background:none;border-radius:8px;padding:2px 10px;font-family:Lexend;cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.transcript{text-align:left;font-size:17px;line-height:1.95;margin-top:14px;filter:blur(7px);user-select:none;transition:filter .5s}
+.transcript.shown{filter:none;user-select:auto}
+.transcript .w{border-radius:4px;transition:background .15s}
+.transcript .w.now{color:var(--L1);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.note{font-size:14px;color:var(--muted)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.flip{perspective:700px;height:96px;cursor:pointer;border:0;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line)}
+.flip .f{background:var(--card)}
+.flip .f .en{font-size:17px;font-weight:700}
+.flip small{font-size:12px;opacity:.7}
+.flip .b{background:var(--hero);color:#fff;transform:rotateY(180deg)}
+.flip .b .en{font-size:18px;font-weight:700;color:var(--marker)}
+
+/* ---------- results ---------- */
+.res-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.res-row:last-child{border:0}
+.res-row .nm{flex:1.2;font-size:14.5px}
+.bar{flex:1;height:10px;background:var(--paper);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:6px;width:0;transition:width 1s ease-out}
+.res-row .n{font-family:Lexend;font-size:13.5px;width:46px;text-align:left}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--card);padding:8px 16px;border-radius:12px;opacity:0;transition:all .3s;z-index:55;font-size:14px;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:480px){.mistake{grid-template-columns:1fr}.qtext{font-size:17px}.hero{flex-direction:column;align-items:flex-start}.ring{position:absolute;top:18px;inset-inline-end:18px;width:84px;height:84px}.ring svg{width:84px;height:84px}.hero h2,.hero p{max-width:calc(100% - 90px)}}
+.homebtn{text-decoration:none;color:inherit;font-weight:700;white-space:nowrap;padding:9px 16px}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<div class="credit">تم تصميم هذا العمل بواسطة الأستاذ <b>محمد المطيري</b></div>
+<div class="top"><div class="wrap">
+  <a class="pill homebtn" href="../../index.html" aria-label="الرجوع للصفحة الرئيسية">→ الرئيسية</a>
+  <div class="logo">5</div>
+  <h1>دفتر مذاكرة كتاب 5<small class="en" style="text-align:right">American Language Course</small></h1>
+  <span class="pill" id="topPill">0%</span>
+</div></div>
+
+<main class="wrap">
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <div class="hero">
+    <div style="flex:1;position:relative;z-index:1">
+      <h2>جاهز تذاكر؟</h2>
+      <p id="heroTxt"></p>
+      <button class="go" id="continueBtn">كمّل من حيث وقفت</button>
+    </div>
+    <div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle id="ringArc" cx="52" cy="52" r="44" fill="none" stroke="#FFD23F" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset 1.2s ease-out"/></svg><div class="num"><div><span id="ringNum">0%</span><small>إنجازك</small></div></div></div>
+  </div>
+  <h2 style="font-size:19px;margin-bottom:10px">الدروس</h2>
+  <div class="lessons" id="lessons"></div>
+  <h2 style="font-size:19px;margin-bottom:10px">تدرّب على</h2>
+  <div class="tiles">
+    <button class="tile" data-go="words"><span class="ic">📖</span><span><b>الكلمات ومعانيها</b><small>بطاقات واختبار</small></span></button>
+    <button class="tile" data-go="opp"><span class="ic">⇄</span><span><b>الأضداد</b><small>Opposites + تمارين</small></span></button>
+    <button class="tile" data-go="book"><span class="ic">📝</span><span><b>تمارين الكتاب</b><small>أسئلة التقييم من الكتاب</small></span></button>
+    <button class="tile" data-go="listen"><span class="ic">🎧</span><span><b>الاستماع</b><small>قصة + 10 أسئلة</small></span></button>
+    <button class="tile" data-go="res"><span class="ic">📊</span><span><b>نتيجتي</b><small>وش أراجع؟</small></span></button>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="view" id="v-rules">
+  <div class="chips" id="chips"></div>
+  <div id="ruleBox"></div>
+  <div id="quizBox"></div>
+</section>
+
+<!-- WORDS -->
+<section class="view" id="v-words">
+  <h2>كلمات الكتاب</h2>
+  <p class="sub">كلمات كتاب 5 من مقدمات الدروس مع معناها. اضغط ⭐ على الكلمة اللي حفظتها، و🔊 تسمع نطقها.</p>
+  <div class="seg" id="wseg"><button data-m="list" aria-pressed="true">القائمة</button><button data-m="cards" aria-pressed="false">بطاقات</button><button data-m="quiz" aria-pressed="false">اختبر نفسك</button><button data-m="verbs" aria-pressed="false">أفعال شاذة</button></div>
+  <div id="wbody"></div>
+</section>
+
+<!-- OPPOSITES -->
+<section class="view" id="v-opp">
+  <h2>الأضداد — Opposites</h2>
+  <p class="sub">اضغط على البطاقة عشان يطلع لك الضد. حاول تتذكره قبل ما تضغط!</p>
+  <div class="seg" id="oseg"><button data-m="cards" aria-pressed="true">البطاقات</button><button data-m="quiz" aria-pressed="false">تمارين الأضداد</button></div>
+  <div id="obody"></div>
+</section>
+
+<!-- BOOK -->
+<section class="view" id="v-book">
+  <h2>تمارين الكتاب</h2>
+  <p class="sub">أسئلة الاختيار من قسم التقييم (Evaluation) في آخر كتاب 5، مقسّمة حسب الدرس.</p>
+  <div class="filters" id="bkF"></div>
+  <div id="bkList" class="tiles" style="margin-bottom:14px"></div>
+  <div id="bkQuiz"></div>
+</section>
+
+<!-- LISTEN -->
+<section class="view" id="v-listen">
+  <h2>الاستماع: رحلة عمر</h2>
+  <p class="sub">اسمع الفقرة، وتقدر تعيدها. النص مخفي، اضغط "أظهر النص" بعد ما تجاوب.</p>
+  <div class="card">
+    <div class="player"><button class="play" id="playBtn" aria-label="تشغيل">▶</button><div class="wave" id="wave"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px">
+      <div class="speed" id="speed"><button data-r="0.75">0.75×</button><button data-r="0.85" aria-pressed="true">0.85×</button><button data-r="1">1×</button></div>
+      <button class="btn ghost" id="showTx">أظهر النص</button>
+    </div>
+    <p class="note" id="ttsNote"></p>
+    <div class="transcript en" id="tx"></div>
+  </div>
+  <div id="listenQuiz"></div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="v-res">
+  <h2>نتيجتي</h2>
+  <p class="sub">الأحمر يعني أقل من 7 من 10، ارجع له.</p>
+  <div class="card" style="text-align:center"><div style="font-family:Lexend;font-size:56px;font-weight:700;line-height:1" id="bigScore">0</div><div class="note" id="bigNote"></div></div>
+  <div class="card" id="resList"></div>
+  <button class="btn ghost" id="resetAll">ابدأ من جديد (امسح كل الإجابات)</button>
+</section>
+</main>
+
+<nav class="bottom" aria-label="الأقسام"><div class="row" role="tablist">
+  <button class="nb" data-v="home" aria-selected="true"><span class="ic">🏠</span>الرئيسية</button>
+  <button class="nb" data-v="rules" aria-selected="false"><span class="ic">✏️</span>القواعد</button>
+  <button class="nb" data-v="words" aria-selected="false"><span class="ic">📖</span>الكلمات</button>
+  <button class="nb" data-v="opp" aria-selected="false"><span class="ic">⇄</span>الأضداد</button>
+  <button class="nb" data-v="book" aria-selected="false"><span class="ic">📝</span>الكتاب</button>
+  <button class="nb" data-v="listen" aria-selected="false"><span class="ic">🎧</span>استماع</button>
+  <button class="nb" data-v="res" aria-selected="false"><span class="ic">📊</span>نتيجتي</button>
+</div></nav>
+
+<script>
+const RULES = [
+{l:1,t:"السؤال بـ Which",e:"Interrogative which",
+ f:"Which + noun + …?      Which one … ?",
+ x:"<span class='en'>Which</span> = أي واحد. نستخدمها لما نختار من <b>أشياء معروفة ومحددة</b> (اثنين أو ثلاثة قدامنا). بعدها اسم أو <span class='en'>one</span>. أما <span class='en'>What</span> فهي سؤال عام بدون اختيارات محددة.",
+ ex:[["<mark>Which</mark> child is sick?","أي طفل مريض؟"],["<mark>Which</mark> arm did he hurt? — His left arm.","أي ذراع تعوّر؟"],["<mark>Which</mark> car do you like?","أي سيارة تعجبك؟"]],
+ m:["Which arm he hurt?","Which arm did he hurt?"],
+ tip:"Which = اختيار من مجموعة. What = سؤال مفتوح.",
+ q:[["___ arm did he hurt? — His right arm.",["Which","When","Where","Who"],"اختيار بين ذراعين ← Which (من تقييم الكتاب)."],
+ ["___ child is sick? — Tom.",["Which","What","Where","How"],"Which child."],
+ ["Which car ___ you like?",["do","does","are","is"],"you ← do."],
+ ["Which leg ___ she hurt yesterday?",["did","does","was","is"],"yesterday ← did."],
+ ["___ headphones is he buying? — The small ones.",["Which","Who","When","How many"],"اختيار ← Which."],
+ ["Which ___ is sore? — My left knee.",["knee","knees","a knee","the knee"],"Which + اسم بدون a/the."],
+ ["\"There are two pens. ___ one do you want?\"",["Which","What","Who","Where"],"Which one."],
+ ["Which book ___ yours? — The blue one.",["is","are","do","does"],"book مفرد ← is."],
+ ["Choose the correct question.",["Which finger did you hurt?","Which finger you hurt?","Which finger did you hurted?","Which did you finger hurt?"],"Which + finger + did + you + hurt."],
+ ["Which ___ do you need, the large or the small?",["one","ones","it","a"],"Which one."]]},
+
+{l:1,t:"one و ones بدل الاسم",e:"Indefinite pronoun one / ones",
+ f:"the + adjective + one (مفرد)      the + adjective + ones (جمع)",
+ x:"بدل ما نكرر الاسم، نقول <span class='en'>one</span> للمفرد و <span class='en'>ones</span> للجمع: <span class='en'>I like the blue car → I like the blue one.</span> وغالبًا قبلها <span class='en'>the</span> + صفة.",
+ ex:[["Do you want the red <mark>one</mark> or the blue <mark>one</mark>?","تبي الأحمر ولا الأزرق؟"],["I like the blue <mark>one</mark>.","يعجبني الأزرق"],["He's buying the small <mark>ones</mark>.","يشتري الصغار"]],
+ m:["I like the blue.","I like the blue one."],
+ tip:"one للمفرد، ones للجمع (shoes, headphones, pens).",
+ q:[["Anne: Which car do you like? Karen: I like the blue ___.",["one","of","or","ones"],"car مفرد ← one."],
+ ["Which shoes do you want? — The black ___.",["ones","one","it","them"],"shoes جمع ← ones."],
+ ["Do you want the red pen or the green ___?",["one","ones","it","a"],"pen ← one."],
+ ["Which headphones is he buying? — He's buying the small ___.",["ones","one","it","a"],"headphones جمع ← ones."],
+ ["This shirt is too small. I need a large ___.",["one","ones","it","them"],"shirt ← one."],
+ ["Which towels are clean? — The white ___.",["ones","one","it","towel"],"towels ← ones."],
+ ["That book is long. I want a short ___.",["one","ones","it","the"],"one."],
+ ["Choose the correct sentence.",["I don't like the brown ones.","I don't like the browns ones.","I don't like the brown one shoes.","I don't like brown ones the."],"the brown ones."],
+ ["Which apple do you want, the big one or the ___?",["small one","small ones","one small","small"],"the small one."],
+ ["My old phone broke, so I bought a new ___.",["one","ones","it","them"],"one."]]},
+
+{l:1,t:"الأعداد الترتيبية والتواريخ",e:"Ordinal numbers and dates",
+ f:"1st first · 2nd second · 3rd third · 4th fourth · 5th fifth … 12th twelfth · 20th twentieth",
+ x:"الأعداد الترتيبية تقول <b>الترتيب</b>: الأول، الثاني… أغلبها نضيف <span class='en'>th</span>، لكن انتبه: <span class='en'>first, second, third, fifth, eighth, ninth, twelfth, twentieth</span>. ونقرأ التاريخ: <span class='en'>August 7th = August seventh</span>. وكلمات الترتيب: <span class='en'>first, next, then, after that, last</span>.",
+ ex:[["My birthday is on May <mark>fifth</mark>.","عيد ميلادي 5 مايو"],["December is the <mark>last</mark> month of the year.","ديسمبر آخر شهر"],["Tom came <mark>first</mark>. Susan was <mark>next</mark>.","توم جا أول، بعده سوزان"]],
+ m:["August seven","August seventh"],
+ tip:"12/25 بالأمريكي = الشهر/اليوم: December twenty-fifth.",
+ q:[["The ___ month of the year is December.",["last","large","long","first"],"آخر شهر ← last (من تقييم الكتاب)."],
+ ["The first month of the year is ___.",["January","December","March","June"],"January."],
+ ["3rd = ___",["third","threeth","thirth","three"],"third."],
+ ["5th = ___",["fifth","fiveth","fivth","five"],"fifth."],
+ ["12th = ___",["twelfth","twelveth","twelvth","twelve"],"twelfth."],
+ ["2nd = ___",["second","twoth","twond","secondth"],"second."],
+ ["Tom came on August 6th. Susan came on August 7th. Susan came ___.",["next","first","last","before"],"بعده ← next."],
+ ["How do you say 9th?",["ninth","nineth","ninety","nine"],"ninth بدون e."],
+ ["It's her 16th birthday. She is ___ years old.",["sixteen","sixteenth","sixty","six"],"العمر بالعدد العادي."],
+ ["Dina came after everyone. She was ___.",["last","first","next","second"],"الأخير ← last."]]},
+
+{l:1,t:"الربط بـ or",e:"Coordinating conjunction or",
+ f:"A or B?      Did you read or write?      I need a pen or a pencil.",
+ x:"<span class='en'>or</span> = أو / ولا. نستخدمها للـ<b>اختيار</b> بين شيئين. وفي السؤال: <span class='en'>Do you want tea or coffee?</span> والجواب يكون واحد منهم مو yes/no.",
+ ex:[["I need a pen <mark>or</mark> a pencil.","أحتاج قلم حبر أو رصاص"],["Did you read <mark>or</mark> write the sentence?","قريت الجملة ولا كتبتها؟"],["Did Jack hurt his arm <mark>or</mark> his leg?","تعوّر في ذراعه ولا رجله؟"]],
+ m:["Do you want tea or coffee? — Yes.","Do you want tea or coffee? — Tea, please."],
+ tip:"and = الاثنين. or = واحد منهم.",
+ q:[["Did Jack hurt his arm ___ his leg?",["or","one","of","and"],"اختيار ← or."],
+ ["I need a pen ___ a pencil. Either is OK.",["or","and","but","so"],"or."],
+ ["Do you want the red one ___ the blue one?",["or","of","one","so"],"or."],
+ ["Do you want tea or coffee? — ___",["Coffee, please.","Yes, I do.","No, I don't.","Yes, please."],"جواب سؤال or = اختيار."],
+ ["Did you read ___ write the sentence?",["or","one","of","so"],"or."],
+ ["You can pay with cash ___ a card.",["or","of","one","an"],"or."],
+ ["Is your birthday in May ___ June?",["or","and","so","but"],"or."],
+ ["Choose the correct question.",["Did he go by car or by bus?","Did he go by car of by bus?","Did he went by car or bus?","He did go by car or by bus?"],"or + did + go."],
+ ["Which do you want, cake ___ pie?",["or","and","of","so"],"or."],
+ ["Is the meeting today ___ tomorrow? — Tomorrow.",["or","and","so","but"],"or."]]},
+
+{l:2,t:"There is و There are",e:"Nonreferential there + BE",
+ f:"There is + singular / uncountable      There are + plural      Is there …? / Are there …?",
+ x:"<span class='en'>There is / There are</span> = فيه / يوجد. <span class='en'>There is</span> مع المفرد والأشياء اللي ما تنعد (milk, soap). <span class='en'>There are</span> مع الجمع. والنفي <span class='en'>There isn't / There aren't</span>، والسؤال نقلب: <span class='en'>Is there…? Are there…?</span>",
+ ex:[["<mark>There is</mark> a washcloth on the sink.","فيه ليفة على المغسلة"],["<mark>Are there</mark> towels in the bathroom? — Yes, <mark>there are</mark>.","فيه مناشف في الحمام؟"],["<mark>There isn't</mark> any milk in the bottle.","ما فيه حليب في العلبة"]],
+ m:["There is two towels.","There are two towels."],
+ tip:"Is there a…? ← Yes, there is. / No, there isn't.",
+ q:[["A: Is there a desk in the room? B: Yes, ___.",["there is","they is","they are","it is"],"Is there ← there is (من تقييم الكتاب)."],
+ ["A: ___ any dry towels? B: Yes, there are.",["Are there","Is there","Was","Do you"],"towels جمع ← Are there."],
+ ["___ a clock on the wall. It's 9:30.",["There is","There are","It is","They are"],"مفرد ← There is."],
+ ["___ a few pencils on Peter's desk.",["There are","There is","Is there","It is"],"جمع ← There are."],
+ ["___ a map in the classroom? — No, there isn't.",["Is there","Are there","There is","Does there"],"Is there."],
+ ["Are there any people in the school? — No, ___. Today is Sunday.",["there aren't","there isn't","they aren't","it isn't"],"No, there aren't."],
+ ["___ any milk in the bottle. Let's go to the store.",["There isn't","There aren't","Isn't there","It isn't"],"milk ما ينعد ← There isn't."],
+ ["Is there a little shampoo in the bathroom? — Yes, ___.",["there is","there are","it is","they are"],"Yes, there is."],
+ ["___ any clean towels. We need to wash some.",["There aren't","There isn't","They aren't","Aren't there"],"جمع نفي ← There aren't."],
+ ["Choose the correct sentence.",["There are ten desks in the classroom.","There is ten desks in the classroom.","There are ten desk in the classroom.","They are ten desks in the classroom."],"There are + جمع."]]},
+
+{l:2,t:"some و any",e:"Indefinite some / any",
+ f:"(+) some      (−) not … any      (?) any / some",
+ x:"<span class='en'>some</span> = شوية / بعض، في الجمل <b>المثبتة</b>. <span class='en'>any</span> = أي، في <b>النفي</b> و<b>الأسئلة</b>. ومع طلب أو عرض مؤدب نقول some بالسؤال: <span class='en'>Do you want some coffee?</span>",
+ ex:[["I have <mark>some</mark> soap.","عندي صابون"],["No, I <mark>don't</mark> have <mark>any</mark> soap.","ما عندي صابون"],["Is there <mark>any</mark> soap?","فيه صابون؟"]],
+ m:["I don't have some money.","I don't have any money."],
+ tip:"شيك على الجملة: فيها not؟ ← any.",
+ q:[["A: Do you have some coffee? B: No, ___.",["I don't have any","I don't have some","I have any","I didn't"],"نفي ← any (من تقييم الكتاب)."],
+ ["Mitch doesn't have ___ money.",["any","no","many","lots"],"doesn't ← any."],
+ ["I need ___ toothpaste. Let's go to the drugstore.",["some","any","a","many"],"مثبت ← some."],
+ ["Is there ___ soap? — Yes, there is some.",["any","a","many","an"],"سؤال ← any."],
+ ["There aren't ___ towels in the bathroom.",["any","some","a","much"],"نفي ← any."],
+ ["We have ___ apples. Do you want one?",["some","any","a","much"],"مثبت ← some."],
+ ["Are there ___ toothbrushes? — No, there aren't any.",["any","some","a","much"],"سؤال ← any."],
+ ["Would you like ___ tea?",["some","any","many","a"],"عرض مؤدب ← some."],
+ ["Choose the correct sentence.",["I don't need any shampoo.","I don't need some shampoo.","I need any shampoo.","I not need any shampoo."],"don't + any."],
+ ["She bought ___ butter and salt.",["some","any","many","a"],"some."]]},
+
+{l:2,t:"a few / a little / a lot of",e:"Indefinite a few, a little, a lot of / lots of",
+ f:"a few + plural (ينعد)      a little + uncountable (ما ينعد)      a lot of / lots of + الاثنين",
+ x:"<span class='en'>a few</span> = شوية، مع الأشياء اللي <b>تنعد</b> (spoons, eggs). <span class='en'>a little</span> = شوية، مع الأشياء اللي <b>ما تنعد</b> (sugar, milk, shampoo). <span class='en'>a lot of / lots of</span> = كثير، مع الاثنين.",
+ ex:[["I have <mark>a little</mark> sugar and <mark>a few</mark> spoons.","عندي شوية سكر وكم ملعقة"],["There is <mark>a little</mark> shampoo in the bottle.","فيه شوية شامبو"],["We need <mark>a lot of</mark> milk.","نحتاج حليب كثير"]],
+ m:["a little eggs","a few eggs"],
+ tip:"تقدر تعدّها (1، 2، 3)؟ ← a few. ما تقدر ← a little.",
+ q:[["There are ___ crumbs on the table.",["a few","a little","any","a lot"],"crumbs تنعد ← a few (من تقييم الكتاب)."],
+ ["Monica needs ___ sugar.",["a little","a few","any","a lots of"],"sugar ما ينعد ← a little."],
+ ["He has ___ eggs.",["a few","a little","much","a lot"],"eggs ← a few."],
+ ["There is ___ shampoo in the bottle.",["a little","a few","many","a lots"],"shampoo ← a little."],
+ ["We need ___ milk for the cake.",["a lot of","a few","many","a lots"],"a lot of مع الاثنين."],
+ ["I have ___ friends in Texas.",["a few","a little","much","a lot"],"friends ← a few."],
+ ["Add ___ salt to the soup.",["a little","a few","many","lots"],"salt ← a little."],
+ ["There are ___ of towels in the bathroom.",["lots","a lot","a few","a little"],"lots of."],
+ ["Choose the correct sentence.",["I have a little money.","I have a few money.","I have a little dollars.","I have a lots of money."],"money ما ينعد ← a little."],
+ ["She bought ___ toothbrushes.",["a few","a little","much","a lot"],"toothbrushes ← a few."]]},
+
+{l:2,t:"can للإمكانية: Where can I …?",e:"Modal can: possibility",
+ f:"Where can I + verb …?      You can + verb …      Can I + verb …?",
+ x:"<span class='en'>can</span> هنا = <b>ممكن</b> (الشي متاح أو ممكن). مثلًا وين ممكن ألقى شامبو؟ <span class='en'>Where can I get shampoo? — You can get it at the drugstore.</span> بعدها فعل مجرد.",
+ ex:[["<mark>Where can</mark> I get shampoo? — You <mark>can</mark> get it at a drugstore.","وين ألقى شامبو؟"],["<mark>Can</mark> I drive to Los Angeles? — Yes, you <mark>can</mark>.","أقدر أسوق للوس أنجلوس؟"],["You <mark>can</mark> get a haircut at the barbershop.","تقدر تحلق عند الحلاق"]],
+ m:["Where I can get soap?","Where can I get soap?"],
+ tip:"drugstore = صيدلية/أدوات. barbershop = حلاق. grocery store = بقالة.",
+ q:[["A: ___ you walk home? B: No, I can't.",["Can","May","Must","Did"],"No, I can't ← Can."],
+ ["Where can I ___ a haircut?",["get","gets","to get","got"],"can + get."],
+ ["You need a haircut. — I know. I'm going to the ___ this afternoon.",["barbershop","commissary","grocery store","drugstore"],"قصة شعر ← barbershop."],
+ ["You can buy toothpaste at a ___.",["drugstore","barbershop","bank","gate"],"drugstore."],
+ ["Where ___ I buy a towel?",["can","do can","am","cans"],"Where can I."],
+ ["Can you get a shave in a barbershop? — Yes, you ___.",["can","can't","do","are"],"نعم ممكن ← can."],
+ ["Can you go in a bank at midnight? — No, you ___.",["can't","can","do","may"],"البنك مسكّر ← can't."],
+ ["You can ___ food at a grocery store.",["buy","buys","to buy","bought"],"can + buy."],
+ ["Choose the correct question.",["Where can I wash my hands?","Where I can wash my hands?","Where can I to wash my hands?","Where can I washes my hands?"],"Where + can + I + wash."],
+ ["Jean needed a haircut. She went to ___ one.",["get","have","do","make"],"get a haircut."]]},
+
+{l:3,t:"المستقبل بـ will",e:"Future with will (affirmative / negative)",
+ f:"subject + will + base verb      will not = won't      I'll · he'll · she'll · we'll · they'll",
+ x:"<span class='en'>will</span> للكلام عن <b>المستقبل</b>. بعدها فعل مجرد، وما تتغير مع he/she. الاختصار: <span class='en'>I will = I'll</span>. والنفي <span class='en'>will not = won't</span>.",
+ ex:[["He <mark>will be</mark> at the library tonight.","بيكون في المكتبة الليلة"],["We <mark>will graduate</mark> tomorrow.","بنتخرج بكرة"],["No, he <mark>won't</mark>. <mark>He'll be</mark> in class.","لا، بيكون في الفصل"]],
+ m:["She will goes to Houston.","She will go to Houston."],
+ tip:"won't = will not (مو want).",
+ q:[["We ___ to Houston next week.",["will fly","flew","flies","flying"],"next week ← will fly."],
+ ["Sue's school will end next week. She will ___.",["graduate","graduates","graduated","graduating"],"will + فعل مجرد."],
+ ["He ___ be at the library tonight.",["will","wills","is will","does"],"will."],
+ ["I'll come back ___ one week.",["in","off","from","on"],"in one week = بعد أسبوع (من تقييم الكتاب)."],
+ ["She ___ depart from New York tonight.",["will","is","does","has"],"will depart."],
+ ["He won't ___ his car. He'll walk.",["drive","drives","drove","driving"],"won't + drive."],
+ ["\"won't\" means ___.",["will not","want not","was not","would"],"won't = will not."],
+ ["Flight 11 ___ at 4:40 p.m.",["will arrive","will arrives","arrive will","will arriving"],"will + arrive."],
+ ["Choose the correct sentence.",["They'll take a trip to San Diego.","They'll takes a trip to San Diego.","They will to take a trip.","They wills take a trip."],"They'll + take."],
+ ["I ___ be late. Don't worry.",["won't","willn't","don't will","not will"],"won't."]]},
+
+{l:3,t:"السؤال بـ will",e:"Questions with will",
+ f:"Will + subject + verb …?  — Yes, he will. / No, he won't.      Wh- + will + subject + verb?",
+ x:"للسؤال نقدّم <span class='en'>will</span>: <span class='en'>Will he be at the library?</span> والجواب القصير: <span class='en'>Yes, he will. / No, he won't.</span> ومع كلمات السؤال: <span class='en'>When will…? Where will…? Which flights will…?</span>",
+ ex:[["<mark>Will</mark> he <mark>be</mark> at the library tomorrow? — No, he <mark>won't</mark>.","بيكون في المكتبة بكرة؟"],["<mark>When will</mark> he go to class?","متى بيروح الحصة؟"],["<mark>Where will</mark> flight 27 go? — It will go to Nashville.","وين بتروح رحلة 27؟"]],
+ m:["When he will go?","When will he go?"],
+ tip:"الجواب القصير ما نختصر فيه Yes: نقول Yes, I will (مو Yes, I'll).",
+ q:[["___ you work in Canada next year?",["Will","Make","Has to","Have to"],"مستقبل ← Will (من تقييم الكتاب)."],
+ ["When will flight 11 ___?",["arrive","arrives","arrived","arriving"],"will + arrive."],
+ ["Will he be in class tomorrow? — Yes, he ___.",["will","does","is","won't"],"Yes, he will."],
+ ["Will they come back tonight? — No, they ___.",["won't","don't","aren't","willn't"],"No, they won't."],
+ ["___ will flight 27 go? — It will go to Nashville.",["Where","When","Who","How much"],"مكان ← Where."],
+ ["___ will the ticket cost? — $173.",["How much","How many","Where","Which"],"السعر ← How much."],
+ ["Will this bus ___ at the library?",["stop","stops","stopped","stopping"],"will + stop."],
+ ["___ flights will go to San Francisco? — Flights 22 and 08.",["Which","Who","Where","What time"],"اختيار ← Which."],
+ ["Choose the correct question.",["When will you pick up your ticket?","When you will pick up your ticket?","When will you picks up your ticket?","Will when you pick up your ticket?"],"When + will + you + pick up."],
+ ["Will you ___ a reservation today?",["make","makes","made","making"],"will + make."]]},
+
+{l:4,t:"How much / How many و much / many",e:"How much / how many; much / many",
+ f:"How many + plural?  many + plural      How much + uncountable?  much + uncountable",
+ x:"<span class='en'>How many / many</span> مع الأشياء اللي <b>تنعد</b> (cups, eggs, children). <span class='en'>How much / much</span> مع اللي <b>ما تنعد</b> (sugar, water, money, time). و <span class='en'>much</span> تجي كثير في النفي والسؤال: <span class='en'>I don't need much sugar.</span>",
+ ex:[["<mark>How much</mark> sugar do you need?","كم سكر تحتاج؟"],["I don't need <mark>much</mark> sugar.","ما أحتاج سكر كثير"],["<mark>How many</mark> cups of coffee did you drink?","كم كوب قهوة شربت؟"]],
+ m:["How many money do you have?","How much money do you have?"],
+ tip:"money و time و water ما تنعد ← much.",
+ q:[["___ cups of coffee did you drink yesterday?",["How many","How much"],"cups تنعد ← How many."],
+ ["___ children are in that room?",["How many","How much"],"children ← How many."],
+ ["___ sugar did he put in his tea?",["How much","How many"],"sugar ← How much."],
+ ["___ money do you have?",["How much","How many"],"money ← How much."],
+ ["___ water is in that bottle?",["How much","How many"],"water ← How much."],
+ ["___ time do you need to do your homework?",["How much","How many"],"time ← How much."],
+ ["There isn't ___ salt in the soup.",["much","many","a","the"],"salt ← much (من تقييم الكتاب)."],
+ ["Do you need ___ cups?",["many","much","a little","a"],"cups ← many."],
+ ["I don't need ___ sugar.",["much","many","a few","few"],"much."],
+ ["___ pieces of candy did your children eat?",["How many","How much"],"pieces تنعد ← How many."]]},
+
+{l:4,t:"a / an / the",e:"Articles a, an, the",
+ f:"a + consonant sound · an + vowel sound (أول مرة)      the (شي معروف أو مذكور قبل)",
+ x:"<span class='en'>a / an</span> لشي <b>أول مرة</b> نذكره أو أي واحد. <span class='en'>an</span> قبل صوت حرف علة (an onion, an egg). <span class='en'>the</span> لشي <b>معروف</b> أو ذكرناه قبل: <span class='en'>She made a cake. We ate the cake.</span>",
+ ex:[["She made <mark>a</mark> cake. We ate <mark>the</mark> cake.","سوت كيكة، أكلنا الكيكة"],["I put <mark>an</mark> onion in the soup.","حطيت بصلة في الشوربة"],["I see <mark>a</mark> pen on <mark>the</mark> desk.","أشوف قلم على الطاولة"]],
+ m:["I ate a onion.","I ate an onion."],
+ tip:"الصوت مو الحرف: an hour (h ما تنطق)، a university (يُنطق يو).",
+ q:[["She made a cake. We ate ___ cake.",["the","a","an","any"],"ذكرناها قبل ← the."],
+ ["I put ___ onion in the soup.",["an","a","the","any"],"onion يبدأ بصوت علة ← an."],
+ ["Did you get ___ new table?",["a","an","any","much"],"أول مرة ← a."],
+ ["We gave ___ old table to our son.",["the","a","an","any"],"الطاولة المعروفة ← the."],
+ ["I put half ___ pound of carrots.",["a","an","the","any"],"half a pound."],
+ ["They went to see ___ movie yesterday.",["a","first","it","two"],"a movie (من تقييم الكتاب)."],
+ ["___ egg is on the plate.",["An","A","Any","Much"],"egg ← An."],
+ ["I see a pen on ___ desk. It's my desk.",["the","a","an","any"],"الطاولة المعروفة ← the."],
+ ["Choose the correct sentence.",["I need an apple and a banana.","I need a apple and a banana.","I need an apple and an banana.","I need the apple and an banana."],"an apple, a banana."],
+ ["He'll like ___ brown tie, I think.",["the","a","an","any"],"وحدة من الاثنين المعروفين ← the."]]},
+
+{l:4,t:"have to و don't have to",e:"Modal have to (necessity)",
+ f:"have / has to + verb (لازم)      don't / doesn't have to + verb (مو لازم)      had to (لازم بالماضي)",
+ x:"<span class='en'>have to</span> = <b>لازم</b>. مع he/she: <span class='en'>has to</span>. بالماضي: <span class='en'>had to</span>. والسؤال: <span class='en'>Does she have to…?</span>. وانتبه: <span class='en'>don't have to</span> = <b>مو لازم</b> (مو ممنوع).",
+ ex:[["We <mark>have to</mark> take a test.","لازم ناخذ اختبار"],["<mark>Does</mark> she <mark>have to</mark> go to the store? — No, she <mark>doesn't have to</mark>.","لازم تروح المحل؟ لا مو لازم"],["I <mark>had to</mark> study last night.","كان لازم أذاكر أمس"]],
+ m:["She have to go.","She has to go."],
+ tip:"must not = ممنوع. don't have to = مو لازم، بكيفك.",
+ q:[["Lt Gregg: Do you study tonight? Lt Yates: Yes, I ___ — I have a test tomorrow.",["have to","must to","will to","much"],"لازم ← have to."],
+ ["It's not necessary to have an ID card to see a movie. = ___ have an ID card.",["You don't have to","You must","You can","You have"],"مو ضروري ← don't have to."],
+ ["Do I have to take the test? — Yes, you ___.",["must","mustn't","don't","won't"],"لازم ← Yes, you must (من تمرين المطابقة)."],
+ ["She ___ go to the store. She needs milk.",["has to","have to","having to","has"],"She ← has to."],
+ ["___ she have to go to the store?",["Does","Do","Is","Has"],"Does she have to…?"],
+ ["No, she doesn't ___ to.",["have","has","had","having"],"doesn't + have."],
+ ["Yesterday I ___ work late.",["had to","have to","has to","must"],"الماضي ← had to."],
+ ["You ___ come tomorrow. It's a holiday.",["don't have to","have to","has to","must"],"إجازة ← مو لازم."],
+ ["Choose the correct sentence.",["He has to dial the number.","He have to dial the number.","He has to dials the number.","He has dial the number."],"has to + dial."],
+ ["This is an old telephone. You have to ___ the numbers.",["dial","make","makes","diale"],"dial (من تقييم الكتاب)."]]},
+
+{l:4,t:"كلمات الكمية: a gallon of, a slice of…",e:"Measure words: a gallon of, a slice of, a piece of…",
+ f:"a gallon of milk · a slice of pie · a piece of paper · a tube of toothpaste · a dozen eggs · a bowl of soup",
+ x:"الأشياء اللي ما تنعد نعدّها بكلمة كمية + <span class='en'>of</span>: <span class='en'>a gallon of milk, a pound of carrots, a slice of cake, a cup of coffee</span>. وانتبه: <span class='en'>a dozen eggs</span> (بدون of)، و <span class='en'>half a dozen</span> = 6.",
+ ex:[["Will you buy <mark>a gallon of</mark> milk, please?","تشتري جالون حليب؟"],["Did you have <mark>a slice of</mark> pie?","أكلت قطعة فطيرة؟"],["She'll buy <mark>a tube of</mark> toothpaste.","بتشتري أنبوبة معجون"]],
+ m:["a dozen of eggs","a dozen eggs"],
+ tip:"4 quarts = 1 gallon. 2000 lbs = 1 ton. 16 oz = 1 pound.",
+ q:[["Will you buy ___ milk, please?",["a gallon of","a tube of","half a pound of","a dozen"],"الحليب بالجالون."],
+ ["Did you have a ___ of pie?",["slice","glass","plate","fork"],"slice of pie."],
+ ["Do you have a ___ of paper for me to write a telephone number?",["piece","slice","dial","dish"],"piece of paper."],
+ ["She'll buy a ___ of toothpaste.",["tube","ton","bottle","bowl"],"tube of toothpaste."],
+ ["Four quarts make a(n) ___.",["gallon","pound","ounce","bottle"],"4 quarts = gallon."],
+ ["2000 lbs. make a ___.",["ton","tube","kg","half a pound"],"2000 lbs = ton."],
+ ["I needed ___ eggs to make these 2 cakes.",["half a dozen","half dozen","a half of dozen","half dozen of"],"half a dozen."],
+ ["I can't find a ___ for the soup.",["bowl","fork","can","glass"],"الشوربة في bowl."],
+ ["I'd like a ___ of water.",["glass","slice","tube","dozen"],"glass of water."],
+ ["Choose the correct phrase.",["a dozen eggs","a dozen of eggs","a dozens eggs","dozen of egg"],"a dozen eggs."]]}
+];
+
+const STORY = "Next Friday, Sergeant Omar will take a trip to Chicago. He made a reservation with a travel agent last week. He bought a round-trip ticket on a small airline. His flight will depart at seven fifteen in the morning, and it will arrive at ten fifteen. Yesterday, Omar hurt his left ankle. It was sore, so he went to the doctor. The doctor gave him some medicine. Today his ankle is better. This evening, Omar has to pack his suitcase. First, he will go to the drugstore. He needs a toothbrush, a tube of toothpaste, and a little shampoo. There aren't any clean towels in his room, so he will buy a few new ones. Then he will go to the grocery store and buy a gallon of milk and half a dozen eggs. He doesn't have to buy much food, because he won't be home for a week.";
+
+const LQ = {l:"L",t:"الاستماع",q:[
+ ["Where will Omar go next Friday?",["To Chicago","To Houston","To San Diego","To New York"],"will take a trip to Chicago."],
+ ["Who did he make a reservation with?",["A travel agent","His friend","The doctor","An airline pilot"],"with a travel agent."],
+ ["What kind of ticket did he buy?",["Round-trip","One-way","A bus ticket","A train ticket"],"a round-trip ticket."],
+ ["When will his flight arrive?",["At 10:15","At 7:15","At 4:40","At noon"],"it will arrive at ten fifteen."],
+ ["What did Omar hurt?",["His left ankle","His right knee","His left arm","His back"],"hurt his left ankle."],
+ ["What did the doctor give him?",["Some medicine","A ticket","A towel","Some milk"],"some medicine."],
+ ["What does Omar have to do this evening?",["Pack his suitcase","Go to the doctor","Make a reservation","Wash his car"],"has to pack his suitcase."],
+ ["What will he buy at the drugstore?",["A toothbrush, toothpaste, and shampoo","Milk and eggs","A suitcase","Medicine"],"toothbrush, toothpaste, shampoo."],
+ ["Why will he buy towels?",["There aren't any clean towels.","He likes towels.","The doctor said so.","They are cheap."],"There aren't any clean towels."],
+ ["Why doesn't he have to buy much food?",["He won't be home for a week.","He isn't hungry.","He has a lot of food.","The store is closed."],"he won't be home for a week."]]};
+
+const VERBS=[["hurt","hurt","يأذي، يوجع"],["dry","dried","ينشّف"],["get","got","يحصل، يجيب"],["come back","came back","يرجع"],["go back","went back","يرجع (لمكان)"],["meet","met","يقابل"],["have to","had to","لازم"],["make","made","يسوي"],["take","took","ياخذ"],["buy","bought","يشتري"],["give","gave","يعطي"],["fly","flew","يطير"],["sit","sat","يجلس"],["put","put","يحط"],["eat","ate","ياكل"],["drink","drank","يشرب"],["think","thought","يفكر، يظن"],["pick up","picked up","يستلم"]];
+
+const LESSON_NAMES={1:["What's Wrong?","جسم الإنسان والمرض"],2:["Where Can I Get Shampoo?","الحمام والتسوّق"],3:["I'll Take a Trip","السفر والمستقبل"],4:["I'll Buy a Gallon of Milk","الأكل والكميات"]};
+
+const VIZ={
+"Indefinite pronoun one / ones":`<table><tr><th>الاسم</th><th>البديل</th></tr><tr><td class="en">the blue car</td><td class="en">the blue one</td></tr><tr><td class="en">the small headphones</td><td class="en">the small ones</td></tr></table>`,
+"Ordinal numbers and dates":`<table><tr><th>العدد</th><th>الترتيبي</th></tr><tr><td class="en">1 · 2 · 3</td><td class="en">first · second · third</td></tr><tr><td class="en">5 · 8 · 9</td><td class="en">fifth · eighth · ninth</td></tr><tr><td class="en">12 · 20</td><td class="en">twelfth · twentieth</td></tr><tr><td class="en">4, 6, 7, 10…</td><td class="en">+ th</td></tr></table>`,
+"Nonreferential there + BE":`<table><tr><th></th><th>مفرد / ما ينعد</th><th>جمع</th></tr><tr><td>(+)</td><td class="en">There is</td><td class="en">There are</td></tr><tr><td>(−)</td><td class="en">There isn't</td><td class="en">There aren't</td></tr><tr><td>(?)</td><td class="en">Is there…?</td><td class="en">Are there…?</td></tr></table>`,
+"Indefinite a few, a little, a lot of / lots of":`<table><tr><th>ينعد (eggs, spoons)</th><th>ما ينعد (sugar, milk)</th></tr><tr><td class="en">a few</td><td class="en">a little</td></tr><tr><td class="en">many</td><td class="en">much</td></tr><tr><td class="en">How many…?</td><td class="en">How much…?</td></tr><tr><td colspan="2" class="en">a lot of / lots of (للاثنين)</td></tr></table>`,
+"Measure words: a gallon of, a slice of, a piece of…":`<table><tr><th>الكمية</th><th>مثال</th></tr><tr><td class="en">gallon / quart / pint</td><td class="en">a gallon of milk</td></tr><tr><td class="en">pound / ounce</td><td class="en">a pound of carrots</td></tr><tr><td class="en">slice / piece</td><td class="en">a slice of cake</td></tr><tr><td class="en">tube / bottle / can</td><td class="en">a tube of toothpaste</td></tr><tr><td class="en">dozen</td><td class="en">a dozen eggs</td></tr></table>`
+};
+
+const WORDS=[
+["ankle","كاحل","n",1],["arm","ذراع","n",1],["body","جسم","n",1],["bone","عظم","n",1],["date","تاريخ","n",1],["drugs","أدوية","n",1],["ear","أذن","n",1],["elbow","كوع","n",1],["eye","عين","n",1],["eyebrow","حاجب","n",1],["eyelash","رمش","n",1],["eyelid","جفن","n",1],["finger","إصبع","n",1],["fingernail","ظفر اليد","n",1],["foot / feet","قدم / أقدام","n",1],["hand","يد","n",1],["head","رأس","n",1],["heel","كعب","n",1],["knee","ركبة","n",1],["leg","رجل","n",1],["limb","طرف (ذراع أو رجل)","n",1],["lip","شفة","n",1],["medicine","دواء","n",1],["mouth","فم","n",1],["muscle","عضلة","n",1],["nail","ظفر","n",1],["neck","رقبة","n",1],["nose","أنف","n",1],["order","ترتيب","n",1],["part","جزء","n",1],["shoulder","كتف","n",1],["skin","جلد","n",1],["throat","حلق","n",1],["thumb","إبهام","n",1],["toe","إصبع القدم","n",1],["tongue","لسان","n",1],["trunk","جذع الجسم","n",1],["wrist","معصم","n",1],["hurt","يوجع، يأذي","v",1],["move","يحرّك","v",1],["point (to)","يأشّر على","v",1],["touch","يلمس","v",1],["about","عن","prep",1],["large","كبير","adj",1],["last","آخر، الأخير","adj",1],["left","يسار","adj",1],["long","طويل","adj",1],["next","التالي","adj",1],["right","يمين","adj",1],["short","قصير","adj",1],["sore","يوجع، ملتهب","adj",1],["then","بعدين","adv",1],["which","أي (اختيار)","pron",1],["What's the matter?","وش فيك؟","exp",1],["take medicine","ياخذ دوا","exp",1],
+["barbershop","محل حلاقة","n",2],["bathroom","حمام","n",2],["birthday","عيد ميلاد","n",2],["brush","فرشاة","n",2],["butter","زبدة","n",2],["comb","مشط","n",2],["drugstore","صيدلية","n",2],["face","وجه","n",2],["grocery store","بقالة","n",2],["hair","شعر","n",2],["haircut","قصة شعر","n",2],["mirror","مراية","n",2],["pepper","فلفل أسود","n",2],["pocket","جيب","n",2],["razor","موس حلاقة","n",2],["salt","ملح","n",2],["shampoo","شامبو","n",2],["sink","مغسلة","n",2],["soap","صابون","n",2],["soup","شوربة","n",2],["subject","موضوع، مادة","n",2],["sugar","سكر","n",2],["thing","شي","n",2],["toilet paper","مناديل حمام","n",2],["tooth / teeth","سن / أسنان","n",2],["toothbrush","فرشة أسنان","n",2],["toothpaste","معجون أسنان","n",2],["towel","منشفة","n",2],["washcloth","ليفة، منشفة وجه","n",2],["change","يغيّر","v",2],["dry → dried","ينشّف","v",2],["get → got","يحصل، يجيب","v",2],["need (to)","يحتاج","v",2],["rinse","يشطف","v",2],["wash","يغسل","v",2],["a few","شوية (ينعد)","adj",2],["a little","شوية (ما ينعد)","adj",2],["a lot of / lots of","كثير","adj",2],["any","أي","adj",2],["some","بعض، شوية","adj",2],["clean","نظيف","adj",2],["dirty","وسخ","adj",2],["only","بس، فقط","adv",2],
+["airline","شركة طيران","n",3],["airport","مطار","n",3],["arrival","وصول","n",3],["button","زر","n",3],["customer","زبون","n",3],["departure","مغادرة","n",3],["doorknob","مقبض الباب","n",3],["flight","رحلة طيران","n",3],["gate","بوابة","n",3],["graduation","تخرج","n",3],["handle","مقبض","n",3],["instructions","تعليمات","n",3],["key","مفتاح","n",3],["lock","قفل / يقفل","n",3],["reservation","حجز","n",3],["sleeve","كم القميص","n",3],["suitcase","شنطة سفر","n",3],["ticket","تذكرة","n",3],["travel agent","وكيل سفر","n",3],["trip","رحلة","n",3],["twin","توأم","n",3],["zipper","سحّاب","n",3],["arrive","يوصل","v",3],["come back → came back","يرجع","v",3],["depart (from)","يغادر","v",3],["graduate","يتخرج","v",3],["meet → met","يقابل","v",3],["pack","يحزم الشنطة","v",3],["pick up","يستلم، ياخذ","v",3],["pull","يسحب","v",3],["push","يدفع","v",3],["return","يرجع","v",3],["sharpen","يبري (القلم)","v",3],["turn on / turn off","يشغّل / يطفّي","v",3],["will / won't","سوف / لن","modal",3],["one-way","ذهاب فقط","adj",3],["round-trip","ذهاب وعودة","adj",3],["tonight","الليلة","adv",3],["together","مع بعض","adv",3],["make a reservation","يسوي حجز","exp",3],["take a trip","يروح رحلة","exp",3],
+["bowl","زبدية، صحن عميق","n",4],["bottle","علبة، قارورة","n",4],["cake","كيكة","n",4],["can","علبة معدنية","n",4],["candy","حلاوة","n",4],["carrot","جزر","n",4],["cheese","جبن","n",4],["chocolate","شوكولاتة","n",4],["cookie","بسكوت","n",4],["corn","ذرة","n",4],["dessert","حلى","n",4],["dish","صحن","n",4],["dozen","درزن (12)","n",4],["fork","شوكة","n",4],["gallon","جالون","n",4],["glass","كاس","n",4],["ham","لحم خنزير مقدّد","n",4],["ice cream","آيس كريم","n",4],["knife / knives","سكين / سكاكين","n",4],["lettuce","خس","n",4],["napkin","منديل","n",4],["onion","بصل","n",4],["piece","قطعة","n",4],["pie","فطيرة","n",4],["plate","صحن","n",4],["potato","بطاطس","n",4],["pound","رطل (باوند)","n",4],["quart","ربع جالون","n",4],["receiver","سماعة التلفون","n",4],["sandwich","ساندويتش","n",4],["slice","شريحة","n",4],["spoon","ملعقة","n",4],["tomato","طماطم","n",4],["tube","أنبوبة","n",4],["vegetable","خضار","n",4],["dial","يتصل (يدير الأرقام)","v",4],["have to → had to","لازم","v",4],["make → made","يسوي","v",4],["among","بين (أكثر من اثنين)","prep",4],["between","بين (اثنين)","prep",4],["half","نص","n",4],["many","كثير (ينعد)","adj",4],["much","كثير (ما ينعد)","adj",4],["I think I'll pass the test.","أظن بنجح في الاختبار","exp",4]];
+
+const OPP=[
+["left","يسار","right","يمين"],["long","طويل","short","قصير"],["large","كبير","small","صغير"],["first","أول","last","آخر"],["sore","يوجع","okay","زين"],["clean","نظيف","dirty","وسخ"],["wash","يغسل","dry","ينشّف"],["a few","شوية","a lot of","كثير"],["some","بعض","any (−)","أي (نفي)"],["there is","فيه (مفرد)","there are","فيه (جمع)"],["arrival","وصول","departure","مغادرة"],["arrive","يوصل","depart","يغادر"],["push","يدفع","pull","يسحب"],["turn on","يشغّل","turn off","يطفّي"],["lock","يقفل","unlock","يفتح القفل"],["one-way","ذهاب فقط","round-trip","ذهاب وعودة"],["go","يروح","come back","يرجع"],["will","سوف","won't","لن"],["together","مع بعض","alone","لحاله"],["tonight","الليلة","last night","البارحة"],["many","كثير (ينعد)","few","قليل (ينعد)"],["much","كثير (ما ينعد)","little","قليل (ما ينعد)"],["have to","لازم","don't have to","مو لازم"],["full","مليان","empty","فاضي"],["hot","حار","cold","بارد"],["buy","يشتري","sell","يبيع"],["between","بين اثنين","among","بين مجموعة"],["half","نص","whole","كامل"],["head","رأس","foot","قدم"],["top","فوق","bottom","تحت"]];
+
+const OQ=[
+["Kim didn't hurt her right leg. She hurt her ___ leg.",["left","short","one","next"],"عكس right ← left (من تقييم الكتاب)."],
+["That book has 1,345 pages. It's a ___ book.",["long","short","last","sore"],"صفحات كثير ← long."],
+["My hands are dirty. I need to ___ them.",["wash","dry","dirty","rinse off"],"عكس dirty ← تغسلها لتكون نظيفة."],
+["The flight didn't arrive at 7:15. It ___ at 7:15.",["departed","arrived","came back","stopped"],"عكس arrive ← depart."],
+["Don't push the door. ___ it.",["Pull","Push","Lock","Turn"],"عكس push ← pull."],
+["Is the TV on? — No, I turned it ___.",["off","on","in","from"],"عكس on ← off."],
+["I don't want a one-way ticket. I want a ___ ticket.",["round-trip","one-way","push-button","next"],"عكس one-way ← round-trip."],
+["December isn't the first month. It's the ___ month.",["last","next","long","large"],"عكس first ← last."],
+["The towels aren't dirty. They're ___.",["clean","dirty","sore","dry cleaning"],"عكس dirty ← clean."],
+["You must come? No — it's not necessary. You ___ come.",["don't have to","have to","must","will"],"عكس have to ← don't have to."]];
+const OQ_SET={t:"الأضداد",q:OQ};
+
+const VREV=[];
+
+/* ===== Book exercises (Evaluation) — from the student text ===== */
+const BOOKEX=[
+{l:1,src:"Evaluation · Lesson 1 · Exercise A",q:[
+ ["The ___ month of the year is December.",["last","large","long"],"آخر شهر."],
+ ["My brother has a big family. They have a ___ car.",["large","long","last"],"عائلة كبيرة ← سيارة كبيرة."],
+ ["Kim didn't hurt her right leg. She hurt her ___ leg.",["left","short","one"],"left."],
+ ["Your tongue is inside your ___.",["mouth","neck","ear"],"mouth."],
+ ["You wear your shoes on your ___.",["feet","toes","foot"],"feet (جمع)."],
+ ["My throat was ___ yesterday. I took medicine. My throat is okay today.",["sore","large","next"],"sore."],
+ ["Lewis: ___ with Peter? Joan: He's sick.",["What's wrong","What hurts","Which is the matter"],"What's wrong with…?"],
+ ["Did Jack hurt his arm ___ his leg?",["or","one","of"],"or."],
+ ["___ arm did he hurt?",["Which","When","Where"],"Which."],
+ ["Anne: Which car do you like? Karen: I like the blue ___.",["one","of","or"],"one."],
+ ["The paragraph is ___ the muscles of the body.",["about","of","one"],"about = عن."],
+ ["That book has 1,345 pages. It is a ___ book.",["long","short","last"],"long."]]},
+{l:2,src:"Evaluation · Lesson 2 · Exercises B & G",q:[
+ ["___ a few pencils on Peter's desk.",["There are","There is","Is there","Are there"],"جمع ← There are."],
+ ["___ a map in the classroom? — No, there isn't. We need to buy one.",["Is there","Are there","There is","There are"],"Is there."],
+ ["___ any people in the school? — No, there aren't. Today is Sunday.",["Are there","Is there","There are","There isn't"],"Are there."],
+ ["___ any milk in the bottle. Let's go to the store.",["There isn't","There aren't","Is there","There is"],"There isn't."],
+ ["___ a little shampoo in the bathroom? — Yes, there is.",["Is there","Are there","There is","There are"],"Is there."],
+ ["___ any clean towels. We need to wash some.",["There aren't","There isn't","Are there","There are"],"There aren't."],
+ ["A: Is there a desk in the room? B: Yes, ___.",["there is","they is","they are","it is"],"there is."],
+ ["A: Do you have some coffee? B: No, ___.",["I don't have any","I didn't","I don't have some","I have any"],"any."],
+ ["A: ___ you walk home? B: No, I can't.",["Can","May","Must","Did"],"Can."],
+ ["There are ___ crumbs.",["a few","a little","any","a lot"],"a few."],
+ ["A: You need a haircut. B: I know. I'm going to the ___ this afternoon.",["barbershop","commissary","grocery store","drugstore"],"barbershop."],
+ ["Monica needs ___ sugar.",["a little","a few","any","a lots of"],"a little."],
+ ["A: How old is Alicia? B: It's her ___ birthday.",["sixteenth","sixteen","sixteen years","sixteen years old"],"عدد ترتيبي."],
+ ["A: ___ any dry towels? B: Yes, there are.",["Are there","Was","Is there","Do you"],"Are there."],
+ ["Jean needed ___ a haircut.",["to get","have","got","to do"],"needed to get."],
+ ["A: What is Sue doing? B: She's ___ her hair.",["drying","rinse","shampoo","is combing"],"is drying."],
+ ["John washed his face with a ___.",["washcloth","shampoo","water","rinse"],"washcloth."],
+ ["Mitch doesn't have ___ money.",["any","no","many","lots"],"any."]]},
+{l:2,src:"Evaluation · Lesson 2 · Exercise E",q:[
+ ["Can you buy toothpaste at a drugstore?",["can","can't"],"الصيدلية فيها معجون."],
+ ["Can you get a shave in a barbershop?",["can","can't"],"الحلاق يحلق."],
+ ["Can you go in a bank at midnight?",["can't","can"],"البنك مسكّر."]]},
+{l:3,src:"Evaluation · Lesson 3 · Exercise F",q:[
+ ["___ your coat and put on your gloves. It's very cold outside.",["Button","Lock","Turn on","Sharpen"],"Button your coat = سكّر أزرار المعطف."],
+ ["My classes end on Tuesday. My ___ will be on Friday.",["graduation","reservation","gate","ticket"],"graduation."],
+ ["Jerry is 30 years old. He's ___ to school next year. He wants to learn about computers.",["going back","graduating","meeting","turning"],"going back to school."],
+ ["A: Is the television on in your room? B: No, I ___.",["turned it off","turned it on","changed it","pulled it"],"turned it off."],
+ ["It's too cold. I need a shirt with long ___.",["sleeves","legs","buttons","zippers"],"long sleeves."],
+ ["A: How much were the ___ for the flight? B: They were $7 each.",["tickets","buttons","flights","customers"],"tickets."],
+ ["A: The music ___. B: Yes, Tom turned off the radio.",["stopped","returned","came back","moved"],"stopped."],
+ ["A: Can I turn off the TV? B: Yes, ___ the small button on your right.",["push","lock","call","pack"],"push the button."],
+ ["A: When is your sister ___ from her trip? B: Next month.",["coming back","stopping","going back","packing"],"coming back from."],
+ ["A: Which knob do I ___ to change the music on the radio? B: The one on the right.",["turn","lock","sharpen","stop"],"turn a knob."],
+ ["A: Which ___ are you flying? B: I'm flying Northwest.",["airline","airplane","airport","arrival"],"airline."],
+ ["I'll come back ___ one week.",["in","off","from","on"],"in one week."]]},
+{l:4,src:"Evaluation · Lesson 4 · Exercises A & B",q:[
+ ["___ cups of coffee did you drink yesterday?",["How many","How much"],"How many."],
+ ["___ children are in that room?",["How many","How much"],"How many."],
+ ["___ sugar did he put in his tea?",["How much","How many"],"How much."],
+ ["___ pieces of candy did your children eat?",["How many","How much"],"How many."],
+ ["___ money do you have?",["How much","How many"],"How much."],
+ ["___ water is in that bottle?",["How much","How many"],"How much."],
+ ["___ time do you need to do your homework?",["How much","How many"],"How much."],
+ ["Are you very thirsty after you play soccer?",["Yes, I need to drink a lot of water then.","Two pieces.","Yes, you must.","He had a dish of ice cream."],"عطشان ← ماء كثير."],
+ ["Does Frank have tea at breakfast?",["No. He drinks two cups of coffee.","Two pieces.","Yes, you must.","He had a dish of ice cream."],"لا، قهوة."],
+ ["What did Ben eat for dessert last night?",["He had a dish of ice cream.","Two pieces.","Yes, you must.","No. He drinks coffee."],"حلى ← آيس كريم."],
+ ["How much pie is there?",["Two pieces.","Yes, you must.","He had a dish of ice cream.","Put some lettuce on it."],"كمية ← قطعتين."],
+ ["Do I have to take the test?",["Yes, you must.","Two pieces.","He had a dish of ice cream.","Put some lettuce on it."],"لازم ← Yes, you must."],
+ ["What do you want on your sandwich?",["Put some lettuce and a slice of tomato on it.","Two pieces.","Yes, you must.","He had a dish of ice cream."],"ساندويتش ← خس وطماطم."]]},
+{l:4,src:"Evaluation · Lesson 4 · Exercise G",q:[
+ ["Lt Gregg: Do you ___ study tonight? Lt Yates: Yes, I have a test tomorrow.",["have to","must","will","much"],"Do you have to study?"],
+ ["Who ___ the sandwich? It was good.",["made","dialed","had to","brushed"],"made."],
+ ["Is there a pencil ___ all those pens on the desk?",["among","many","between","much"],"بين مجموعة ← among."],
+ ["Four quarts make a(n) ___.",["gallon","pound","ounce","bottle"],"gallon."],
+ ["2000 lbs. make a ___.",["ton","tube","kg","half a pound"],"ton."],
+ ["Do you want cake or ___ for dessert?",["cookies","cheese","carrots","corn"],"حلى ← cookies."],
+ ["Did you have a ___ of pie?",["slice","glass","plate","fork"],"slice."],
+ ["___ you work in Canada next year?",["Will","Make","Has to","Have to"],"Will."],
+ ["Squash and corn are ___.",["vegetables","potatoes","sandwiches","cans"],"vegetables."],
+ ["This is an old telephone. You have to ___ the numbers.",["dial","make","makes","diale"],"dial."],
+ ["A lot of children in this school are ___ 10 and 14 years old.",["between","many","much","among"],"between X and Y."],
+ ["I can't find a ___ for the soup.",["bowl","fork","can","glass"],"bowl."],
+ ["It's not necessary to have an ID card to see a movie.",["You don't have to have an ID card.","You must have an ID card.","You can have an ID card.","You have an ID card."],"مو ضروري ← don't have to."],
+ ["There isn't ___ salt in the soup.",["much","a","many","the"],"much."],
+ ["Will you buy ___ milk, please?",["a gallon of","a tube of","half a pound of","a dozen"],"a gallon of."],
+ ["We need glasses, forks, knives, napkins, and ___ to eat dinner.",["plates","cans","receivers","bars"],"plates."],
+ ["Do you have a ___ of paper for me to write a telephone number?",["piece","slice","dial","dish"],"piece."],
+ ["I needed ___ eggs to make these 2 cakes.",["half a dozen","half dozen","a half of dozen","half dozen of"],"half a dozen."],
+ ["She'll buy a ___ of toothpaste.",["tube","ton","bottle","bowl"],"tube."],
+ ["They went to see ___ movie yesterday.",["a","first","it","two"],"a movie."]]}
+];
+
+/* ---------- state ---------- */
+let ANS={},KNOWN={},LAST=0;
+try{ANS=JSON.parse(localStorage.getItem("alc5")||"{}");KNOWN=JSON.parse(localStorage.getItem("alc5k")||"{}");LAST=+(localStorage.getItem("alc5last")||0)}catch(e){}
+const save=()=>{try{localStorage.setItem("alc5",JSON.stringify(ANS));localStorage.setItem("alc5k",JSON.stringify(KNOWN));localStorage.setItem("alc5last",cur)}catch(e){}};
+const $=s=>document.querySelector(s);
+const LC=l=>`--lc:var(--L${l});--ls:var(--L${l}s)`;
+function seeded(n,seed){const a=[...Array(n).keys()];let s=seed*9301+49297;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)}
+
+/* ---------- nav ---------- */
+function go(v){
+  document.querySelectorAll(".nb").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===v));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  if(v==="res")renderResults(); if(v==="home")renderHome();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nb").forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ---------- speech ---------- */
+const synth=window.speechSynthesis;let enVoice=null;
+const RATE=0.85,VOICE_PREF=[/Google US English/i,/Samantha/i,/\bAria\b/i,/\bJenny\b/i];
+function pickVoice(){if(!synth)return;const all=synth.getVoices(),us=all.filter(x=>/^en[-_]US/i.test(x.lang));enVoice=null;for(const r of VOICE_PREF){const m=us.find(x=>r.test(x.name))||all.find(x=>r.test(x.name));if(m){enVoice=m;break}}if(!enVoice)enVoice=us[0]||null}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+/* ---------- recorded voice: audio.json + audio.bin beside the page; device voice is the fallback ---------- */
+const player=new Audio();player.preload="auto";
+let PACK=null,PACKBUF=null,playToken=0;const clipCache={};
+function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(16)}
+try{fetch("audio.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>fetch("audio.mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{PACKBUF=b;PACK=j})).catch(()=>{})}catch(e){}
+function clipUrl(t){if(!PACK)return null;const k=hsh(t.trim()),e=PACK[k];if(!e)return null;if(!clipCache[k])clipCache[k]=URL.createObjectURL(new Blob([PACKBUF.slice(e[0],e[0]+e[1])],{type:"audio/mpeg"}));return clipCache[k]}
+function stopAudio(){playToken++;player.ontimeupdate=player.onended=player.onerror=null;try{player.pause()}catch(e){}if(synth)synth.cancel()}
+function splitS(t){const parts=[],re=/[^.!?]+[.!?]*["']?\s*/g;let m;while((m=re.exec(t))){if(m[0].trim())parts.push([m[0],m.index])}if(!parts.length)parts.push([t,0]);return parts}
+function ttsSay(t,rate,onb,onend){
+  if(!synth){onend&&onend();return}
+  if(!enVoice)pickVoice();
+  t=t.replace(/\s\/\s/g,", ");
+  /* split long text into sentences: Chrome's Google voices stop after ~15 s */
+  const parts=[],re=/[^.!?]+[.!?]*["']?\s*/g;let m;
+  while((m=re.exec(t))){if(m[0].trim())parts.push([m[0],m.index])}
+  if(!parts.length)parts.push([t,0]);
+  parts.forEach(([p,off],i)=>{
+    const u=new SpeechSynthesisUtterance(p);
+    u.lang="en-US";if(enVoice)u.voice=enVoice;u.rate=rate;
+    if(onb)u.onboundary=e=>onb({name:e.name,charIndex:e.charIndex+off});
+    if(i===parts.length-1)u.onend=u.onerror=onend||null;
+    synth.speak(u);
+  });
+}
+function say(t,rate=RATE,onb,onend){
+  stopAudio();const tok=playToken;
+  t=t.replace(/\s\/\s/g,", ");
+  const parts=onb?splitS(t):[[t,0]],urls=parts.map(([p])=>clipUrl(p));
+  if(urls.some(u=>!u)){ttsSay(t,rate,onb,onend);return}
+  let i=0;
+  const next=()=>{
+    if(tok!==playToken)return;
+    if(i>=parts.length){onend&&onend();return}
+    const [p,off]=parts[i],len=p.trimEnd().length;i++;
+    player.src=urls[i-1];player.defaultPlaybackRate=player.playbackRate=rate/RATE;
+    player.ontimeupdate=onb?()=>{if(player.duration)onb({name:"word",charIndex:off+Math.floor(player.currentTime/player.duration*len)})}:null;
+    player.onended=next;
+    player.onerror=()=>{if(tok===playToken)ttsSay(parts.slice(i-1).map(x=>x[0]).join(""),rate,onb,onend)};
+    const pr=player.play();if(pr&&pr.catch)pr.catch(()=>{});
+  };
+  next();
+}
+
+/* ---------- scores ---------- */
+function sc(key,qs){let c=0,d=0;qs.forEach((_,i)=>{const a=ANS[key+"-"+i];if(a!==undefined){d++;if(a===0)c++}});return{c,d}}
+const ALLSETS=()=>[...RULES.map((r,i)=>[r.t,i,r.q,r.l]),...BOOKEX.map((b,i)=>["الكتاب: "+b.src,"B"+i,b.q,b.l]),...VREV.map(v=>["مفردات الدرس "+v.l,"V"+v.l,v.q,v.l]),["الأضداد","O",OQ,3],["الاستماع","L",LQ.q,5]];
+function total(){let c=0,d=0,n=0;ALLSETS().forEach(([,k,q])=>{const s=sc(k,q);c+=s.c;d+=s.d;n+=q.length});return{c,d,n}}
+function updateTop(){const t=total();$("#topPill").textContent=Math.round(t.d/t.n*100)+"%"}
+
+/* ---------- home ---------- */
+function renderHome(){
+  const t=total();const pct=Math.round(t.d/t.n*100);
+  $("#ringNum").textContent=pct+"%";
+  requestAnimationFrame(()=>$("#ringArc").style.strokeDashoffset=276.5*(1-pct/100));
+  $("#lessons").innerHTML=[1,2,3,4].map(l=>{
+    const rs=RULES.map((r,i)=>[r,i]).filter(([r])=>r.l===l);
+    const t=rs.reduce((a,[r,i])=>{const x=sc(i,r.q);a.c+=x.c;a.n+=r.q.length;return a},{c:0,n:0});
+    return `<button class="lesson" style="${LC(l)}" data-l="${rs[0][1]}"><span class="ln">${l}</span><span><b>${LESSON_NAMES[l][1]}</b><small>${rs.length} قواعد · ${t.c}/${t.n}</small></span></button>`}).join("");
+  document.querySelectorAll(".lesson").forEach(b=>b.onclick=()=>{cur=+b.dataset.l;go("rules");renderRule()});
+}
+$("#continueBtn").onclick=()=>{let i=RULES.findIndex((r,k)=>sc(k,r.q).d<10);cur=i<0?LAST:i;go("rules");renderRule()};
+
+/* ---------- rules ---------- */
+let cur=LAST||0;
+function renderChips(){
+  $("#chips").innerHTML=RULES.map((r,i)=>{const s=sc(i,r.q);return `<button class="chip" style="${LC(r.l)}" aria-pressed="${i===cur}" data-i="${i}"><b>الدرس ${r.l}</b>${r.t}${s.d===10?`<span class="done">${s.c}/10</span>`:""}</button>`}).join("");
+  $("#chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{cur=+c.dataset.i;save();renderRule();c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});
+  const a=$("#chips .chip[aria-pressed=true]");if(a)a.scrollIntoView({inline:"center",block:"nearest"});
+}
+function renderRule(){
+  const r=RULES[cur];renderChips();
+  $("#ruleBox").innerHTML=`<article class="card rulecard" style="${LC(r.l)};animation:in .35s">
+    <span class="tag">الدرس ${r.l} · القاعدة ${cur+1}/${RULES.length}</span>
+    <h2 class="rule-title">${r.t}</h2><span class="rule-en en">${r.e}</span>
+    <p style="margin:0">${r.x}</p>
+    <div class="formula en">${r.f.replace(/\n/g,"<br>")}</div>
+    ${VIZ[r.e]?`<div class="viz">${VIZ[r.e]}</div>`:""}
+    <ul class="examples">${r.ex.map(e=>`<li><span class="en">${e[0]}<button class="speak" aria-label="استمع" data-s="${e[0].replace(/<[^>]+>/g,"").replace(/&quot;/g,"")}">🔊</button></span><small>${e[1]}</small></li>`).join("")}</ul>
+    <div class="mistake"><div class="x en"><span class="lbl">❌ غلط شائع</span><span class="w">${r.m[0]}</span></div><div class="v en"><span class="lbl">✅ الصحيح</span>${r.m[1]}</div></div>
+    <p class="tip">💡 ${r.tip}</p></article>`;
+  $("#ruleBox").querySelectorAll(".speak").forEach(b=>b.onclick=()=>say(b.dataset.s));
+  $("#quizBox").setAttribute("style",LC(r.l));
+  makeQuiz($("#quizBox"),cur,r.q,"تمارين القاعدة");
+}
+
+/* ---------- quiz engine ---------- */
+function makeQuiz(box,key,qs,title,opts={}){
+  let qi=qs.findIndex((_,i)=>ANS[key+"-"+i]===undefined);if(qi<0)qi=0;
+  const draw=()=>{
+    const [stem,op,why]=qs[qi];const order=seeded(op.length,String(key).charCodeAt(0)*13+qi*7+3);
+    const picked=ANS[key+"-"+qi];const s=sc(key,qs);
+    const fill=picked!==undefined?op[0]:"";const parts=fill?fill.split(" / "):[];let bi=0;
+    const stemHtml=stem.replace(/___/g,()=>{const t=parts.length>1?parts[bi]:fill;bi++;return `<span class="blank ${picked!==undefined?"filled":""}">${t||"&nbsp;"}</span>`});
+    box.innerHTML=`<div class="card">
+      <div class="qhead"><h3>${title}</h3><span class="score">✅ ${s.c} / ${qs.length}</span></div>
+      <div class="prog"><span style="width:${s.d/qs.length*100}%"></span></div>
+      <div class="dots">${qs.map((_,i)=>{const a=ANS[key+"-"+i];return `<button class="dot ${i===qi?"cur":""} ${a===0?"ok":a!==undefined?"bad":""}" data-i="${i}" aria-label="سؤال ${i+1}">${i+1}</button>`}).join("")}</div>
+      <p class="qtext en"><b>${qi+1}.</b> ${stemHtml}</p>
+      <div class="opts">${order.map((o,k)=>`<button class="opt ${picked!==undefined&&o===0?"correct":""} ${picked===o&&o!==0?"wrong":""}" data-o="${o}" ${picked!==undefined?"disabled":""}><span class="k">${"ABCD"[k]}</span>${op[o]}</button>`).join("")}</div>
+      <div class="why ${picked!==undefined?"show "+(picked===0?"ok":"bad"):""}">${picked===0?"✅ صح! ":"❌ الصحيح: <span class='en'>"+op[0]+"</span> — "}${why}</div>
+      <div class="qnav"><button class="btn ghost" data-n="-1" ${qi===0?"disabled":""}>السابق</button><button class="btn ghost" data-r="1">↺ أعد</button><button class="btn" data-n="1" ${qi===qs.length-1?"disabled":""}>التالي</button></div></div>`;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      ANS[key+"-"+qi]=+b.dataset.o;save();draw();updateTop();if(typeof key==="number")renderChips();
+      const a=sc(key,qs);if(a.d===qs.length){if(a.c>=8){confetti();toast("🎉 ممتاز! "+a.c+" من "+qs.length)}else toast("خلصت: "+a.c+" من "+qs.length+" — راجع الشرح وأعد")}
+      else if(+b.dataset.o===0&&qi<qs.length-1)setTimeout(()=>{qi++;draw()},900);
+    });
+    box.querySelectorAll(".dot").forEach(b=>b.onclick=()=>{qi=+b.dataset.i;draw()});
+    box.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{qi+=+b.dataset.n;draw()});
+    box.querySelector("[data-r]").onclick=()=>{qs.forEach((_,i)=>delete ANS[key+"-"+i]);save();qi=0;draw();updateTop();if(typeof key==="number")renderChips()};
+  };draw();
+}
+
+/* ---------- words ---------- */
+let revL=1,wMode="list",wFilter=0,wQuery="",fcI=0,fcList=[];
+const POS={n:"اسم",v:"فعل",adj:"صفة",adv:"ظرف",prep:"حرف جر",pron:"ضمير",modal:"فعل مساعد"};
+function wFiltered(){return WORDS.map((w,i)=>[...w,i]).filter(w=>(!wFilter||w[3]===wFilter)&&(!wQuery||w[0].toLowerCase().includes(wQuery)||w[1].includes(wQuery)))}
+document.querySelectorAll("#wseg button").forEach(b=>b.onclick=()=>{wMode=b.dataset.m;document.querySelectorAll("#wseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderWords()});
+function filtersHtml(){return `<div class="filters">${[0,1,2,3,4].map(l=>`<button data-f="${l}" style="${l?"--fc:var(--L"+l+")":""}" aria-pressed="${wFilter===l}">${l?"الدرس "+l:"الكل"}</button>`).join("")}</div>`}
+function bindFilters(){document.querySelectorAll("#wbody [data-f]").forEach(b=>b.onclick=()=>{wFilter=+b.dataset.f;fcI=0;renderWords()})}
+function renderWords(){
+  const W=$("#wbody");
+  if(wMode==="list"){
+    W.innerHTML=`<input class="search" id="wq" placeholder="ابحث بالإنجليزي أو العربي…" value="${wQuery}">${filtersHtml()}<div class="count" id="wcount"></div><div class="wlist" id="wl"></div>`;
+    const draw=()=>{const L=wFiltered();const k=L.filter(w=>KNOWN[w[4]]).length;$("#wcount").textContent=`${L.length} كلمة · حفظت ${k}`;
+      $("#wl").innerHTML=L.map((w,j)=>`<div class="word ${KNOWN[w[4]]?"known":""}" style="${LC(w[3])};animation-delay:${Math.min(j,20)*15}ms"><button class="star" data-k="${w[4]}" aria-label="حفظتها">${KNOWN[w[4]]?"⭐":"☆"}</button><div class="t"><span class="en">${w[0]}<span class="pos">${w[2]}</span></span><span class="ar">${w[1]}</span></div><button class="speak" data-s="${w[0]}" aria-label="استمع">🔊</button></div>`).join("")||`<p class="note">ما فيه كلمة بهذا البحث.</p>`;
+      $("#wl").querySelectorAll(".speak").forEach(b=>b.onclick=()=>say(b.dataset.s));
+      $("#wl").querySelectorAll(".star").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;KNOWN[k]=!KNOWN[k];save();draw()});};
+    draw();bindFilters();$("#wq").oninput=e=>{wQuery=e.target.value.trim().toLowerCase();draw()};
+  }
+  else if(wMode==="cards"){
+    fcList=wFiltered().filter(w=>!KNOWN[w[4]]);if(!fcList.length)fcList=wFiltered();if(fcI>=fcList.length)fcI=0;
+    const w=fcList[fcI];
+    W.innerHTML=`${filtersHtml()}<p class="note">اضغط البطاقة تنقلب. الكلمات اللي حفظتها ما تطلع هنا.</p>
+      <div class="fc-wrap" style="${LC(w[3])}"><button class="fc" id="fc"><div class="s fr"><small>الدرس ${w[3]} · ${POS[w[2]]}</small><span class="en">${w[0]}</span><small>اضغط عشان تشوف المعنى</small></div><div class="s bk"><span class="ar">${w[1]}</span><small class="en">${w[0]}</small></div></button></div>
+      <div class="fc-ctrl"><button class="btn ghost" id="fcP">السابق</button><span class="note en">${fcI+1} / ${fcList.length}</span><button class="btn ghost" id="fcK">⭐ حفظتها</button><button class="btn" id="fcN">التالي</button></div>`;
+    bindFilters();
+    $("#fc").onclick=()=>{$("#fc").classList.toggle("on");if($("#fc").classList.contains("on"))say(w[0])};
+    $("#fcN").onclick=()=>{fcI=(fcI+1)%fcList.length;renderWords()};
+    $("#fcP").onclick=()=>{fcI=(fcI-1+fcList.length)%fcList.length;renderWords()};
+    $("#fcK").onclick=()=>{KNOWN[w[4]]=true;save();toast("⭐ "+w[0]);renderWords()};
+  }
+  else if(wMode==="quiz"){wordQuiz(W)}
+  else if(wMode==="rev"){
+    if(!revL)revL=1;
+    W.innerHTML=`<p class="note">10 أسئلة اختيار من متعدد على مفردات كل درس.</p><div class="filters">${[1,2,3,4].map(l=>`<button data-rv="${l}" style="--fc:var(--L${l})" aria-pressed="${revL===l}">الدرس ${l}</button>`).join("")}</div><div id="rvq" style="${LC(revL)}"></div>`;
+    W.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{revL=+b.dataset.rv;renderWords()});
+    makeQuiz($("#rvq"),"V"+revL,VREV[revL-1].q,"مفردات الدرس "+revL);
+  }
+  else{
+    W.innerHTML=`<p class="note">اضغط البطاقة تشوف الماضي وتسمع النطق.</p><div class="vgrid">${VERBS.map(v=>`<button class="flip"><div class="in"><div class="f"><span class="en">${v[0]}</span><small>${v[2]}</small></div><div class="b"><span class="en">${v[1]}</span><small>الماضي</small></div></div></button>`).join("")}</div>`;
+    W.querySelectorAll(".flip").forEach((f,i)=>f.onclick=()=>{f.classList.toggle("on");if(f.classList.contains("on"))say(VERBS[i][0]+", "+VERBS[i][1])});
+  }
+}
+function wordQuiz(W){
+  const pool=wFiltered();const N=Math.min(10,pool.length);
+  const pick=[...pool].sort(()=>Math.random()-.5).slice(0,N);
+  const qs=pick.map((w,i)=>{const dir=i%2;const others=WORDS.filter(x=>x[1]!==w[1]).sort(()=>Math.random()-.5).slice(0,3);
+    return dir?{stem:`وش معنى <span class="en">${w[0]}</span>؟`,ar:true,opts:[w[1],...others.map(o=>o[1])]}:{stem:`كيف تقول «${w[1]}» بالإنجليزي؟`,ar:false,opts:[w[0],...others.map(o=>o[0])]}});
+  let qi=0,score=0,answered=[];
+  const draw=()=>{
+    if(qi>=N){W.innerHTML=`${filtersHtml()}<div class="card" style="text-align:center"><div style="font-size:48px">${score>=8?"🏆":score>=5?"👍":"📚"}</div><h2>${score} من ${N}</h2><p class="note">${score>=8?"حافظ كلماتك!":"راجع البطاقات وجرّب مرة ثانية."}</p><button class="btn" id="again">اختبار جديد</button></div>`;bindFilters();$("#again").onclick=()=>wordQuiz(W);if(score>=8)confetti();return}
+    const q=qs[qi];const order=seeded(4,qi*11+5);const p=answered[qi];
+    W.innerHTML=`${filtersHtml()}<div class="card"><div class="qhead"><h3>اختبار الكلمات</h3><span class="score">✅ ${score} / ${N}</span></div><div class="prog"><span style="width:${qi/N*100}%"></span></div>
+      <p class="qtext ar"><b>${qi+1}.</b> ${q.stem}</p>
+      <div class="opts">${order.map((o,k)=>`<button class="opt ${q.ar?"arabic":""} ${p!==undefined&&o===0?"correct":""} ${p===o&&o!==0?"wrong":""}" data-o="${o}" ${p!==undefined?"disabled":""}><span class="k">${"ABCD"[k]}</span>${q.opts[o]}</button>`).join("")}</div>
+      <div class="qnav"><span></span><button class="btn" id="nx" ${p===undefined?"disabled":""}>${qi===N-1?"النتيجة":"التالي"}</button></div></div>`;
+    bindFilters();
+    W.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{answered[qi]=+b.dataset.o;if(+b.dataset.o===0)score++;draw()});
+    $("#nx").onclick=()=>{qi++;draw()};
+  };draw();
+}
+
+/* ---------- opposites ---------- */
+let oMode="cards";
+document.querySelectorAll("#oseg button").forEach(b=>b.onclick=()=>{oMode=b.dataset.m;document.querySelectorAll("#oseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderOpp()});
+function renderOpp(){
+  const O=$("#obody");
+  if(oMode==="cards"){
+    O.innerHTML=`<div class="ophint"><span class="note">${OPP.length} زوج</span><button class="btn ghost" id="opAll">اكشف الكل</button></div><div class="opgrid">${OPP.map((o,i)=>`<button class="op" data-i="${i}" style="animation:in .3s ${Math.min(i,15)*25}ms both"><div class="a"><span class="en">${o[0]}</span><small>${o[1]}</small></div><div class="mid">⇄</div><div class="b"><span class="en">${o[2]}</span><small>${o[3]}</small><div class="cov">?</div></div></button>`).join("")}</div>`;
+    O.querySelectorAll(".op").forEach(b=>b.onclick=()=>{b.classList.toggle("on");if(b.classList.contains("on")){const o=OPP[+b.dataset.i];say(o[0]+", "+o[2])}});
+    $("#opAll").onclick=()=>{const all=[...O.querySelectorAll(".op")];const open=all.every(x=>x.classList.contains("on"));all.forEach((x,i)=>setTimeout(()=>x.classList.toggle("on",!open),i*30))};
+  } else {O.innerHTML=`<div id="oq" style="${LC(3)}"></div>`;makeQuiz($("#oq"),"O",OQ,"اختر الضد المناسب")}
+}
+
+/* ---------- book exercises ---------- */
+let bkL=1,bkI=null;
+function renderBook(){
+  $("#bkF").innerHTML=[1,2,3,4].map(l=>`<button data-bl="${l}" style="--fc:var(--L${l})" aria-pressed="${bkL===l}">الدرس ${l}</button>`).join("");
+  $("#bkF").querySelectorAll("[data-bl]").forEach(b=>b.onclick=()=>{bkL=+b.dataset.bl;bkI=null;renderBook()});
+  const sets=BOOKEX.map((b,i)=>[b,i]).filter(([b])=>b.l===bkL);
+  if(bkI===null||BOOKEX[bkI].l!==bkL)bkI=sets[0][1];
+  $("#bkList").innerHTML=sets.map(([b,i])=>{const x=sc("B"+i,b.q);const p=b.src.split(" · ");return `<button class="tile" data-bi="${i}" style="${LC(b.l)};${i===bkI?"border-color:var(--lc);background:var(--ls)":""}"><span class="ic">${p[0]==="Homework"?"📒":"🧪"}</span><span><b class="en" style="text-align:right">${p[0]}</b><small class="en" style="display:block;text-align:right">${p[2]}</small><small>✅ ${x.c}/${b.q.length}</small></span></button>`}).join("");
+  $("#bkList").querySelectorAll("[data-bi]").forEach(b=>b.onclick=()=>{bkI=+b.dataset.bi;renderBook();$("#bkQuiz").scrollIntoView({behavior:"smooth",block:"start"})});
+  const B=BOOKEX[bkI];$("#bkQuiz").setAttribute("style",LC(B.l));
+  makeQuiz($("#bkQuiz"),"B"+bkI,B.q,B.src);
+}
+renderBook();
+
+/* ---------- listening ---------- */
+const words=STORY.split(" ");let starts=[],pp=0;words.forEach(w=>{starts.push(pp);pp+=w.length+1});
+$("#tx").innerHTML=words.map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(" ");
+$("#wave").innerHTML=Array.from({length:30},(_,i)=>`<i style="animation-delay:${(i%7)*.12}s"></i>`).join("");
+let rate=RATE,playing=false;
+document.querySelectorAll("#speed button").forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll("#speed button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+if(!synth&&!window.fetch)$("#ttsNote").textContent="متصفحك ما يدعم القراءة الصوتية. جرّب Chrome أو Safari، أو اقرأ النص.";
+$("#playBtn").onclick=()=>{
+  if(playing){stopAudio();stopP();return}
+  playing=true;$("#playBtn").textContent="❚❚";$("#playBtn").classList.add("playing");$("#wave").classList.add("on");
+  say(STORY,rate,e=>{if(e.name&&e.name!=="word")return;const i=starts.findIndex((s,k)=>e.charIndex>=s&&(k===starts.length-1||e.charIndex<starts[k+1]));document.querySelectorAll("#tx .w.now").forEach(x=>x.classList.remove("now"));const el=document.querySelector(`#tx .w[data-i="${i}"]`);if(el)el.classList.add("now")},stopP);
+};
+function stopP(){playing=false;$("#playBtn").textContent="▶";$("#playBtn").classList.remove("playing");$("#wave").classList.remove("on");document.querySelectorAll("#tx .w.now").forEach(x=>x.classList.remove("now"))}
+$("#showTx").onclick=()=>{const t=$("#tx");t.classList.toggle("shown");$("#showTx").textContent=t.classList.contains("shown")?"أخفِ النص":"أظهر النص"};
+$("#listenQuiz").setAttribute("style",LC(5));
+makeQuiz($("#listenQuiz"),"L",LQ.q,"أسئلة الاستماع");
+
+/* ---------- results ---------- */
+function renderResults(){
+  const t=total();const big=$("#bigScore");let n=0;big.textContent=0;
+  const step=()=>{n=Math.min(t.c,n+Math.max(1,Math.ceil(t.c/30)));big.textContent=n;if(n<t.c)requestAnimationFrame(step)};if(t.c)requestAnimationFrame(step);
+  const known=Object.values(KNOWN).filter(Boolean).length;
+  $("#bigNote").textContent=`إجابة صحيحة من ${t.n} · جاوبت ${t.d} · حفظت ${known} كلمة من ${WORDS.length}`;
+  $("#resList").innerHTML=ALLSETS().map(([nm,k,q,l])=>{const s=sc(k,q);return `<div class="res-row"><span class="nm">${nm}</span><div class="bar"><span data-w="${s.c/q.length*100}" style="background:${s.d&&s.c<7?"var(--bad)":"var(--L"+l+")"}"></span></div><span class="n">${s.c}/${q.length}</span></div>`}).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#resList .bar span").forEach(b=>b.style.width=b.dataset.w+"%")));
+}
+$("#resetAll").onclick=()=>{if(!confirm("متأكد؟ بتنمسح كل الإجابات والكلمات المحفوظة."))return;ANS={};KNOWN={};save();renderRule();renderOpp();makeQuiz($("#listenQuiz"),"L",LQ.q,"أسئلة الاستماع");renderResults();updateTop();renderWords()};
+
+/* ---------- confetti ---------- */
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=$("#confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#FFD23F","#0FA37F","#3A6FF7","#EE7A1A","#8A55F0"];
+  const ps=Array.from({length:130},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*5)]}));
+  let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<180)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+const nQ=ALLSETS().reduce((a,x)=>a+x[2].length,0);$("#heroTxt").textContent=`4 دروس، ${RULES.length} قاعدة، ${WORDS.length} كلمة، ${OPP.length} ضد، و${nQ} سؤال اختيار من متعدد.`;
+renderHome();renderRule();renderWords();renderOpp();updateTop();
+</script>
+</body>
+</html>
