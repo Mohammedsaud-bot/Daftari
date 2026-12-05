@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALC Book 7 — دفتر المذاكرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F7; --card:#FFFFFF; --ink:#16213E; --muted:#5B6787; --line:#DCE3EE;
+  --marker:#FFD23F; --marker-soft:#FFF4C7; --ok:#1F9D7A; --ok-soft:#DDF4EC; --bad:#D64545; --bad-soft:#FBE3E3;
+  --hero:#16213E; --L1:#3A6FF7; --L2:#0FA37F; --L3:#EE7A1A; --L4:#8A55F0; --L5:#E0A800;
+  --L1s:#E5EDFF; --L2s:#DDF5EE; --L3s:#FDEBDB; --L4s:#EEE6FE; --L5s:#FFF4C7;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1424; --card:#172038; --ink:#E6ECF5; --muted:#9AA6C2; --line:#28334F;
+  --marker:#E8B923; --marker-soft:#3A3315; --ok:#3CC79C; --ok-soft:#173A31; --bad:#F06B6B; --bad-soft:#3E1E22; --hero:#0A1020;
+  --L1s:#1B2950; --L2s:#123A32; --L3s:#3D2714; --L4s:#2B1F4D; --L5s:#3A3315;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E1424; --card:#172038; --ink:#E6ECF5; --muted:#9AA6C2; --line:#28334F;
+  --marker:#E8B923; --marker-soft:#3A3315; --ok:#3CC79C; --ok-soft:#173A31; --bad:#F06B6B; --bad-soft:#3E1E22; --hero:#0A1020;
+  --L1s:#1B2950; --L2s:#123A32; --L3s:#3D2714; --L4s:#2B1F4D; --L5s:#3A3315;
+}
+html,body{height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.75;font-size:16px;padding-bottom:84px}
+.en{font-family:"Lexend","Segoe UI",Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 30px}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+mark{background:none;color:var(--lc,var(--ink));font-weight:700;padding:0}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.top .logo{font-family:Lexend;font-weight:700;background:var(--hero);color:var(--marker);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.top h1{font-size:16px;margin:0;line-height:1.3;flex:1}
+.top h1 small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.top .pill{font-family:Lexend;font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+.credit{background:var(--hero);color:#fff;text-align:center;font-size:13.5px;padding:7px 12px;letter-spacing:.2px}
+.credit b{color:var(--marker)}
+/* ---------- bottom tabs ---------- */
+nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bottom .row{max-width:780px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr)}
+.nb{border:0;background:none;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:var(--muted);font-size:11.5px;position:relative}
+.nb .ic{font-size:20px;line-height:1.2;transition:transform .25s}
+.nb[aria-selected="true"]{color:var(--ink);font-weight:700}
+.nb[aria-selected="true"] .ic{transform:translateY(-2px) scale(1.12)}
+.nb[aria-selected="true"]::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--marker)}
+
+section.view{display:none;padding-top:18px}
+section.view.on{display:block;animation:in .35s ease-out}
+h2{font-size:24px;margin:0 0 2px;line-height:1.35}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+
+/* ---------- home ---------- */
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:22px;display:flex;gap:18px;align-items:center;position:relative;overflow:hidden;margin-bottom:16px}
+.hero::after{content:"7";position:absolute;inset-inline-end:-10px;bottom:-60px;font-family:Lexend;font-weight:700;font-size:220px;color:rgba(255,210,63,.1);line-height:1;pointer-events:none}
+.hero h2{font-size:clamp(22px,5.5vw,30px);color:#fff}
+.hero p{margin:4px 0 12px;opacity:.82;font-size:15px}
+.ring{flex:0 0 auto;position:relative;width:104px;height:104px}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:Lexend;font-weight:700;font-size:24px}
+.ring .num small{display:block;font-size:11px;font-weight:400;opacity:.7;text-align:center;font-family:"IBM Plex Sans Arabic"}
+.go{border:0;background:var(--marker);color:#16213E;border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;position:relative;z-index:1}
+.lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.lesson{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;text-align:start;cursor:pointer;display:flex;gap:10px;align-items:center;transition:transform .15s}
+.lesson:active{transform:scale(.98)}
+.lesson .ln{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--ls);color:var(--lc);font-family:Lexend;font-weight:700;font-size:22px}
+.lesson b{display:block;font-size:15px;line-height:1.4}
+.lesson small{color:var(--muted);font-size:12.5px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;text-align:start;cursor:pointer;display:flex;gap:10px;align-items:center}
+.tile .ic{font-size:26px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--paper);flex:0 0 auto}
+.tile b{display:block;font-size:15px}
+.tile small{color:var(--muted);font-size:12.5px}
+
+/* ---------- rules ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.chip{scroll-snap-align:start;flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:7px 12px;font-size:14px;cursor:pointer;text-align:start;min-width:128px;position:relative}
+.chip b{display:block;font-size:11.5px;color:var(--lc);font-weight:700}
+.chip[aria-pressed="true"]{border-color:var(--lc);background:var(--ls)}
+.chip .done{position:absolute;top:5px;inset-inline-end:8px;font-size:11px;font-family:Lexend;color:var(--ok);font-weight:700}
+.rulecard{border-top:6px solid var(--lc)}
+.tag{display:inline-block;font-size:12.5px;color:var(--lc);background:var(--ls);border-radius:999px;padding:1px 10px;margin-bottom:8px;font-weight:700}
+.rule-title{font-size:23px;margin:0}
+.rule-en{color:var(--muted);font-size:14px;display:block;margin-bottom:10px}
+.formula{background:var(--ls);border-radius:12px;padding:12px 14px;font-size:16.5px;font-weight:500;margin:12px 0;overflow-x:auto;text-align:left;border-inline-end:5px solid var(--lc)}
+.viz{overflow-x:auto;margin:12px 0}
+.viz table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;min-width:300px}
+.viz th{background:var(--lc);color:#fff;font-weight:500;padding:6px 10px}
+.viz th:first-child{border-radius:0 10px 0 0}.viz th:last-child{border-radius:10px 0 0 0}
+.viz td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center}
+.senses{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.senses div{flex:1;min-width:58px;text-align:center;background:var(--paper);border-radius:12px;padding:8px 4px;font-size:13px}
+.senses div span{font-size:24px;display:block}
+.examples{list-style:none;padding:0;margin:8px 0}
+.examples li{padding:10px 0;border-bottom:1px dashed var(--line)}
+.examples li:last-child{border-bottom:0}
+.examples .en{font-size:17px;display:block;text-align:left}
+.examples small{color:var(--muted)}
+.speak{border:0;background:var(--paper);border-radius:8px;cursor:pointer;font-size:13px;padding:1px 7px;margin-inline-start:4px}
+.mistake{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mistake div{border-radius:12px;padding:10px;font-size:15px;text-align:left}
+.mistake .x{background:var(--bad-soft)}.mistake .x span.w{text-decoration:line-through;text-decoration-color:var(--bad)}
+.mistake .v{background:var(--ok-soft)}
+.mistake .lbl{display:block;font-family:"IBM Plex Sans Arabic";font-size:12px;text-align:right;color:var(--muted)}
+.tip{margin:12px 0 0;font-size:15px;background:var(--marker-soft);border-radius:12px;padding:8px 12px}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.qhead h3{margin:0;font-size:18px}
+.prog{height:6px;background:var(--paper);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.prog span{display:block;height:100%;background:var(--lc,var(--ink));transition:width .4s}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:transparent;font-size:11px;color:var(--muted);cursor:pointer;padding:0;font-family:Lexend}
+.dot.cur{border-color:var(--ink);color:var(--ink);font-weight:700}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.score{font-family:Lexend;font-weight:700;font-size:15px;white-space:nowrap}
+.qtext{font-size:19px;text-align:left;margin:10px 0 14px;line-height:1.6}
+.qtext.ar{text-align:right;direction:rtl;font-family:"IBM Plex Sans Arabic"}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink);text-align:center;transition:all .25s}
+.blank.filled{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;direction:ltr;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-family:Lexend;font-size:16px;cursor:pointer;transition:transform .12s,border-color .2s,background .2s}
+.opt.arabic{direction:rtl;text-align:right;font-family:"IBM Plex Sans Arabic"}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:700;font-family:Lexend}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft);animation:pop .35s}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);animation:shake .4s}
+.opt:disabled{cursor:default}
+.why{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:15px;display:none;animation:in .3s}
+.why.show{display:block}.why.ok{background:var(--ok-soft)}.why.bad{background:var(--bad-soft)}
+.qnav{display:flex;justify-content:space-between;margin-top:14px;gap:8px}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--card)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* ---------- words ---------- */
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:7px 6px;cursor:pointer;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card);font-weight:700}
+.search{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 14px;font:inherit;margin-bottom:10px}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.filters button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:13.5px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fc,var(--ink));border-color:var(--fc,var(--ink));color:#fff}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.word{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;border-inline-start:4px solid var(--lc);animation:in .3s both}
+.word .t{flex:1;min-width:0}
+.word .en{font-weight:700;font-size:16px;display:block}
+.word .ar{font-size:14.5px;color:var(--muted)}
+.word .pos{font-size:11px;font-family:Lexend;color:var(--lc);background:var(--ls);border-radius:6px;padding:0 6px;margin-inline-start:6px}
+.word.known{opacity:.55}
+.word .star{border:0;background:none;cursor:pointer;font-size:18px;padding:2px}
+.count{font-size:13px;color:var(--muted);margin-bottom:8px}
+.fc-wrap{perspective:900px;height:230px;margin:10px 0 14px}
+.fc{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.3,.5,1);cursor:pointer;border:0;background:none;padding:0}
+.fc.on{transform:rotateY(180deg)}
+.fc .s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px}
+.fc .fr{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--lc)}
+.fc .fr .en{font-size:34px;font-weight:700}
+.fc .bk{background:var(--lc);color:#fff;transform:rotateY(180deg)}
+.fc .bk .ar{font-size:30px;font-weight:700}
+.fc small{opacity:.7;font-size:13px}
+.fc-ctrl{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* ---------- opposites ---------- */
+.opgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:16px}
+.op{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:0;cursor:pointer;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;overflow:hidden;text-align:center;min-height:86px}
+.op .a,.op .b{padding:10px 6px;display:flex;flex-direction:column;justify-content:center}
+.op .a{background:var(--L1s)}
+.op .b{background:var(--L3s);position:relative}
+.op .en{font-weight:700;font-size:16px}
+.op small{font-size:12.5px;color:var(--muted)}
+.op .mid{display:grid;place-items:center;padding:0 6px;font-size:18px;color:var(--muted);transition:transform .4s}
+.op .b .cov{position:absolute;inset:0;background:var(--L3);color:#fff;display:grid;place-items:center;font-size:22px;transition:transform .45s cubic-bezier(.6,0,.3,1)}
+.op.on .b .cov{transform:translateX(-101%)}
+.op.on .mid{transform:rotate(180deg)}
+.ophint{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+
+/* ---------- book exercises ---------- */
+let bkL=1,bkI=null;
+function renderBook(){
+  $("#bkF").innerHTML=[1,2,3,4].map(l=>`<button data-bl="${l}" style="--fc:var(--L${l})" aria-pressed="${bkL===l}">الدرس ${l}</button>`).join("");
+  $("#bkF").querySelectorAll("[data-bl]").forEach(b=>b.onclick=()=>{bkL=+b.dataset.bl;bkI=null;renderBook()});
+  const sets=BOOKEX.map((b,i)=>[b,i]).filter(([b])=>b.l===bkL);
+  if(bkI===null||BOOKEX[bkI].l!==bkL)bkI=sets[0][1];
+  $("#bkList").innerHTML=sets.map(([b,i])=>{const x=sc("B"+i,b.q);const p=b.src.split(" · ");return `<button class="tile" data-bi="${i}" style="${LC(b.l)};${i===bkI?"border-color:var(--lc);background:var(--ls)":""}"><span class="ic">${p[0]==="Homework"?"📒":"🧪"}</span><span><b class="en" style="text-align:right">${p[0]}</b><small class="en" style="display:block;text-align:right">${p[2]}</small><small>✅ ${x.c}/${b.q.length}</small></span></button>`}).join("");
+  $("#bkList").querySelectorAll("[data-bi]").forEach(b=>b.onclick=()=>{bkI=+b.dataset.bi;renderBook();$("#bkQuiz").scrollIntoView({behavior:"smooth",block:"start"})});
+  const B=BOOKEX[bkI];$("#bkQuiz").setAttribute("style",LC(B.l));
+  makeQuiz($("#bkQuiz"),"B"+bkI,B.q,B.src);
+}
+renderBook();
+
+/* ---------- listening ---------- */
+.player{display:flex;align-items:center;gap:14px}
+.play{width:66px;height:66px;border-radius:50%;border:0;background:var(--marker);color:#16213E;font-size:24px;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;position:relative}
+.play.playing::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--marker);animation:ring 1.2s infinite}
+@keyframes ring{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
+.wave{display:flex;gap:3px;align-items:center;height:40px;flex:1}
+.wave i{flex:1;max-width:6px;background:var(--line);border-radius:3px;height:20%}
+.wave.on i{background:var(--ink);animation:bar 1s ease-in-out infinite}
+@keyframes bar{50%{height:100%}}
+.speed{display:flex;gap:6px}
+.speed button{border:1.5px solid var(--line);background:none;border-radius:8px;padding:2px 10px;font-family:Lexend;cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.transcript{text-align:left;font-size:17px;line-height:1.95;margin-top:14px;filter:blur(7px);user-select:none;transition:filter .5s}
+.transcript.shown{filter:none;user-select:auto}
+.transcript .w{border-radius:4px;transition:background .15s}
+.transcript .w.now{color:var(--L1);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.note{font-size:14px;color:var(--muted)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.flip{perspective:700px;height:96px;cursor:pointer;border:0;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line)}
+.flip .f{background:var(--card)}
+.flip .f .en{font-size:17px;font-weight:700}
+.flip small{font-size:12px;opacity:.7}
+.flip .b{background:var(--hero);color:#fff;transform:rotateY(180deg)}
+.flip .b .en{font-size:18px;font-weight:700;color:var(--marker)}
+
+/* ---------- results ---------- */
+.res-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.res-row:last-child{border:0}
+.res-row .nm{flex:1.2;font-size:14.5px}
+.bar{flex:1;height:10px;background:var(--paper);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:6px;width:0;transition:width 1s ease-out}
+.res-row .n{font-family:Lexend;font-size:13.5px;width:46px;text-align:left}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--card);padding:8px 16px;border-radius:12px;opacity:0;transition:all .3s;z-index:55;font-size:14px;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:480px){.mistake{grid-template-columns:1fr}.qtext{font-size:17px}.hero{flex-direction:column;align-items:flex-start}.ring{position:absolute;top:18px;inset-inline-end:18px;width:84px;height:84px}.ring svg{width:84px;height:84px}.hero h2,.hero p{max-width:calc(100% - 90px)}}
+.homebtn{text-decoration:none;color:inherit;font-weight:700;white-space:nowrap;padding:9px 16px}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+<div class="credit">تم تصميم هذا العمل بواسطة الأستاذ <b>محمد المطيري</b></div>
+<div class="top"><div class="wrap">
+  <a class="pill homebtn" href="../../index.html" aria-label="الرجوع للصفحة الرئيسية">→ الرئيسية</a>
+  <div class="logo">7</div>
+  <h1>دفتر مذاكرة كتاب 7<small class="en" style="text-align:right">American Language Course</small></h1>
+  <span class="pill" id="topPill">0%</span>
+</div></div>
+
+<main class="wrap">
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <div class="hero">
+    <div style="flex:1;position:relative;z-index:1">
+      <h2>جاهز تذاكر؟</h2>
+      <p id="heroTxt"></p>
+      <button class="go" id="continueBtn">كمّل من حيث وقفت</button>
+    </div>
+    <div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/><circle id="ringArc" cx="52" cy="52" r="44" fill="none" stroke="#FFD23F" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset 1.2s ease-out"/></svg><div class="num"><div><span id="ringNum">0%</span><small>إنجازك</small></div></div></div>
+  </div>
+  <h2 style="font-size:19px;margin-bottom:10px">الدروس</h2>
+  <div class="lessons" id="lessons"></div>
+  <h2 style="font-size:19px;margin-bottom:10px">تدرّب على</h2>
+  <div class="tiles">
+    <button class="tile" data-go="words"><span class="ic">📖</span><span><b>الكلمات ومعانيها</b><small>بطاقات واختبار</small></span></button>
+    <button class="tile" data-go="opp"><span class="ic">⇄</span><span><b>الأضداد</b><small>Opposites + تمارين</small></span></button>
+    <button class="tile" data-go="book"><span class="ic">📝</span><span><b>تمارين الكتاب</b><small>Homework و Evaluation</small></span></button>
+    <button class="tile" data-go="listen"><span class="ic">🎧</span><span><b>الاستماع</b><small>قصة + 10 أسئلة</small></span></button>
+    <button class="tile" data-go="res"><span class="ic">📊</span><span><b>نتيجتي</b><small>وش أراجع؟</small></span></button>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="view" id="v-rules">
+  <div class="chips" id="chips"></div>
+  <div id="ruleBox"></div>
+  <div id="quizBox"></div>
+</section>
+
+<!-- WORDS -->
+<section class="view" id="v-words">
+  <h2>كلمات الكتاب</h2>
+  <p class="sub">كلمات كتاب 7 من مقدمات الدروس مع معناها. اضغط ⭐ على الكلمة اللي حفظتها، و🔊 تسمع نطقها.</p>
+  <div class="seg" id="wseg"><button data-m="list" aria-pressed="true">القائمة</button><button data-m="cards" aria-pressed="false">بطاقات</button><button data-m="quiz" aria-pressed="false">اختبر نفسك</button><button data-m="verbs" aria-pressed="false">أفعال شاذة</button></div>
+  <div id="wbody"></div>
+</section>
+
+<!-- OPPOSITES -->
+<section class="view" id="v-opp">
+  <h2>الأضداد — Opposites</h2>
+  <p class="sub">اضغط على البطاقة عشان يطلع لك الضد. حاول تتذكره قبل ما تضغط!</p>
+  <div class="seg" id="oseg"><button data-m="cards" aria-pressed="true">البطاقات</button><button data-m="quiz" aria-pressed="false">تمارين الأضداد</button></div>
+  <div id="obody"></div>
+</section>
+
+<!-- BOOK -->
+<section class="view" id="v-book">
+  <h2>تمارين الكتاب</h2>
+  <p class="sub">أسئلة الاختيار من قسم الواجبات (Homework) والتقييم (Evaluation) في آخر كتاب 7، مقسّمة حسب الدرس.</p>
+  <div class="filters" id="bkF"></div>
+  <div id="bkList" class="tiles" style="margin-bottom:14px"></div>
+  <div id="bkQuiz"></div>
+</section>
+
+<!-- LISTEN -->
+<section class="view" id="v-listen">
+  <h2>الاستماع: بيت خالد</h2>
+  <p class="sub">اسمع الفقرة، وتقدر تعيدها. النص مخفي، اضغط "أظهر النص" بعد ما تجاوب.</p>
+  <div class="card">
+    <div class="player"><button class="play" id="playBtn" aria-label="تشغيل">▶</button><div class="wave" id="wave"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px">
+      <div class="speed" id="speed"><button data-r="0.75">0.75×</button><button data-r="0.85" aria-pressed="true">0.85×</button><button data-r="1">1×</button></div>
+      <button class="btn ghost" id="showTx">أظهر النص</button>
+    </div>
+    <p class="note" id="ttsNote"></p>
+    <div class="transcript en" id="tx"></div>
+  </div>
+  <div id="listenQuiz"></div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="v-res">
+  <h2>نتيجتي</h2>
+  <p class="sub">الأحمر يعني أقل من 7 من 10، ارجع له.</p>
+  <div class="card" style="text-align:center"><div style="font-family:Lexend;font-size:56px;font-weight:700;line-height:1" id="bigScore">0</div><div class="note" id="bigNote"></div></div>
+  <div class="card" id="resList"></div>
+  <button class="btn ghost" id="resetAll">ابدأ من جديد (امسح كل الإجابات)</button>
+</section>
+</main>
+
+<nav class="bottom" aria-label="الأقسام"><div class="row" role="tablist">
+  <button class="nb" data-v="home" aria-selected="true"><span class="ic">🏠</span>الرئيسية</button>
+  <button class="nb" data-v="rules" aria-selected="false"><span class="ic">✏️</span>القواعد</button>
+  <button class="nb" data-v="words" aria-selected="false"><span class="ic">📖</span>الكلمات</button>
+  <button class="nb" data-v="opp" aria-selected="false"><span class="ic">⇄</span>الأضداد</button>
+  <button class="nb" data-v="book" aria-selected="false"><span class="ic">📝</span>الكتاب</button>
+  <button class="nb" data-v="listen" aria-selected="false"><span class="ic">🎧</span>استماع</button>
+  <button class="nb" data-v="res" aria-selected="false"><span class="ic">📊</span>نتيجتي</button>
+</div></nav>
+
+<script>
+const RULES = [
+{l:1,t:"الوصف: What is … like? / look like? / called?",e:"Describing: What is … like? What does … look like? What is … called?",
+ f:"What is X like? (صفاته)      What does X look like? (شكله)      What is X called? — It's called a …",
+ x:"<span class='en'>What is it like?</span> = وش صفاته / كيف هو؟ (طبع، جو، مكان). <span class='en'>What does it look like?</span> = وش شكله؟ (لون، حجم، شكل). <span class='en'>What is it called?</span> = وش اسمه؟ والجواب: <span class='en'>It's called a triangle.</span>",
+ ex:[["<mark>What does</mark> your house <mark>look like</mark>? — It's big and white.","وش شكل بيتك؟"],["<mark>What is</mark> your teacher <mark>like</mark>? — She's nice and funny.","كيف مدرستك؟"],["<mark>What is</mark> this shape <mark>called</mark>? — <mark>It's called</mark> a triangle.","وش اسم هالشكل؟ مثلث"]],
+ m:["What does it looks like?","What does it look like?"],
+ tip:"look like: بعد does الفعل بدون s.",
+ q:[["What ___ this shape called? — It's called a square.",["is","does","are","do"],"What is … called?"],
+ ["What does the box ___ like? — It's small and round.",["look","looks","looking","looked"],"does + look."],
+ ["___ is this shape called? — It's called a circle.",["What","Who","How","Where"],"What is … called?"],
+ ["What's the weather ___ in Texas? — It's hot.",["like","look","called","as"],"What's … like?"],
+ ["What is it called? — ___",["It's called a rectangle.","It looks big.","It's like a box.","It called a line."],"It's called a…"],
+ ["\"Describe the children.\" — ___",["They are young and happy.","I met them yesterday.","They are not sisters.","I don't know them."],"الوصف = صفات (من تقييم الكتاب)."],
+ ["What ___ your new car look like?",["does","is","are","do"],"your car مفرد ← does."],
+ ["A shape with three sides is called a ___.",["triangle","square","circle","rectangle"],"triangle."],
+ ["A shape with four equal sides is called a ___.",["square","rectangle","triangle","circle"],"square."],
+ ["Choose the correct question.",["What do your shoes look like?","What do your shoes looks like?","What your shoes look like?","What are your shoes look like?"],"do + look like."]]},
+
+{l:1,t:"both و other (صفة)",e:"Indefinite adjectives both, other",
+ f:"both + plural noun (الاثنين)      the other + noun (الثاني)",
+ x:"<span class='en'>both</span> = الاثنين، بعدها اسم <b>جمع</b>: <span class='en'>Both children are tall.</span> و <span class='en'>the other</span> = الثاني / الباقي من اثنين: <span class='en'>One glove was dirty. The other glove was clean.</span>",
+ ex:[["<mark>Both</mark> children are tall.","الطفلين طوال"],["Is <mark>the other</mark> shirt dirty?","القميص الثاني وسخ؟"],["One sock is black. <mark>The other</mark> sock is black, too.","الشراب الثاني أسود بعد"]],
+ m:["Both child are tall.","Both children are tall."],
+ tip:"both مع جمع + are. the other مع مفرد (أو جمع للباقين).",
+ q:[["The tables were round. (square) → Are ___ tables square?",["both","other","each","the both"],"Are both tables…? (من تقييم الكتاب)."],
+ ["One glove was dirty. ___ glove was clean.",["The other","Both","Other","Another the"],"The other."],
+ ["Look at these two triangles. They are ___.",["alike","called","both","other"],"متشابهين ← alike (من تقييم الكتاب)."],
+ ["One student is a pilot. The ___ student is a pilot, too.",["other","both","another","others"],"the other."],
+ ["Are both jobs ___?",["easy","easier","an easy","the easy"],"both + جمع + صفة."],
+ ["___ my brothers are in the Army.",["Both","Other","The other","Each"],"Both."],
+ ["One man is rich. The other man is ___.",["poor","rich","both","other"],"عكس rich ← poor."],
+ ["I have two pens. One is red. The ___ is blue.",["other","both","others","another"],"the other."],
+ ["Choose the correct sentence.",["Both officers are strong.","Both officer are strong.","Both officers is strong.","The both officers are strong."],"Both + officers + are."],
+ ["One belt is wide. The other belt is ___ wide.",["also","both","other","too also"],"also wide."]]},
+
+{l:1,t:"مكان الصفة قبل الاسم",e:"Modification position: adjective + noun",
+ f:"(a / the) + adjective + noun      The short man has a tall son.",
+ x:"الصفة في الإنجليزي تجي <b>قبل الاسم</b>، وما تاخذ s أبدًا. نقدر نجمع ثلاث جمل في جملة وحدة: <span class='en'>The man is short. He has a son. The son is tall. → The short man has a tall son.</span>",
+ ex:[["John got a <mark>little</mark> package.","جون استلم طرد صغير"],["<mark>The short man</mark> has <mark>a tall son</mark>.","الرجل القصير عنده ولد طويل"],["<mark>The young sailor</mark> works on <mark>a big ship</mark>.","البحار الشاب يشتغل على سفينة كبيرة"]],
+ m:["The man short has a son tall.","The short man has a tall son."],
+ tip:"a + صفة تبدأ بحرف علة ← an: an easy test.",
+ q:[["The man is short. He has a son. The son is tall. → ___",["The short man has a tall son.","The man short has a son tall.","The short man has a son tall.","The man has short a tall son."],"صفة + اسم (من تقييم الكتاب)."],
+ ["The sailor is young. He works on a ship. The ship is big. → ___",["The young sailor works on a big ship.","The sailor young works on a ship big.","The young sailor works on a ship big.","Young the sailor works on big a ship."],"صفة قبل الاسم."],
+ ["The description is long. It has a mistake. The mistake is big. → ___",["The long description has a big mistake.","The description long has a mistake big.","The long description has a mistake big.","A long description has the big mistake."],"صفة قبل الاسم."],
+ ["The street is narrow. It has a curve. The curve is short. → ___",["The narrow street has a short curve.","The street narrow has a curve short.","The narrow street has a curve short.","Narrow the street has short a curve."],"صفة قبل الاسم."],
+ ["She has two ___ cars.",["new","news","a new","newer than"],"الصفة بدون s."],
+ ["I see ___ on the paper.",["a curved line","a line curved","curved a line","a curveds line"],"a + صفة + اسم."],
+ ["Choose the correct sentence.",["He drew a straight line.","He drew a line straight.","He drew straight a line.","He drew a straights line."],"a straight line."],
+ ["That is ___.",["an easy problem","a easy problem","an problem easy","easy a problem"],"an easy."],
+ ["The plane is ___. (fast)",["fast","fastly","a fast","fasts"],"be + صفة."],
+ ["Many balls are ___.",["round","narrow","slow","weak"],"round (من تقييم الكتاب)."]]},
+
+{l:2,t:"المقارنة ‎-er than",e:"Comparative adjectives: -er + than",
+ f:"short adjective + er + than      big → bigger · easy → easier · nice → nicer",
+ x:"نقارن بين <b>شيئين</b> بإضافة <span class='en'>er</span> للصفة القصيرة + <span class='en'>than</span>. الإملاء: ينتهي بـ e → r فقط (nice → nicer)، ساكن + y → ier (easy → easier)، ساكن-علة-ساكن → نكرر (big → bigger).",
+ ex:[["Tom is <mark>taller than</mark> Bob.","توم أطول من بوب"],["The plane is <mark>faster than</mark> the car.","الطيارة أسرع من السيارة"],["Winter in Texas is <mark>warmer than</mark> winter in New York.","شتاء تكساس أدفى"]],
+ m:["He is more tall than me.","He is taller than me."],
+ tip:"good → better. bad → worse (شواذ).",
+ q:[["Winter in Texas is ___ winter in New York.",["warmer than","warmest","warm","the warm"],"warmer than (من تقييم الكتاب)."],
+ ["The boys are ___ the girls.",["taller than","tall than","more tall","tallest"],"taller than."],
+ ["The chair is ___ the desk.",["lighter than","light than","lightest","more light"],"lighter than."],
+ ["The men are ___ the boys.",["stronger than","strong than","more strong","strongest"],"stronger than."],
+ ["Cars are fast. Bicycles are ___.",["slow","faster","strong","alike"],"عكس fast ← slow."],
+ ["This test is ___ the last test.",["easier than","easyer than","more easy","easiest"],"easy ← easier."],
+ ["Our new house is ___ our old house.",["bigger than","biger than","more big","biggest"],"big ← bigger."],
+ ["This box weighs a lot. It's ___.",["heavy","light","wide","narrow"],"heavy (من تقييم الكتاب)."],
+ ["Choose the correct sentence.",["My brother is older than me.","My brother is more older than me.","My brother is old than me.","My brother is older then me."],"older than."],
+ ["Only two students passed the test. It was very ___.",["hard","easy","light","understood"],"hard (من تقييم الكتاب)."]]},
+
+{l:2,t:"لغة الحساب",e:"Math language: plus, minus, times, divided by, equals",
+ f:"4 + 3 = 7  plus · 8 − 5 = 3  minus · 6 × 2 = 12  times / multiplied by · 18 ÷ 2 = 9  divided by · = equals / is",
+ x:"<span class='en'>add</span> = يجمع (plus). <span class='en'>subtract</span> = يطرح (minus). <span class='en'>multiply</span> = يضرب (times / multiplied by). <span class='en'>divide</span> = يقسم (divided by). والنتيجة <span class='en'>equals</span> أو <span class='en'>is</span>. والمجموع <span class='en'>total</span>. وفي الدائرة: <span class='en'>diameter</span> (القطر)، <span class='en'>radius</span> (نص القطر)، <span class='en'>circumference</span> (المحيط).",
+ ex:[["Four <mark>plus</mark> three <mark>equals</mark> seven.","4+3=7"],["Ten <mark>divided by</mark> two is five.","10÷2=5"],["Six <mark>times</mark> two is twelve.","6×2=12"]],
+ m:["Ten divide by two is five.","Ten divided by two is five."],
+ tip:"divided by و multiplied by بـ ed.",
+ q:[["Ten ___ two is five.",["divided by","multiplied by","plus","into"],"10÷2 (من تقييم الكتاب)."],
+ ["Ten ___ two is twenty.",["multiplied by","divided by","plus","into"],"10×2."],
+ ["Six ___ three is three.",["minus","plus","subtract","divide"],"6−3."],
+ ["Bill: What does 6 + 5 + 3 equal? Tim: The ___ is 14.",["total","problem","plus","error"],"total = المجموع."],
+ ["8 − 5 = 3. Which word tells how to do the problem?",["subtract","add","multiply","divide"],"subtract."],
+ ["6 × 2 = 12. Which word tells how to do the problem?",["multiply","subtract","add","divide"],"multiply."],
+ ["4 + 3 = 7. Which word tells how to do the problem?",["add","subtract","multiply","divide"],"add."],
+ ["The line around a circle is its ___.",["circumference","center","diameter","radius"],"المحيط (من تقييم الكتاب)."],
+ ["A diameter divides a circle into ___.",["halves","squares","problems","minutes"],"نصين ← halves."],
+ ["Bill: Are all the students on the bus? Tim: I don't know. I'll ___ them.",["count","add","explain","answer"],"count = يعد."]]},
+
+{l:2,t:"any / both / other / some (ضمائر)",e:"Indefinite pronouns any, both, other, some",
+ f:"some (+) · any (− / ?) · both (الاثنين) · the other (الثاني)",
+ x:"تقدر تستخدمها <b>بدون اسم بعدها</b>: <span class='en'>I made coffee. Do you want some?</span> / <span class='en'>I don't have any.</span> / <span class='en'>I have two brothers. Both are older than I am.</span> / <span class='en'>One shirt is clean. The other is dirty.</span>",
+ ex:[["I made coffee. Do you want <mark>some</mark>?","سويت قهوة، تبي شوي؟"],["I have two brothers. <mark>Both</mark> are older than I am.","الاثنين أكبر مني"],["One shirt is clean. <mark>The other</mark> is dirty.","الثاني وسخ"]],
+ m:["I didn't have some.","I didn't have any."],
+ tip:"وحدة من اثنين: one … the other.",
+ q:[["John wanted to borrow some paper, but I didn't have ___.",["any","some","both","other"],"نفي ← any (من تقييم الكتاب)."],
+ ["I looked at two dresses and decided to buy ___ of them.",["both","any","other","some"],"الاثنين ← both."],
+ ["Jane drank coffee, but John didn't want ___.",["any","some","both","other"],"نفي ← any."],
+ ["Bill brought candy to class and gave ___ to his friends.",["some","any","both","other"],"مثبت ← some."],
+ ["Jacob likes bananas, but Jane likes oranges. I like ___.",["both","any","some","other"],"الاثنين ← both."],
+ ["One thing or the ___ always makes us late.",["other","both","any","some"],"the other."],
+ ["Bill: Do you want cake or ice cream? Tim: I want ___, please.",["both","other","any","some"],"الاثنين ← both."],
+ ["Give two cookies to ___ of the children.",["each","other","total","easy"],"each = كل واحد."],
+ ["I want an apple. This apple's not good. Give me the ___ one.",["other","both","any","some"],"the other one."],
+ ["These two books look good. I'll buy ___.",["both","any","other","each"],"الاثنين ← both."]]},
+
+{l:3,t:"التفضيل ‎-est (the …est)",e:"Superlative adjectives: the + -est",
+ f:"the + short adjective + est      tall → the tallest · big → the biggest · easy → the easiest",
+ x:"نقارن بين <b>ثلاثة أو أكثر</b> ونختار الأعلى: <span class='en'>the</span> + صفة + <span class='en'>est</span>. نفس قواعد الإملاء في ‎-er. وغالبًا بعدها <span class='en'>of all / in the</span>.",
+ ex:[["Today is <mark>the hottest</mark> day of the year.","اليوم أحر يوم في السنة"],["The father is <mark>the tallest</mark>.","الأب الأطول"],["January is <mark>the coldest</mark> month.","يناير أبرد شهر"]],
+ m:["He is the most tall.","He is the tallest."],
+ tip:"good → the best. bad → the worst.",
+ q:[["Mike is 30. Dan is 40. David is 50. David is ___ of these three men.",["the oldest","more older","the older than","oldest than"],"the oldest (من تقييم الكتاب)."],
+ ["Alaska has ___ weather in the United States.",["the coldest","colder","the colder","most cold"],"the coldest."],
+ ["The son is short, the brother is taller, and the father is tall. The father is ___.",["the tallest","taller","tall","the taller"],"the tallest."],
+ ["The circle is the largest. The triangle is ___.",["the smallest","smaller","small","the smaller"],"the smallest."],
+ ["big → ___",["the biggest","the bigest","the most big","biggest the"],"نكرر g."],
+ ["easy → ___",["the easiest","the easyest","the most easy","easiest the"],"y → iest."],
+ ["nice → ___",["the nicest","the niceest","the most nice","nicest the"],"e → st."],
+ ["It's ___ room in the house.",["the nicest","nicer","the nicer","nicest"],"the nicest."],
+ ["Choose the correct sentence.",["Our house is the largest on our street.","Our house is the most large on our street.","Our house is largest on our street.","Our house is the larger on our street."],"the largest."],
+ ["Mount Everest is ___ mountain in the world.",["the highest","higher","the higher","highest than"],"the highest."]]},
+
+{l:3,t:"How + صفة",e:"Interrogative how + adjective",
+ f:"How old / tall / high / long / wide / big / heavy … + be + subject?",
+ x:"<span class='en'>How</span> + صفة = <b>قدّيش</b>. نسأل عن عمر أو طول أو ارتفاع: <span class='en'>How old is your house?</span> / <span class='en'>How tall is he?</span> / <span class='en'>How high is that mountain?</span>",
+ ex:[["<mark>How old</mark> is your house? — It's 20 years old.","كم عمر بيتك؟"],["<mark>How old</mark> is your sister? — She is 22 years old.","كم عمر أختك؟"],["<mark>How high</mark> is that mountain?","كم ارتفاع هالجبل؟"]],
+ m:["How old your sister is?","How old is your sister?"],
+ tip:"How much = سعر/كمية، How many = عدد.",
+ q:[["\"How old is your sister?\" — She ___.",["is 22 years old","goes to school","speaks English","has brown hair"],"How old ← العمر (من تقييم الكتاب)."],
+ ["___ is that tree? — It's 30 feet tall.",["How tall","How old","How many","How much"],"How tall."],
+ ["___ is your house? — It's 20 years old.",["How old","How tall","How high","How wide"],"How old."],
+ ["How ___ is the river? — It's 100 feet wide.",["wide","old","many","much"],"How wide."],
+ ["Your baby is big. How much does she ___?",["weigh","weight","weighs","heavy"],"weigh (من تقييم الكتاب)."],
+ ["How ___ is the mountain? — 2,000 meters.",["high","old","many","much"],"How high."],
+ ["How ___ is your car? — It's new. I bought it last month.",["old","high","tall","heavy"],"How old."],
+ ["How long ___ the table?",["is","does","are","do"],"How long is…?"],
+ ["Choose the correct question.",["How tall is your brother?","How tall your brother is?","How is tall your brother?","How tall does your brother?"],"How + tall + is + …"],
+ ["\"That mountain is very high.\" I'd like to ___ it.",["climb","explain","keep","understand"],"climb (من تقييم الكتاب)."]]},
+
+{l:3,t:"حروف جر المكان: above / below / over / around",e:"Prepositions: above, below, over, under, around, next to, by",
+ f:"above (فوق) · below (تحت) · over (فوق/عبر) · under (تحت) · around (حول) · next to (جنب) · by (عند)",
+ x:"<span class='en'>above / over</span> = فوق. <span class='en'>below / under</span> = تحت. <span class='en'>around</span> = حول. <span class='en'>next to / by</span> = جنب. وعكسها مهم: <span class='en'>front ↔ rear/back</span>، <span class='en'>high ↔ low</span>، <span class='en'>top ↔ bottom</span>.",
+ ex:[["The lamp is <mark>above</mark> the table.","اللمبة فوق الطاولة"],["There is a fence <mark>around</mark> the house.","فيه سور حول البيت"],["The garage is <mark>next to</mark> the house.","الكراج جنب البيت"]],
+ m:["The bird is above of the tree.","The bird is above the tree."],
+ tip:"above و below بدون of.",
+ q:[["What's the opposite of front?",["rear","high","narrow","below"],"front ↔ rear (من تقييم الكتاب)."],
+ ["What's the opposite of low?",["high","narrow","rear","under"],"low ↔ high."],
+ ["What's the opposite of wide?",["narrow","high","below","past"],"wide ↔ narrow."],
+ ["What's the opposite of above?",["below","high","front","over"],"above ↔ below."],
+ ["What's the opposite of back?",["front","rear","under","below"],"back ↔ front."],
+ ["What's the opposite of present?",["past","front","high","sky"],"present ↔ past."],
+ ["What's the opposite of over?",["under","above","high","front"],"over ↔ under."],
+ ["What's the opposite of earth?",["sky","land","moon","river"],"earth ↔ sky."],
+ ["Please close the ___. The dog is going out of the yard.",["gate","fence","yard","house"],"gate (من تقييم الكتاب)."],
+ ["Put the car in the ___.",["garage","land","roof","yard"],"garage."]]},
+
+{l:4,t:"ظروف التكرار",e:"Adverbs of frequency: always, usually, often, sometimes, seldom, never",
+ f:"always 100% · usually · often · sometimes · seldom · never 0%      قبل الفعل العادي / بعد be",
+ x:"تقول <b>كم مرة</b> نسوي الشي. مكانها <b>قبل الفعل العادي</b> (I often walk) و <b>بعد</b> am/is/are (I am often late). <span class='en'>seldom</span> = نادرًا.",
+ ex:[["He <mark>often</mark> plays soccer.","يلعب كورة كثير"],["He <mark>never</mark> plays tennis.","ما يلعب تنس أبدًا"],["I am <mark>seldom</mark> sick.","نادرًا أمرض"],["The planes are <mark>usually</mark> on time.","الطيارات عادة على الوقت"]],
+ m:["I am late often.","I am often late."],
+ tip:"seldom و never نفي بمعناهم، فما نحط معهم not.",
+ q:[["Tom runs every day in the afternoon. Tom ___ runs from 4–5 p.m.",["always","seldom","usually","never"],"كل يوم ← always (من تقييم الكتاب)."],
+ ["Jack and Jane take a vacation only once every three years. They ___ take a vacation.",["seldom","always","usually","often"],"نادرًا ← seldom."],
+ ["Three times a month, I go to a movie on Saturday. I ___ go to a movie on Saturday.",["usually","seldom","never","always"],"usually (حسب مفتاح الكتاب)."],
+ ["I am sick. (seldom) → ___",["I am seldom sick.","I seldom am sick.","Seldom I am sick.","I am sick seldom."],"بعد am."],
+ ["I walk to work. (never) → ___",["I never walk to work.","I walk never to work.","Never I walk to work.","I don't never walk to work."],"قبل walk."],
+ ["The planes are on time. (usually) → ___",["The planes are usually on time.","The planes usually are on time always.","Usually the planes on time.","The planes are on time usually always."],"بعد are."],
+ ["Does it snow here in January? (sometimes) → ___",["Does it sometimes snow here in January?","Does sometimes it snow here?","Sometimes does it snow here?","Does it snow sometimes here sometimes?"],"قبل الفعل الرئيسي."],
+ ["Which word means 0%?",["never","seldom","sometimes","often"],"never."],
+ ["I study after dinner. (always) → ___",["I always study after dinner.","I study always after dinner.","Always I study after dinner always.","I am always study after dinner."],"قبل study."],
+ ["Is 85 out of 100 a very ___ score on this test?",["high","above","ever","front"],"high score (من تقييم الكتاب)."]]},
+
+{l:4,t:"use … for + ing / to + فعل",e:"Use + noun + for + gerund / use + noun + infinitive",
+ f:"use + thing + for + verb-ing      use + thing + to + verb      What's it used for?",
+ x:"نقول <b>فايدة</b> الشي بطريقتين: <span class='en'>I use a pencil for drawing.</span> أو <span class='en'>I use a pencil to draw.</span> بعد <span class='en'>for</span> فعل بـ ing، وبعد <span class='en'>to</span> فعل مجرد. والسؤال: <span class='en'>What do you use it for?</span>",
+ ex:[["I use a pencil <mark>for drawing</mark>.","أستخدم القلم للرسم"],["I use a pencil <mark>to draw</mark>.","نفس المعنى"],["We use a can opener <mark>to open</mark> cans.","نفتح العلب بالفتاحة"]],
+ m:["I use this pot for cook soup.","I use this pot to cook soup. / for cooking soup."],
+ tip:"for + ing. to + فعل مجرد.",
+ q:[["Sue: What do you ___ them for?",["use","keep","kept","to cook"],"use (من تقييم الكتاب)."],
+ ["I use this pot ___ soup.",["to cook","for cook","cooking","to cooking"],"to cook."],
+ ["I use that pot ___ beans.",["for cooking","for cook","to cooking","cooked"],"for cooking."],
+ ["We use a can opener ___ cans.",["to open","for open","opening to","to opening"],"to open."],
+ ["I use a pencil for ___.",["drawing","draw","to draw","drew"],"for + ing."],
+ ["What's the tape recorder used ___?",["for","to","at","with"],"used for."],
+ ["We use the stove ___ food.",["to cook","for cook","cook","to cooking"],"to cook."],
+ ["We cook eggs on the ___.",["stove","pot","sink","kitchen"],"stove (من تقييم الكتاب)."],
+ ["Sue: Where do you ___ these big pots? Liz: In a cabinet.",["keep","kept","use","to cook"],"keep = تحفظ."],
+ ["In my old house, I ___ them in a drawer under the stove.",["kept","keep","use","for cooking"],"الماضي ← kept."]]},
+
+{l:4,t:"lay / laid و keep / kept",e:"Verbs lay → laid, keep → kept",
+ f:"lay (يحط) → laid → laying      keep (يحفظ) → kept",
+ x:"<span class='en'>lay</span> = يحط الشي (على سطح). الماضي <span class='en'>laid</span>، والمستمر <span class='en'>laying</span>. <span class='en'>keep</span> = يحفظ / يخلي الشي في مكان. الماضي <span class='en'>kept</span>.",
+ ex:[["<mark>Lay</mark> them on the coffee table, please.","حطها على الطاولة"],["Yesterday we <mark>laid</mark> them on the end table.","أمس حطيناها على الطاولة الجانبية"],["I <mark>keep</mark> my pots in a cabinet.","أحفظ القدور في الخزانة"]],
+ m:["Yesterday I lay the books on the table.","Yesterday I laid the books on the table."],
+ tip:"He's laying = يحط الحين.",
+ q:[["Bill: What should I do with these books? Ann: ___ them on the coffee table, please.",["Lay","Laid","Laying","Lays"],"أمر ← Lay (من تقييم الكتاب)."],
+ ["Ann: He's ___ them on the coffee table.",["laying","lay","laid","lays"],"He's laying."],
+ ["Yesterday we ___ them on the end table.",["laid","lay","laying","layed"],"الماضي ← laid."],
+ ["In my old house, I ___ them in a drawer.",["kept","keep","keeped","keeping"],"keep ← kept."],
+ ["I ___ them in a cabinet now.",["keep","kept","keeping","keeps"],"now ← keep."],
+ ["We can keep these new dishes in the ___ next to the sink.",["cabinet","pot","drapes","fan"],"cabinet."],
+ ["Put the dishes in the ___, and we'll wash them later.",["sink","stove","drawer","microwave"],"sink."],
+ ["Which ___ are the forks in?",["drawer","stove","oven","refrigerator"],"drawer."],
+ ["Can you put this book on the top ___?",["shelf","fan","sink","lamp"],"shelf."],
+ ["Please ___ the radio. I want to listen to some music.",["plug in","keep","climb","lay down"],"plug in."]]}
+];
+
+const STORY = "My name is Sergeant Khalid, and I live in a small American house with my family. It has three bedrooms, a big kitchen, and a living room. The living room is the largest room in the house. We have a long couch, two armchairs, and a coffee table. Both armchairs are brown. Our kitchen has a stove, a refrigerator, and a microwave oven. I usually cook dinner on the weekends. I use the big pot for cooking rice, and I keep the small pots in a cabinet next to the sink. Behind the house there is a backyard with green grass, some flowers, and a tall tree. There is a white fence around the yard, so our dog can't run away. At night, we sometimes sit in the backyard and look at the moon and the stars. Our new house is bigger than our old house, and it is the nicest house on our street.";
+
+const LQ = {l:"L",t:"الاستماع",q:[
+ ["How many bedrooms does Khalid's house have?",["Three","Two","Four","One"],"three bedrooms."],
+ ["Which is the largest room in the house?",["The living room","The kitchen","The bedroom","The garage"],"The living room is the largest room."],
+ ["What color are the armchairs?",["Brown","White","Black","Green"],"Both armchairs are brown."],
+ ["When does Khalid usually cook dinner?",["On the weekends","Every day","On Mondays","Never"],"I usually cook dinner on the weekends."],
+ ["What does he use the big pot for?",["Cooking rice","Cooking soup","Keeping water","Washing dishes"],"for cooking rice."],
+ ["Where does he keep the small pots?",["In a cabinet next to the sink","In a drawer","On the stove","In the refrigerator"],"in a cabinet next to the sink."],
+ ["What is in the backyard?",["Grass, flowers, and a tall tree","A garage","A river","A pool"],"grass, flowers, and a tall tree."],
+ ["Why is there a fence around the yard?",["So the dog can't run away","For the flowers","For the children","Because it's pretty"],"so our dog can't run away."],
+ ["What do they sometimes look at at night?",["The moon and the stars","The TV","The river","The cars"],"the moon and the stars."],
+ ["How is the new house different from the old house?",["It's bigger.","It's smaller.","It's older.","It's farther."],"bigger than our old house."]]};
+
+const VERBS=[["draw","drew","يرسم"],["make","made","يسوي"],["understand","understood","يفهم"],["run","ran","يجري"],["keep","kept","يحفظ"],["lay","laid","يحط"],["weigh","weighed","يوزن"],["divide","divided","يقسم"],["multiply","multiplied","يضرب"],["climb","climbed","يتسلق"],["buy","bought","يشتري"],["think","thought","يفكر"],["give","gave","يعطي"],["sit","sat","يجلس"],["see","saw","يشوف"],["put","put","يحط"]];
+
+const LESSON_NAMES={1:["Shapes and Lines","الأشكال والوصف"],2:["Understanding Math","الحساب والمقارنة"],3:["American Homes","البيت من برا والطبيعة"],4:["Inside the House","داخل البيت والأثاث"]};
+
+const VIZ={
+"Comparative adjectives: -er + than":`<table><tr><th>الصفة</th><th>-er than</th><th>the -est</th></tr><tr><td class="en">tall</td><td class="en">taller than</td><td class="en">the tallest</td></tr><tr><td class="en">nice</td><td class="en">nicer than</td><td class="en">the nicest</td></tr><tr><td class="en">easy</td><td class="en">easier than</td><td class="en">the easiest</td></tr><tr><td class="en">big</td><td class="en">bigger than</td><td class="en">the biggest</td></tr><tr><td class="en">good / bad</td><td class="en">better / worse</td><td class="en">the best / the worst</td></tr></table>`,
+"Superlative adjectives: the + -est":`<table><tr><th>الصفة</th><th>-er than</th><th>the -est</th></tr><tr><td class="en">long</td><td class="en">longer than</td><td class="en">the longest</td></tr><tr><td class="en">large</td><td class="en">larger than</td><td class="en">the largest</td></tr><tr><td class="en">pretty</td><td class="en">prettier than</td><td class="en">the prettiest</td></tr><tr><td class="en">hot</td><td class="en">hotter than</td><td class="en">the hottest</td></tr></table>`,
+"Math language: plus, minus, times, divided by, equals":`<table><tr><th>الرمز</th><th>نقرأ</th><th>الفعل</th></tr><tr><td class="en">+</td><td class="en">plus</td><td class="en">add</td></tr><tr><td class="en">−</td><td class="en">minus</td><td class="en">subtract</td></tr><tr><td class="en">×</td><td class="en">times / multiplied by</td><td class="en">multiply</td></tr><tr><td class="en">÷</td><td class="en">divided by</td><td class="en">divide</td></tr><tr><td class="en">=</td><td class="en">equals / is</td><td class="en">total</td></tr></table>`,
+"Adverbs of frequency: always, usually, often, sometimes, seldom, never":`<table><tr><th>الكلمة</th><th>النسبة</th></tr><tr><td class="en">always</td><td>100%</td></tr><tr><td class="en">usually</td><td>تقريبًا دايمًا</td></tr><tr><td class="en">often</td><td>كثير</td></tr><tr><td class="en">sometimes</td><td>أحيانًا</td></tr><tr><td class="en">seldom</td><td>نادرًا</td></tr><tr><td class="en">never</td><td>0%</td></tr></table>`,
+"Describing: What is … like? What does … look like? What is … called?":`<table><tr><th>السؤال</th><th>عن</th><th>جواب</th></tr><tr><td class="en">What is it like?</td><td>صفاته</td><td class="en">It's nice and quiet.</td></tr><tr><td class="en">What does it look like?</td><td>شكله</td><td class="en">It's round and red.</td></tr><tr><td class="en">What is it called?</td><td>اسمه</td><td class="en">It's called a circle.</td></tr></table>`
+};
+
+const WORDS=[
+["alike","متشابه","adj",1],["both","الاثنين","adj",1],["bottom","أسفل","n",1],["center","مركز، وسط","n",1],["circle","دائرة","n",1],["compare","يقارن","v",1],["curved","منحني","adj",1],["describe","يوصف","v",1],["description","وصف","n",1],["draw → drew","يرسم","v",1],["edge","حافة","n",1],["fast","سريع","adj",1],["It's called a …","اسمه …","exp",1],["job","شغل، وظيفة","n",1],["like","مثل","prep",1],["line","خط","n",1],["little","صغير","adj",1],["math / mathematics","رياضيات","n",1],["mistake","غلطة","n",1],["narrow","ضيق","adj",1],["opposite","عكس","n",1],["other","الثاني، الآخر","adj",1],["rectangle","مستطيل","n",1],["round","دائري","adj",1],["shape","شكل","n",1],["side","جانب، ضلع","n",1],["slow","بطيء","adj",1],["square","مربع","n",1],["straight","مستقيم","adj",1],["strong","قوي","adj",1],["top","أعلى","n",1],["triangle","مثلث","n",1],["weak","ضعيف","adj",1],["wide","عريض","adj",1],["What does … look like?","وش شكل …؟","exp",1],["What is … like?","كيف …؟ وش صفاته؟","exp",1],
+["absent","غايب","adj",2],["add","يجمع","v",2],["circumference","محيط الدائرة","n",2],["count","يعد","v",2],["diameter","قطر الدائرة","n",2],["divide (into)","يقسم","v",2],["divided by (÷)","مقسوم على","exp",2],["each","كل واحد","pron",2],["easy","سهل","adj",2],["equal (=)","يساوي","v",2],["error","خطأ","n",2],["explain","يشرح","v",2],["explanation","شرح","n",2],["half / halves","نص / أنصاف","n",2],["hard","صعب","adj",2],["heavy","ثقيل","adj",2],["into","إلى (داخل)","prep",2],["light","خفيف","adj",2],["make a mistake","يغلط","exp",2],["minus (−)","ناقص","prep",2],["more","أكثر","adj",2],["multiplied by (×)","مضروب في","exp",2],["multiply","يضرب","v",2],["plus (+)","زائد","prep",2],["present","حاضر","adj",2],["price","سعر","n",2],["problem","مسألة، مشكلة","n",2],["radius","نصف القطر","n",2],["subtract","يطرح","v",2],["than","من (مقارنة)","conj",2],["times (×)","ضرب","prep",2],["total","المجموع","n",2],["understand → understood","يفهم","v",2],["weigh","يوزن","v",2],["weight","وزن","n",2],
+["above","فوق","prep",3],["animal","حيوان","n",3],["around","حول","prep",3],["back","خلفي / الخلف","adj",3],["backyard","الحوش الخلفي","n",3],["below","تحت","prep",3],["bird","طير","n",3],["by","جنب، عند","prep",3],["cat","قطة","n",3],["climb","يتسلق","v",3],["dog","كلب","n",3],["earth","الأرض","n",3],["fence","سور","n",3],["flower","وردة","n",3],["front","أمامي / الأمام","adj",3],["garage","كراج","n",3],["gate","بوابة","n",3],["grass","عشب","n",3],["high","عالي","adj",3],["hill","تل","n",3],["land","أرض، يابسة","n",3],["leaf / leaves","ورقة شجر","n",3],["low","منخفض","adj",3],["moon","قمر","n",3],["next to","جنب","prep",3],["over","فوق، عبر","prep",3],["past","الماضي","n",3],["present","الحاضر","n",3],["rear","خلفي","adj",3],["river","نهر","n",3],["roof","سقف (من برا)","n",3],["run → ran","يجري","v",3],["star","نجمة","n",3],["world","العالم","n",3],["yard","حوش، ساحة","n",3],
+["appliance","جهاز كهربائي","n",4],["armchair","كرسي بذراعين","n",4],["bookcase","مكتبة (رف كتب)","n",4],["cabinet","خزانة، دولاب","n",4],["can","علبة","n",4],["can opener","فتاحة علب","n",4],["carpet","موكيت، سجاد","n",4],["ceiling","سقف (من داخل)","n",4],["coffee table","طاولة قهوة","n",4],["couch / sofa","كنبة","n",4],["curtain / drapes","ستارة","n",4],["dishwasher","غسالة صحون","n",4],["drawer","درج","n",4],["end table","طاولة جانبية","n",4],["fan","مروحة","n",4],["faucet","حنفية","n",4],["floor","أرضية","n",4],["furniture","أثاث","n",4],["keep → kept","يحفظ","v",4],["kitchen","مطبخ","n",4],["lamp","أباجورة","n",4],["lay → laid (down)","يحط","v",4],["living room","صالة","n",4],["microwave oven","مايكرويف","n",4],["often","كثيرًا","adv",4],["outlet","فيش كهربا (مقبس)","n",4],["pan","مقلاة","n",4],["plug","فيش","n",4],["plug in","يشبك بالكهربا","v",4],["pot","قدر","n",4],["pretty","حلو، جميل","adj",4],["refrigerator","ثلاجة","n",4],["rug","سجادة صغيرة","n",4],["seldom","نادرًا","adv",4],["shelf / shelves","رف / رفوف","n",4],["sink","مغسلة","n",4],["stove","فرن، طباخ","n",4],["toaster","محمصة","n",4],["ugly","قبيح","adj",4],["use","يستخدم","v",4],["usually","عادةً","adv",4]];
+
+const OPP=[
+["front","أمام","rear","خلف"],["low","منخفض","high","عالي"],["wide","عريض","narrow","ضيق"],["above","فوق","below","تحت"],["back","الخلف","front","الأمام"],["present","الحاضر","past","الماضي"],["over","فوق","under","تحت"],["earth","الأرض","sky","السماء"],["top","أعلى","bottom","أسفل"],["straight","مستقيم","curved","منحني"],["fast","سريع","slow","بطيء"],["strong","قوي","weak","ضعيف"],["little","صغير","big","كبير"],["alike","متشابه","different","مختلف"],["heavy","ثقيل","light","خفيف"],["easy","سهل","hard","صعب"],["present","حاضر","absent","غايب"],["add","يجمع","subtract","يطرح"],["multiply","يضرب","divide","يقسم"],["plus","زائد","minus","ناقص"],["true","صح","false","خطأ"],["pretty","جميل","ugly","قبيح"],["always","دايمًا","never","أبدًا"],["often","كثيرًا","seldom","نادرًا"],["plug in","يشبك","unplug","يفصل"],["floor","أرضية","ceiling","سقف"],["inside","داخل","outside","برا"],["tall","طويل","short","قصير"],["old","كبير بالعمر","young","صغير بالعمر"],["rich","غني","poor","فقير"]];
+
+const OQ=[
+["Match the opposite: front ↔ ___",["rear","high","narrow","sky"],"من تقييم الكتاب (Exercise D)."],
+["Match the opposite: low ↔ ___",["high","below","past","narrow"],"low ↔ high."],
+["Match the opposite: wide ↔ ___",["narrow","high","under","rear"],"wide ↔ narrow."],
+["Match the opposite: above ↔ ___",["below","front","sky","past"],"above ↔ below."],
+["Match the opposite: present ↔ ___",["past","front","under","high"],"present ↔ past."],
+["Match the opposite: over ↔ ___",["under","narrow","sky","rear"],"over ↔ under."],
+["Match the opposite: earth ↔ ___",["sky","under","past","high"],"earth ↔ sky."],
+["True is the ___ of false.",["opposite","same","other","different"],"opposite (من تقييم الكتاب)."],
+["Cars are fast. Bicycles are ___.",["slow","faster","strong","alike"],"fast ↔ slow."],
+["This box isn't light. It's ___.",["heavy","wide","narrow","easy"],"light ↔ heavy."]];
+const OQ_SET={t:"الأضداد",q:OQ};
+
+const VREV=[];
+
+/* ===== Book exercises (Evaluation) — answers from the instructor key ===== */
+const BOOKEX=[
+{l:1,src:"Evaluation · Lesson 1 · Exercises C, D & H",q:[
+ ["The square is like the rectangle. (What is he doing?)",["He's comparing.","He's drawing.","He's making a mistake.","He's circling them."],"like = مقارنة."],
+ ["Describe the children.",["They are young and happy.","I met them yesterday.","They are not sisters.","I don't know them."],"وصف."],
+ ["Martha and Tom live in San Antonio. Both are from Mexico. They want to go to Venezuela on vacation. They can travel there by plane or by boat. \"there\" = ___",["Venezuela","Mexico","San Antonio"],"there = فنزويلا."],
+ ["Larry and his wife teach English in Chicago. Their students come from different countries… Some of them want to become English teachers. They will have to study hard. \"They\" = ___",["students","Larry and his wife","countries"],"They = الطلاب."],
+ ["Mrs. Ford wanted to buy her daughter some clothes. First, she had to go to the bank and write a check. \"she\" = ___",["Mrs. Ford","Mrs. Ford's daughter","the clerk"],"she = Mrs. Ford."],
+ ["Nancy ___ three small circles with her pencil.",["drew","signed","described","answered"],"drew."],
+ ["True is the ___ of false.",["opposite","same","other","different"],"opposite."],
+ ["Look at these two triangles. They are ___.",["alike","called","both","other"],"alike."],
+ ["Cars are fast. Bicycles are ___.",["slow","faster","strong","alike"],"slow."],
+ ["Many balls are ___.",["round","narrow","slow","weak"],"round."]]},
+{l:1,src:"Evaluation · Lesson 1 · Exercises B & G",q:[
+ ["The man is short. He has a son. The son is tall.",["The short man has a tall son.","The man short has a son tall.","The short man has a son tall.","The tall man has a short son."],"صفة قبل الاسم."],
+ ["The sailor is young. He works on a ship. The ship is big.",["The young sailor works on a big ship.","The sailor young works on a ship big.","The big sailor works on a young ship.","The young sailor works on a ship big."],"الصفة قبل الاسم."],
+ ["One glove was dirty. (clean)",["The other glove was clean.","The both glove was clean.","Other glove was clean.","The other gloves was clean."],"The other glove."],
+ ["One student is a pilot. (pilot)",["The other student is a pilot, too.","The other student isn't a pilot.","Both student is a pilot.","Other student is a pilot."],"too = بعد."],
+ ["One man is rich. (poor)",["The other man is poor.","The other man is rich.","Both man is poor.","The others man is poor."],"The other man is poor."],
+ ["One belt is wide. (wide)",["The other belt is also wide.","The other belt is narrow.","Both belt is wide.","Other belt also is wide."],"also wide."],
+ ["One sock is black. (black)",["The other sock is black, too.","The other sock is white.","Both sock is black.","The others sock is black."],"black, too."]]},
+{l:2,src:"Evaluation · Lesson 2 · Exercises A, C & F",q:[
+ ["A mistake is the same as ___.",["an error","a half","a wrong","a triangle"],"mistake = error."],
+ ["A diameter divides a circle into ___.",["halves","squares","problems","minutes"],"halves."],
+ ["This box weighs a lot. It's ___.",["heavy","light","wide","narrow"],"heavy."],
+ ["I want an apple. This apple's not good. Give me the ___ one.",["other","time","orange","same"],"the other one."],
+ ["Only two students passed the test. It was very ___.",["hard","easy","understood","light"],"hard."],
+ ["The line around a circle is its ___.",["circumference","center","diameter","radius"],"circumference."],
+ ["These two books look good. I'll buy ___.",["both","some","any","more"],"both."],
+ ["Your baby is big. How much does she ___?",["weigh","subtract","make","explain"],"weigh."],
+ ["8 − 5 = 3 → ___",["subtract","add","multiply","divide"],"subtract."],
+ ["6 × 2 = 12 → ___",["multiply","add","subtract","divide"],"multiply."],
+ ["18 ÷ 2 = 9 → ___",["divide","multiply","add","subtract"],"divide."],
+ ["4 + 3 = 7 → ___",["add","subtract","divide","multiply"],"add."],
+ ["John wanted to borrow some paper, but I didn't have ___.",["any","some","both","other"],"any."],
+ ["I looked at two dresses and decided to buy ___ of them.",["both","any","other","some"],"both."],
+ ["Jane drank coffee, but John didn't want ___.",["any","some","both","other"],"any."],
+ ["Bill brought candy to class and gave ___ to his friends.",["some","any","both","other"],"some."],
+ ["Jacob likes bananas, but Jane likes oranges. I like ___.",["both","any","other","some"],"both."],
+ ["One thing or the ___ always makes us late.",["other","both","any","some"],"other."]]},
+{l:2,src:"Evaluation · Lesson 2 · Exercises E, G & H",q:[
+ ["Mark: I did nine of the ___, but I didn't understand number ten.",["problems","errors","explanation","showed"],"problems."],
+ ["Linda: But Mr. Smith ___ each problem in class yesterday.",["explained","counted","understand","error"],"explained."],
+ ["Mark: I know, but his ___ of number ten wasn't clear.",["explanation","explained","problems","counted"],"explanation."],
+ ["Linda: I think I see your ___. You counted 121 boxes, but there are only 120.",["error","problems","explained","showed"],"error."],
+ ["Mike is 30. Dan is 40. David is 50. David is ___ of these three men.",["the oldest","more older","the older than","oldest than"],"the oldest."],
+ ["Ten ___ two is five.",["divided by","into","multiplied by","plus"],"divided by."],
+ ["Winter in Texas is ___ winter in New York.",["warmer than","warmest","warm","the warm"],"warmer than."],
+ ["Ten ___ two is twenty.",["multiplied by","into","plus","divided by"],"multiplied by."],
+ ["I got this problem wrong. Can you ___ it to me?",["explain","center","count","subtract"],"explain."],
+ ["Give two cookies to ___ of the children.",["each","other","total","easy"],"each."],
+ ["Six ___ three is three.",["minus","plus","subtract","divide"],"minus."],
+ ["Bill: Are all the students on the bus? Tim: I don't know. I'll ___ them.",["count","add","explain","answer"],"count."],
+ ["Bill: How much does this book cost? Tim: The ___ of the book is $20.00.",["price","circumference","description","problem"],"price."],
+ ["Bill: Do you want cake or ice cream? Tim: I want ___, please.",["both","other","any","some"],"both."],
+ ["Bill: What does 6 + 5 + 3 equal? Tim: The ___ is 14.",["total","problem","plus","error"],"total."],
+ ["Bill: Where do I put the flowers? Tim: Put them in the ___ of the table.",["center","back","wide","tall"],"center."],
+ ["Jack studied a lot. He has a test today and wants to make a good grade on it. \"it\" = ___",["test","last night","TV","class"],"it = test."]]},
+{l:3,src:"Evaluation · Lesson 3 · Exercises A & C",q:[
+ ["\"Jack isn't in class today. He's not here.\" Jack is ___.",["absent","present","weak","strong"],"absent."],
+ ["\"I swam often last year, but I don't swim now.\" I swam in the ___.",["past","present","rear","front"],"past."],
+ ["\"My children have two dogs and a cat.\" They have three ___.",["animals","stars","flowers","leaves"],"animals."],
+ ["\"It's night, but it's light.\" The stars and the ___ are shining.",["moon","earth","lamp","sun"],"moon."],
+ ["\"My dog won't stay home.\" Why don't you make a ___?",["fence","curtain","room","cabinet"],"fence."],
+ ["\"That mountain is very high.\" I'd like to ___ it.",["climb","explain","keep","understand"],"climb."],
+ ["\"How old is your sister?\" She ___.",["is 22 years old","goes to school","speaks English","has brown hair"],"العمر."],
+ ["January is the coldest month in the top half of the world. In the bottom half, it's a summer month. \"it\" = ___",["January","summer month","half of the world"],"it = January."],
+ ["Alaska has the coldest weather in the United States… in that state there is always snow. \"That state\" = ___",["Alaska","other states","cold winters"],"Alaska."],
+ ["People put food and water outside for the birds… People can watch them from a window. \"them\" = ___",["the birds","food and water","people"],"the birds."],
+ ["Jane and Jacob have a big dog, JoJo… sometimes he is noisy. \"He\" = ___",["JoJo","Jacob","Jane"],"he = JoJo."],
+ ["…They want JoJo to be a good dog. \"They\" = ___",["Jane and Jacob","problems","flowers"],"They = Jane and Jacob."]]},
+{l:3,src:"Evaluation · Lesson 3 · Exercises D, E & F",q:[
+ ["front ↔ ___",["rear","high","narrow","below"],"rear."],
+ ["low ↔ ___",["high","narrow","rear","under"],"high."],
+ ["wide ↔ ___",["narrow","high","past","sky"],"narrow."],
+ ["above ↔ ___",["below","rear","high","front"],"below."],
+ ["back ↔ ___",["front","under","sky","past"],"front."],
+ ["present ↔ ___",["past","front","high","under"],"past."],
+ ["over ↔ ___",["under","above","narrow","past"],"under."],
+ ["earth ↔ ___",["sky","under","past","front"],"sky."],
+ ["Kate and Kevin are at their house by the ___ in the country.",["river","roof","moon","grass"],"river."],
+ ["The ___ is green and flowers are growing.",["grass","river","roof","stars"],"grass."],
+ ["Trees with lots of light green ___ keep them cool.",["leaves","flowers","birds","stars"],"leaves."],
+ ["At night they can sit in their ___ and see the moon and the stars.",["backyard","roof","river","grass"],"backyard."],
+ ["Sometimes when they are inside, they hear the rain on the ___.",["roof","backyard","grass","river"],"roof."],
+ ["In the morning they can hear the ___ sing.",["birds","leaves","stars","flowers"],"birds."],
+ ["On the weekends, we like to take our boat to the ___.",["river","moon","land","earth"],"river."],
+ ["Please close the ___.",["gate","fence","yard","house"],"gate."],
+ ["A ___ is not a pet.",["leaf","bird","dog","cat"],"leaf."],
+ ["Put the car in the ___.",["garage","land","roof","yard"],"garage."],
+ ["The earth is made of ___ and water.",["land","sky","stars","sun"],"land."],
+ ["Is 85 out of 100 a very ___ score on this test?",["high","ever","above","front"],"high."]]},
+{l:4,src:"Evaluation · Lesson 4 · Exercises B, D, E & F",q:[
+ ["Mary runs every Monday with her friends… Then they go to a restaurant for dinner. \"They\" = ___",["Mary and her friends","the mountains","25 people","the restaurant"],"Mary and her friends."],
+ ["Tom runs every day in the afternoon. Tom ___ runs from 4–5 p.m.",["always","seldom","usually","never"],"always."],
+ ["Jack and Jane take a vacation only once every three years. They ___ take a vacation.",["seldom","always","usually","often"],"seldom."],
+ ["Three times a month, I go to a movie on Saturday. I ___ go to a movie on Saturday.",["usually","seldom","always","never"],"usually."],
+ ["Bill: What should I do with these books? Ann: ___ them on the coffee table, please.",["Lay","Laid","Laying","Keep"],"Lay."],
+ ["Ben: What is Bill doing with the books? Ann: He's ___ them on the coffee table.",["laying","lay","laid","kept"],"laying."],
+ ["Ben: Why is he putting them there? Yesterday we ___ them on the end table.",["laid","lay","laying","keep"],"laid."],
+ ["Sue: Where do you ___ these big pots?",["keep","kept","use","to cook"],"keep."],
+ ["Liz: In my old house, I ___ them in a drawer under the stove.",["kept","keep","use","for cooking"],"kept."],
+ ["Sue: What do you ___ them for?",["use","keep","kept","to cook"],"use."],
+ ["Liz: I use this pot ___ soup.",["to cook","for cooking","keep","use"],"to cook."],
+ ["Liz: I use that pot ___ beans.",["for cooking","to cook","kept","keep"],"for cooking."]]},
+{l:4,src:"Evaluation · Lesson 4 · Exercises G, H & I",q:[
+ ["Those flowers are very ___.",["pretty","narrow","easy","fast"],"pretty."],
+ ["Couches are the same as ___.",["sofas","armchairs","lamps","bookcases"],"sofas."],
+ ["Which ___ are the forks in?",["drawer","stove","oven","refrigerator"],"drawer."],
+ ["We cook eggs on the ___.",["stove","pot","sink","kitchen"],"stove."],
+ ["We can keep these new dishes in the ___ next to the sink.",["cabinet","pot","drapes","fan"],"cabinet."],
+ ["Jackie made new ___ for the window.",["curtains","furniture","fans","drawers"],"curtains."],
+ ["The food isn't cold because John turned off the ___.",["refrigerator","kitchen","sink","faucet"],"refrigerator."],
+ ["Put the dishes in the ___, and we'll wash them later.",["sink","stove","drawer","microwave"],"sink."],
+ ["Please ___ the radio. I want to listen to some music.",["plug in","keep","climb","lay down"],"plug in."],
+ ["Bob bought a new table and chairs. He likes his new ___.",["furniture","faucet","plug","ceiling"],"furniture."],
+ ["Our family watches TV in the ___.",["living room","drawer","coffee table","refrigerator"],"living room."],
+ ["Can you put this book on the top ___?",["shelf","fan","sink","lamp"],"shelf."],
+ ["\"We are learning to speak Spanish… My family is going to take a vacation in Mexico.\" Which information is NOT in the paragraph?",["a city in Mexico","a vacation in Mexico","the word for hello"],"ما ذكر مدينة."],
+ ["\"We can learn a lot from travel… We can study other countries and have a vacation at the same time.\" Main idea?",["We can learn different things from travel.","We can learn about other people.","We can study and have a vacation at the same time."],"الفكرة الرئيسية."]]}
+];
+
+/* ---------- state ---------- */
+let ANS={},KNOWN={},LAST=0;
+try{ANS=JSON.parse(localStorage.getItem("alc7")||"{}");KNOWN=JSON.parse(localStorage.getItem("alc7k")||"{}");LAST=+(localStorage.getItem("alc7last")||0)}catch(e){}
+const save=()=>{try{localStorage.setItem("alc7",JSON.stringify(ANS));localStorage.setItem("alc7k",JSON.stringify(KNOWN));localStorage.setItem("alc7last",cur)}catch(e){}};
+const $=s=>document.querySelector(s);
+const LC=l=>`--lc:var(--L${l});--ls:var(--L${l}s)`;
+function seeded(n,seed){const a=[...Array(n).keys()];let s=seed*9301+49297;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)}
+
+/* ---------- nav ---------- */
+function go(v){
+  document.querySelectorAll(".nb").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===v));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  if(v==="res")renderResults(); if(v==="home")renderHome();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nb").forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ---------- speech ---------- */
+const synth=window.speechSynthesis;let enVoice=null;
+const RATE=0.85,VOICE_PREF=[/Google US English/i,/Samantha/i,/\bAria\b/i,/\bJenny\b/i];
+function pickVoice(){if(!synth)return;const all=synth.getVoices(),us=all.filter(x=>/^en[-_]US/i.test(x.lang));enVoice=null;for(const r of VOICE_PREF){const m=us.find(x=>r.test(x.name))||all.find(x=>r.test(x.name));if(m){enVoice=m;break}}if(!enVoice)enVoice=us[0]||null}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+/* ---------- recorded voice: audio.json + audio.bin beside the page; device voice is the fallback ---------- */
+const player=new Audio();player.preload="auto";
+let PACK=null,PACKBUF=null,playToken=0;const clipCache={};
+function hsh(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(16)}
+try{fetch("audio.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>fetch("audio.mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{PACKBUF=b;PACK=j})).catch(()=>{})}catch(e){}
+function clipUrl(t){if(!PACK)return null;const k=hsh(t.trim()),e=PACK[k];if(!e)return null;if(!clipCache[k])clipCache[k]=URL.createObjectURL(new Blob([PACKBUF.slice(e[0],e[0]+e[1])],{type:"audio/mpeg"}));return clipCache[k]}
+function stopAudio(){playToken++;player.ontimeupdate=player.onended=player.onerror=null;try{player.pause()}catch(e){}if(synth)synth.cancel()}
+function splitS(t){const parts=[],re=/[^.!?]+[.!?]*["']?\s*/g;let m;while((m=re.exec(t))){if(m[0].trim())parts.push([m[0],m.index])}if(!parts.length)parts.push([t,0]);return parts}
+function ttsSay(t,rate,onb,onend){
+  if(!synth){onend&&onend();return}
+  if(!enVoice)pickVoice();
+  t=t.replace(/\s\/\s/g,", ");
+  /* split long text into sentences: Chrome's Google voices stop after ~15 s */
+  const parts=[],re=/[^.!?]+[.!?]*["']?\s*/g;let m;
+  while((m=re.exec(t))){if(m[0].trim())parts.push([m[0],m.index])}
+  if(!parts.length)parts.push([t,0]);
+  parts.forEach(([p,off],i)=>{
+    const u=new SpeechSynthesisUtterance(p);
+    u.lang="en-US";if(enVoice)u.voice=enVoice;u.rate=rate;
+    if(onb)u.onboundary=e=>onb({name:e.name,charIndex:e.charIndex+off});
+    if(i===parts.length-1)u.onend=u.onerror=onend||null;
+    synth.speak(u);
+  });
+}
+function say(t,rate=RATE,onb,onend){
+  stopAudio();const tok=playToken;
+  t=t.replace(/\s\/\s/g,", ");
+  const parts=onb?splitS(t):[[t,0]],urls=parts.map(([p])=>clipUrl(p));
+  if(urls.some(u=>!u)){ttsSay(t,rate,onb,onend);return}
+  let i=0;
+  const next=()=>{
+    if(tok!==playToken)return;
+    if(i>=parts.length){onend&&onend();return}
+    const [p,off]=parts[i],len=p.trimEnd().length;i++;
+    player.src=urls[i-1];player.defaultPlaybackRate=player.playbackRate=rate/RATE;
+    player.ontimeupdate=onb?()=>{if(player.duration)onb({name:"word",charIndex:off+Math.floor(player.currentTime/player.duration*len)})}:null;
+    player.onended=next;
+    player.onerror=()=>{if(tok===playToken)ttsSay(parts.slice(i-1).map(x=>x[0]).join(""),rate,onb,onend)};
+    const pr=player.play();if(pr&&pr.catch)pr.catch(()=>{});
+  };
+  next();
+}
+
+/* ---------- scores ---------- */
+function sc(key,qs){let c=0,d=0;qs.forEach((_,i)=>{const a=ANS[key+"-"+i];if(a!==undefined){d++;if(a===0)c++}});return{c,d}}
+const ALLSETS=()=>[...RULES.map((r,i)=>[r.t,i,r.q,r.l]),...BOOKEX.map((b,i)=>["الكتاب: "+b.src,"B"+i,b.q,b.l]),...VREV.map(v=>["مفردات الدرس "+v.l,"V"+v.l,v.q,v.l]),["الأضداد","O",OQ,3],["الاستماع","L",LQ.q,5]];
+function total(){let c=0,d=0,n=0;ALLSETS().forEach(([,k,q])=>{const s=sc(k,q);c+=s.c;d+=s.d;n+=q.length});return{c,d,n}}
+function updateTop(){const t=total();$("#topPill").textContent=Math.round(t.d/t.n*100)+"%"}
+
+/* ---------- home ---------- */
+function renderHome(){
+  const t=total();const pct=Math.round(t.d/t.n*100);
+  $("#ringNum").textContent=pct+"%";
+  requestAnimationFrame(()=>$("#ringArc").style.strokeDashoffset=276.5*(1-pct/100));
+  $("#lessons").innerHTML=[1,2,3,4].map(l=>{
+    const rs=RULES.map((r,i)=>[r,i]).filter(([r])=>r.l===l);
+    const t=rs.reduce((a,[r,i])=>{const x=sc(i,r.q);a.c+=x.c;a.n+=r.q.length;return a},{c:0,n:0});
+    return `<button class="lesson" style="${LC(l)}" data-l="${rs[0][1]}"><span class="ln">${l}</span><span><b>${LESSON_NAMES[l][1]}</b><small>${rs.length} قواعد · ${t.c}/${t.n}</small></span></button>`}).join("");
+  document.querySelectorAll(".lesson").forEach(b=>b.onclick=()=>{cur=+b.dataset.l;go("rules");renderRule()});
+}
+$("#continueBtn").onclick=()=>{let i=RULES.findIndex((r,k)=>sc(k,r.q).d<10);cur=i<0?LAST:i;go("rules");renderRule()};
+
+/* ---------- rules ---------- */
+let cur=LAST||0;
+function renderChips(){
+  $("#chips").innerHTML=RULES.map((r,i)=>{const s=sc(i,r.q);return `<button class="chip" style="${LC(r.l)}" aria-pressed="${i===cur}" data-i="${i}"><b>الدرس ${r.l}</b>${r.t}${s.d===10?`<span class="done">${s.c}/10</span>`:""}</button>`}).join("");
+  $("#chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{cur=+c.dataset.i;save();renderRule();c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});
+  const a=$("#chips .chip[aria-pressed=true]");if(a)a.scrollIntoView({inline:"center",block:"nearest"});
+}
+function renderRule(){
+  const r=RULES[cur];renderChips();
+  $("#ruleBox").innerHTML=`<article class="card rulecard" style="${LC(r.l)};animation:in .35s">
+    <span class="tag">الدرس ${r.l} · القاعدة ${cur+1}/${RULES.length}</span>
+    <h2 class="rule-title">${r.t}</h2><span class="rule-en en">${r.e}</span>
+    <p style="margin:0">${r.x}</p>
+    <div class="formula en">${r.f.replace(/\n/g,"<br>")}</div>
+    ${VIZ[r.e]?`<div class="viz">${VIZ[r.e]}</div>`:""}
+    <ul class="examples">${r.ex.map(e=>`<li><span class="en">${e[0]}<button class="speak" aria-label="استمع" data-s="${e[0].replace(/<[^>]+>/g,"").replace(/&quot;/g,"")}">🔊</button></span><small>${e[1]}</small></li>`).join("")}</ul>
+    <div class="mistake"><div class="x en"><span class="lbl">❌ غلط شائع</span><span class="w">${r.m[0]}</span></div><div class="v en"><span class="lbl">✅ الصحيح</span>${r.m[1]}</div></div>
+    <p class="tip">💡 ${r.tip}</p></article>`;
+  $("#ruleBox").querySelectorAll(".speak").forEach(b=>b.onclick=()=>say(b.dataset.s));
+  $("#quizBox").setAttribute("style",LC(r.l));
+  makeQuiz($("#quizBox"),cur,r.q,"تمارين القاعدة");
+}
+
+/* ---------- quiz engine ---------- */
+function makeQuiz(box,key,qs,title,opts={}){
+  let qi=qs.findIndex((_,i)=>ANS[key+"-"+i]===undefined);if(qi<0)qi=0;
+  const draw=()=>{
+    const [stem,op,why]=qs[qi];const order=seeded(op.length,String(key).charCodeAt(0)*13+qi*7+3);
+    const picked=ANS[key+"-"+qi];const s=sc(key,qs);
+    const fill=picked!==undefined?op[0]:"";const parts=fill?fill.split(" / "):[];let bi=0;
+    const stemHtml=stem.replace(/___/g,()=>{const t=parts.length>1?parts[bi]:fill;bi++;return `<span class="blank ${picked!==undefined?"filled":""}">${t||"&nbsp;"}</span>`});
+    box.innerHTML=`<div class="card">
+      <div class="qhead"><h3>${title}</h3><span class="score">✅ ${s.c} / ${qs.length}</span></div>
+      <div class="prog"><span style="width:${s.d/qs.length*100}%"></span></div>
+      <div class="dots">${qs.map((_,i)=>{const a=ANS[key+"-"+i];return `<button class="dot ${i===qi?"cur":""} ${a===0?"ok":a!==undefined?"bad":""}" data-i="${i}" aria-label="سؤال ${i+1}">${i+1}</button>`}).join("")}</div>
+      <p class="qtext en"><b>${qi+1}.</b> ${stemHtml}</p>
+      <div class="opts">${order.map((o,k)=>`<button class="opt ${picked!==undefined&&o===0?"correct":""} ${picked===o&&o!==0?"wrong":""}" data-o="${o}" ${picked!==undefined?"disabled":""}><span class="k">${"ABCD"[k]}</span>${op[o]}</button>`).join("")}</div>
+      <div class="why ${picked!==undefined?"show "+(picked===0?"ok":"bad"):""}">${picked===0?"✅ صح! ":"❌ الصحيح: <span class='en'>"+op[0]+"</span> — "}${why}</div>
+      <div class="qnav"><button class="btn ghost" data-n="-1" ${qi===0?"disabled":""}>السابق</button><button class="btn ghost" data-r="1">↺ أعد</button><button class="btn" data-n="1" ${qi===qs.length-1?"disabled":""}>التالي</button></div></div>`;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      ANS[key+"-"+qi]=+b.dataset.o;save();draw();updateTop();if(typeof key==="number")renderChips();
+      const a=sc(key,qs);if(a.d===qs.length){if(a.c>=8){confetti();toast("🎉 ممتاز! "+a.c+" من "+qs.length)}else toast("خلصت: "+a.c+" من "+qs.length+" — راجع الشرح وأعد")}
+      else if(+b.dataset.o===0&&qi<qs.length-1)setTimeout(()=>{qi++;draw()},900);
+    });
+    box.querySelectorAll(".dot").forEach(b=>b.onclick=()=>{qi=+b.dataset.i;draw()});
+    box.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{qi+=+b.dataset.n;draw()});
+    box.querySelector("[data-r]").onclick=()=>{qs.forEach((_,i)=>delete ANS[key+"-"+i]);save();qi=0;draw();updateTop();if(typeof key==="number")renderChips()};
+  };draw();
+}
+
+/* ---------- words ---------- */
+let revL=1,wMode="list",wFilter=0,wQuery="",fcI=0,fcList=[];
+const POS={n:"اسم",v:"فعل",adj:"صفة",adv:"ظرف",prep:"حرف جر",pron:"ضمير",modal:"فعل مساعد"};
+function wFiltered(){return WORDS.map((w,i)=>[...w,i]).filter(w=>(!wFilter||w[3]===wFilter)&&(!wQuery||w[0].toLowerCase().includes(wQuery)||w[1].includes(wQuery)))}
+document.querySelectorAll("#wseg button").forEach(b=>b.onclick=()=>{wMode=b.dataset.m;document.querySelectorAll("#wseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderWords()});
+function filtersHtml(){return `<div class="filters">${[0,1,2,3,4].map(l=>`<button data-f="${l}" style="${l?"--fc:var(--L"+l+")":""}" aria-pressed="${wFilter===l}">${l?"الدرس "+l:"الكل"}</button>`).join("")}</div>`}
+function bindFilters(){document.querySelectorAll("#wbody [data-f]").forEach(b=>b.onclick=()=>{wFilter=+b.dataset.f;fcI=0;renderWords()})}
+function renderWords(){
+  const W=$("#wbody");
+  if(wMode==="list"){
+    W.innerHTML=`<input class="search" id="wq" placeholder="ابحث بالإنجليزي أو العربي…" value="${wQuery}">${filtersHtml()}<div class="count" id="wcount"></div><div class="wlist" id="wl"></div>`;
+    const draw=()=>{const L=wFiltered();const k=L.filter(w=>KNOWN[w[4]]).length;$("#wcount").textContent=`${L.length} كلمة · حفظت ${k}`;
+      $("#wl").innerHTML=L.map((w,j)=>`<div class="word ${KNOWN[w[4]]?"known":""}" style="${LC(w[3])};animation-delay:${Math.min(j,20)*15}ms"><button class="star" data-k="${w[4]}" aria-label="حفظتها">${KNOWN[w[4]]?"⭐":"☆"}</button><div class="t"><span class="en">${w[0]}<span class="pos">${w[2]}</span></span><span class="ar">${w[1]}</span></div><button class="speak" data-s="${w[0]}" aria-label="استمع">🔊</button></div>`).join("")||`<p class="note">ما فيه كلمة بهذا البحث.</p>`;
+      $("#wl").querySelectorAll(".speak").forEach(b=>b.onclick=()=>say(b.dataset.s));
+      $("#wl").querySelectorAll(".star").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;KNOWN[k]=!KNOWN[k];save();draw()});};
+    draw();bindFilters();$("#wq").oninput=e=>{wQuery=e.target.value.trim().toLowerCase();draw()};
+  }
+  else if(wMode==="cards"){
+    fcList=wFiltered().filter(w=>!KNOWN[w[4]]);if(!fcList.length)fcList=wFiltered();if(fcI>=fcList.length)fcI=0;
+    const w=fcList[fcI];
+    W.innerHTML=`${filtersHtml()}<p class="note">اضغط البطاقة تنقلب. الكلمات اللي حفظتها ما تطلع هنا.</p>
+      <div class="fc-wrap" style="${LC(w[3])}"><button class="fc" id="fc"><div class="s fr"><small>الدرس ${w[3]} · ${POS[w[2]]}</small><span class="en">${w[0]}</span><small>اضغط عشان تشوف المعنى</small></div><div class="s bk"><span class="ar">${w[1]}</span><small class="en">${w[0]}</small></div></button></div>
+      <div class="fc-ctrl"><button class="btn ghost" id="fcP">السابق</button><span class="note en">${fcI+1} / ${fcList.length}</span><button class="btn ghost" id="fcK">⭐ حفظتها</button><button class="btn" id="fcN">التالي</button></div>`;
+    bindFilters();
+    $("#fc").onclick=()=>{$("#fc").classList.toggle("on");if($("#fc").classList.contains("on"))say(w[0])};
+    $("#fcN").onclick=()=>{fcI=(fcI+1)%fcList.length;renderWords()};
+    $("#fcP").onclick=()=>{fcI=(fcI-1+fcList.length)%fcList.length;renderWords()};
+    $("#fcK").onclick=()=>{KNOWN[w[4]]=true;save();toast("⭐ "+w[0]);renderWords()};
+  }
+  else if(wMode==="quiz"){wordQuiz(W)}
+  else if(wMode==="rev"){
+    if(!revL)revL=1;
+    W.innerHTML=`<p class="note">10 أسئلة اختيار من متعدد على مفردات كل درس.</p><div class="filters">${[1,2,3,4].map(l=>`<button data-rv="${l}" style="--fc:var(--L${l})" aria-pressed="${revL===l}">الدرس ${l}</button>`).join("")}</div><div id="rvq" style="${LC(revL)}"></div>`;
+    W.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{revL=+b.dataset.rv;renderWords()});
+    makeQuiz($("#rvq"),"V"+revL,VREV[revL-1].q,"مفردات الدرس "+revL);
+  }
+  else{
+    W.innerHTML=`<p class="note">اضغط البطاقة تشوف الماضي وتسمع النطق.</p><div class="vgrid">${VERBS.map(v=>`<button class="flip"><div class="in"><div class="f"><span class="en">${v[0]}</span><small>${v[2]}</small></div><div class="b"><span class="en">${v[1]}</span><small>الماضي</small></div></div></button>`).join("")}</div>`;
+    W.querySelectorAll(".flip").forEach((f,i)=>f.onclick=()=>{f.classList.toggle("on");if(f.classList.contains("on"))say(VERBS[i][0]+", "+VERBS[i][1])});
+  }
+}
+function wordQuiz(W){
+  const pool=wFiltered();const N=Math.min(10,pool.length);
+  const pick=[...pool].sort(()=>Math.random()-.5).slice(0,N);
+  const qs=pick.map((w,i)=>{const dir=i%2;const others=WORDS.filter(x=>x[1]!==w[1]).sort(()=>Math.random()-.5).slice(0,3);
+    return dir?{stem:`وش معنى <span class="en">${w[0]}</span>؟`,ar:true,opts:[w[1],...others.map(o=>o[1])]}:{stem:`كيف تقول «${w[1]}» بالإنجليزي؟`,ar:false,opts:[w[0],...others.map(o=>o[0])]}});
+  let qi=0,score=0,answered=[];
+  const draw=()=>{
+    if(qi>=N){W.innerHTML=`${filtersHtml()}<div class="card" style="text-align:center"><div style="font-size:48px">${score>=8?"🏆":score>=5?"👍":"📚"}</div><h2>${score} من ${N}</h2><p class="note">${score>=8?"حافظ كلماتك!":"راجع البطاقات وجرّب مرة ثانية."}</p><button class="btn" id="again">اختبار جديد</button></div>`;bindFilters();$("#again").onclick=()=>wordQuiz(W);if(score>=8)confetti();return}
+    const q=qs[qi];const order=seeded(4,qi*11+5);const p=answered[qi];
+    W.innerHTML=`${filtersHtml()}<div class="card"><div class="qhead"><h3>اختبار الكلمات</h3><span class="score">✅ ${score} / ${N}</span></div><div class="prog"><span style="width:${qi/N*100}%"></span></div>
+      <p class="qtext ar"><b>${qi+1}.</b> ${q.stem}</p>
+      <div class="opts">${order.map((o,k)=>`<button class="opt ${q.ar?"arabic":""} ${p!==undefined&&o===0?"correct":""} ${p===o&&o!==0?"wrong":""}" data-o="${o}" ${p!==undefined?"disabled":""}><span class="k">${"ABCD"[k]}</span>${q.opts[o]}</button>`).join("")}</div>
+      <div class="qnav"><span></span><button class="btn" id="nx" ${p===undefined?"disabled":""}>${qi===N-1?"النتيجة":"التالي"}</button></div></div>`;
+    bindFilters();
+    W.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{answered[qi]=+b.dataset.o;if(+b.dataset.o===0)score++;draw()});
+    $("#nx").onclick=()=>{qi++;draw()};
+  };draw();
+}
+
+/* ---------- opposites ---------- */
+let oMode="cards";
+document.querySelectorAll("#oseg button").forEach(b=>b.onclick=()=>{oMode=b.dataset.m;document.querySelectorAll("#oseg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderOpp()});
+function renderOpp(){
+  const O=$("#obody");
+  if(oMode==="cards"){
+    O.innerHTML=`<div class="ophint"><span class="note">${OPP.length} زوج</span><button class="btn ghost" id="opAll">اكشف الكل</button></div><div class="opgrid">${OPP.map((o,i)=>`<button class="op" data-i="${i}" style="animation:in .3s ${Math.min(i,15)*25}ms both"><div class="a"><span class="en">${o[0]}</span><small>${o[1]}</small></div><div class="mid">⇄</div><div class="b"><span class="en">${o[2]}</span><small>${o[3]}</small><div class="cov">?</div></div></button>`).join("")}</div>`;
+    O.querySelectorAll(".op").forEach(b=>b.onclick=()=>{b.classList.toggle("on");if(b.classList.contains("on")){const o=OPP[+b.dataset.i];say(o[0]+", "+o[2])}});
+    $("#opAll").onclick=()=>{const all=[...O.querySelectorAll(".op")];const open=all.every(x=>x.classList.contains("on"));all.forEach((x,i)=>setTimeout(()=>x.classList.toggle("on",!open),i*30))};
+  } else {O.innerHTML=`<div id="oq" style="${LC(3)}"></div>`;makeQuiz($("#oq"),"O",OQ,"اختر الضد المناسب")}
+}
+
+/* ---------- book exercises ---------- */
+let bkL=1,bkI=null;
+function renderBook(){
+  $("#bkF").innerHTML=[1,2,3,4].map(l=>`<button data-bl="${l}" style="--fc:var(--L${l})" aria-pressed="${bkL===l}">الدرس ${l}</button>`).join("");
+  $("#bkF").querySelectorAll("[data-bl]").forEach(b=>b.onclick=()=>{bkL=+b.dataset.bl;bkI=null;renderBook()});
+  const sets=BOOKEX.map((b,i)=>[b,i]).filter(([b])=>b.l===bkL);
+  if(bkI===null||BOOKEX[bkI].l!==bkL)bkI=sets[0][1];
+  $("#bkList").innerHTML=sets.map(([b,i])=>{const x=sc("B"+i,b.q);const p=b.src.split(" · ");return `<button class="tile" data-bi="${i}" style="${LC(b.l)};${i===bkI?"border-color:var(--lc);background:var(--ls)":""}"><span class="ic">${p[0]==="Homework"?"📒":"🧪"}</span><span><b class="en" style="text-align:right">${p[0]}</b><small class="en" style="display:block;text-align:right">${p[2]}</small><small>✅ ${x.c}/${b.q.length}</small></span></button>`}).join("");
+  $("#bkList").querySelectorAll("[data-bi]").forEach(b=>b.onclick=()=>{bkI=+b.dataset.bi;renderBook();$("#bkQuiz").scrollIntoView({behavior:"smooth",block:"start"})});
+  const B=BOOKEX[bkI];$("#bkQuiz").setAttribute("style",LC(B.l));
+  makeQuiz($("#bkQuiz"),"B"+bkI,B.q,B.src);
+}
+renderBook();
+
+/* ---------- listening ---------- */
+const words=STORY.split(" ");let starts=[],pp=0;words.forEach(w=>{starts.push(pp);pp+=w.length+1});
+$("#tx").innerHTML=words.map((w,i)=>`<span class="w" data-i="${i}">${w}</span>`).join(" ");
+$("#wave").innerHTML=Array.from({length:30},(_,i)=>`<i style="animation-delay:${(i%7)*.12}s"></i>`).join("");
+let rate=RATE,playing=false;
+document.querySelectorAll("#speed button").forEach(b=>b.onclick=()=>{rate=+b.dataset.r;document.querySelectorAll("#speed button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+if(!synth&&!window.fetch)$("#ttsNote").textContent="متصفحك ما يدعم القراءة الصوتية. جرّب Chrome أو Safari، أو اقرأ النص.";
+$("#playBtn").onclick=()=>{
+  if(playing){stopAudio();stopP();return}
+  playing=true;$("#playBtn").textContent="❚❚";$("#playBtn").classList.add("playing");$("#wave").classList.add("on");
+  say(STORY,rate,e=>{if(e.name&&e.name!=="word")return;const i=starts.findIndex((s,k)=>e.charIndex>=s&&(k===starts.length-1||e.charIndex<starts[k+1]));document.querySelectorAll("#tx .w.now").forEach(x=>x.classList.remove("now"));const el=document.querySelector(`#tx .w[data-i="${i}"]`);if(el)el.classList.add("now")},stopP);
+};
+function stopP(){playing=false;$("#playBtn").textContent="▶";$("#playBtn").classList.remove("playing");$("#wave").classList.remove("on");document.querySelectorAll("#tx .w.now").forEach(x=>x.classList.remove("now"))}
+$("#showTx").onclick=()=>{const t=$("#tx");t.classList.toggle("shown");$("#showTx").textContent=t.classList.contains("shown")?"أخفِ النص":"أظهر النص"};
+$("#listenQuiz").setAttribute("style",LC(5));
+makeQuiz($("#listenQuiz"),"L",LQ.q,"أسئلة الاستماع");
+
+/* ---------- results ---------- */
+function renderResults(){
+  const t=total();const big=$("#bigScore");let n=0;big.textContent=0;
+  const step=()=>{n=Math.min(t.c,n+Math.max(1,Math.ceil(t.c/30)));big.textContent=n;if(n<t.c)requestAnimationFrame(step)};if(t.c)requestAnimationFrame(step);
+  const known=Object.values(KNOWN).filter(Boolean).length;
+  $("#bigNote").textContent=`إجابة صحيحة من ${t.n} · جاوبت ${t.d} · حفظت ${known} كلمة من ${WORDS.length}`;
+  $("#resList").innerHTML=ALLSETS().map(([nm,k,q,l])=>{const s=sc(k,q);return `<div class="res-row"><span class="nm">${nm}</span><div class="bar"><span data-w="${s.c/q.length*100}" style="background:${s.d&&s.c<7?"var(--bad)":"var(--L"+l+")"}"></span></div><span class="n">${s.c}/${q.length}</span></div>`}).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("#resList .bar span").forEach(b=>b.style.width=b.dataset.w+"%")));
+}
+$("#resetAll").onclick=()=>{if(!confirm("متأكد؟ بتنمسح كل الإجابات والكلمات المحفوظة."))return;ANS={};KNOWN={};save();renderRule();renderOpp();makeQuiz($("#listenQuiz"),"L",LQ.q,"أسئلة الاستماع");renderResults();updateTop();renderWords()};
+
+/* ---------- confetti ---------- */
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=$("#confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#FFD23F","#0FA37F","#3A6FF7","#EE7A1A","#8A55F0"];
+  const ps=Array.from({length:130},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*5)]}));
+  let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<180)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+const nQ=ALLSETS().reduce((a,x)=>a+x[2].length,0);$("#heroTxt").textContent=`4 دروس، ${RULES.length} قاعدة، ${WORDS.length} كلمة، ${OPP.length} ضد، و${nQ} سؤال اختيار من متعدد.`;
+renderHome();renderRule();renderWords();renderOpp();updateTop();
+</script>
+</body>
+</html>
