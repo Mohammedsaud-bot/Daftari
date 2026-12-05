@@ -94,8 +94,10 @@ def clean_mp3(raw, out):
         tmp.write(raw)
     # mono, steady loudness, a short lead-in so the first word is never clipped
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp.name,
-                    '-af', 'adelay=120:all=1,loudnorm=I=-16:TP=-1.5:LRA=11',
-                    '-ac', '1', '-ar', '44100', '-b:a', '80k', '-map_metadata', '-1',
+                    '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,'
+                    'silenceremove=start_periods=1:start_threshold=-50dB,areverse,'
+                    'loudnorm=I=-16:TP=-1.5:LRA=11,adelay=120:all=1,apad=pad_dur=0.2',
+                    '-ac', '1', '-ar', '24000', '-b:a', '48k', '-map_metadata', '-1',
                     '-id3v2_version', '0', out], check=True)
     os.unlink(tmp.name)
 
