@@ -1,10 +1,8 @@
 name: Record website voices
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 6 * * *'
   push:
-    paths: [tool/site_voice.json, tool/site_voices.trigger]
+    paths: [tool/site_voices.trigger, tool/site_voice_sample.trigger]
 permissions:
   contents: write
 concurrency: site-voices
@@ -13,8 +11,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: {ref: main}
-      - name: Skip if every book is already recorded
+        with: {ref: main, fetch-depth: 2}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q edge-tts
+      - name: Sample only?
+        id: mode
+        run: |
+          if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q site_voice_sample.trigger; then echo sample=yes >> "$GITHUB_OUTPUT"; else echo sample=no >> "$GITHUB_OUTPUT"; fi
+      - if: steps.mode.outputs.sample == 'yes'
+        name: Make a sample
+        env: {SAMPLE: '1'}
+        run: |
+          python3 tool/site_voices.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- tool/site_voice_sample
+          git commit -m "Voice sample" && git push
+      - if: steps.mode.outputs.sample == 'no'
+        name: Skip if every book is already recorded
         id: check
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
@@ -26,9 +39,7 @@ jobs:
           print('todo=' + ('yes' if any(st.get(b) != sig for b in books) else 'no'))
           EOF
       - if: steps.check.outputs.todo == 'yes'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - if: steps.check.outputs.todo == 'yes'
-        name: Record with ElevenLabs
+        name: Record voices
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python3 tool/site_voices.py
@@ -38,5 +49,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- books sw.js tool
-          git diff --cached --quiet || git commit -m "Record website voices with ElevenLabs"
+          git diff --cached --quiet || git commit -m "Record website voices"
           git push

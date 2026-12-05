@@ -1,4 +1,6 @@
-"""Record every spoken text of the ALC books website (books/bookN) with ElevenLabs.
+"""Record every spoken text of the ALC books website (books/bookN).
+
+Engine "edge" (free Microsoft neural voices, via edge-tts) or "elevenlabs".
 
 Runs in GitHub Actions (.github/workflows/site-voices.yml).
 Voice, model and speed come from tool/site_voice.json; the texts of each book
@@ -18,6 +20,7 @@ TEXTS = os.path.join(ROOT, 'tool', 'site_texts')
 CACHE = os.path.join(ROOT, 'tool', 'site_voice_cache')
 STATE_F = os.path.join(ROOT, 'tool', 'site_voice_state.json')
 KEY = os.environ.get('ELEVENLABS_API_KEY', '').strip()
+ENGINE = CFG.get('engine', 'elevenlabs')
 SIG = hashlib.sha1(json.dumps(CFG, sort_keys=True).encode()).hexdigest()[:12]
 
 
@@ -32,6 +35,8 @@ def speakable(t):
 
 
 def tts(text):
+    if ENGINE == 'edge':
+        return edge_tts_say(text)
     body = {
         'text': speakable(text),
         'model_id': CFG['model_id'],
@@ -63,6 +68,27 @@ def tts(text):
     raise RuntimeError('Too many retries')
 
 
+def edge_tts_say(text):
+    import asyncio, edge_tts
+    async def go():
+        out = bytearray()
+        c = edge_tts.Communicate(speakable(text), CFG['voice'], rate=CFG.get('rate', '+0%'),
+                                 pitch=CFG.get('pitch', '+0Hz'))
+        async for ch in c.stream():
+            if ch['type'] == 'audio':
+                out += ch['data']
+        return bytes(out)
+    for attempt in range(6):
+        try:
+            b = asyncio.run(go())
+            if b:
+                return b
+        except Exception as e:
+            print(f'  retry {attempt + 1}: {e}')
+        time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f'edge-tts failed for {text!r}')
+
+
 def clean_mp3(raw, out):
     with tempfile.NamedTemporaryFile(suffix='.mp3', delete=False) as tmp:
         tmp.write(raw)
@@ -75,7 +101,9 @@ def clean_mp3(raw, out):
 
 
 def main():
-    if not KEY:
+    if SAMPLE:
+        return sample()
+    if ENGINE == 'elevenlabs' and not KEY:
         print('::error title=Missing key::Add the ElevenLabs API key as a repository secret named ELEVENLABS_API_KEY')
         sys.exit(1)
     state = json.load(open(STATE_F)) if os.path.exists(STATE_F) else {}
@@ -125,6 +153,33 @@ def main():
         src = open(sw).read()
         src = re.sub(r'const C="[^"]*"', f'const C="alc-lib3-{SIG}-{len(state)}-{int(time.time())}"', src, 1)
         open(sw, 'w').write(src)
+
+
+SAMPLE = os.environ.get('SAMPLE') == '1'
+
+
+def sample():
+    texts = list(json.load(open(os.path.join(TEXTS, 'book12.json'), encoding='utf-8')).values())
+    words = [t for t in texts if ' ' not in t and len(t) >= 6][:6]
+    longs = [t for t in texts if t.count(' ') >= 8][:4]
+    out_dir = os.path.join(ROOT, 'tool', 'site_voice_sample')
+    os.makedirs(out_dir, exist_ok=True)
+    parts = []
+    with tempfile.TemporaryDirectory() as d:
+        gap = os.path.join(d, 'gap.mp3')
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono',
+                        '-t', '0.8', '-b:a', '80k', gap], check=True)
+        for i, t in enumerate(words + longs):
+            f = os.path.join(d, f'{i}.mp3')
+            clean_mp3(tts(t), f)
+            parts += [f, gap]
+        lst = os.path.join(d, 'l.txt')
+        open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+        name = f"sample-{CFG.get('voice') or CFG.get('voice_id')}.mp3"
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst,
+                        '-c:a', 'libmp3lame', '-b:a', '80k', os.path.join(out_dir, name)], check=True)
+    open(os.path.join(out_dir, 'texts.txt'), 'w').write('\n'.join(words + longs) + '\n')
+    print('sample ready:', name)
 
 
 if __name__ == '__main__':
