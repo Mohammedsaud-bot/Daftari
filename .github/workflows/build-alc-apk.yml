@@ -1,0 +1,33 @@
+name: Build ALC Library APK
+on:
+  workflow_dispatch:
+  push:
+    paths: [tool/alc_apk.trigger]
+permissions:
+  contents: write
+concurrency: alc-apk
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Put the website files into the APK
+        run: python3 tool/patch_alc_apk.py tool/alc_base.apk /tmp/unsigned.apk
+      - name: Align and sign
+        run: |
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$BT/zipalign" -p -f 4 /tmp/unsigned.apk /tmp/aligned.apk
+          keytool -genkeypair -keystore /tmp/k.jks -storepass android -keypass android -alias alc \
+            -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ALC Library, O=Mohammed Al-Mutairi, C=SA"
+          "$BT/apksigner" sign --ks /tmp/k.jks --ks-pass pass:android --key-pass pass:android \
+            --out ALC_Library.apk /tmp/aligned.apk
+          "$BT/apksigner" verify --print-certs ALC_Library.apk
+          rm -f ALC_Library.apk.idsig
+      - name: Save the APK
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ALC_Library.apk
+          git commit -m "Build ALC Library APK with the new voice"
+          git push

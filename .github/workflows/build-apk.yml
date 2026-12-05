@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   workflow_call:
   push:
-    paths-ignore: [tool/voices.trigger, "books/**", sw.js, index.html, manifest.json, "icons/**", "tool/site_**", .github/workflows/site-voices.yml, ALC_Library.apk]
+    paths-ignore: [tool/voices.trigger, "books/**", sw.js, index.html, manifest.json, "icons/**", "tool/site_**", "tool/alc_*", tool/patch_alc_apk.py, .github/workflows/build-alc-apk.yml, .github/workflows/site-voices.yml, ALC_Library.apk]
 permissions:
   contents: write
 jobs:
