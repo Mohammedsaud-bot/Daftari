@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 6 English Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful classroom game for 11–12 year olds, clear and encouraging
+   IDEA: a worksheet turned into a game board — one question card at a time
+   PICTURE: large hand-drawn style SVG illustrations that pop in and float
+   COLOUR and TYPE: sunny yellow field, deep blue ink, coral accent; Baloo 2 rounded letters
+   LAYOUT: top progress track, centered card with picture, big tappable answers */
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#14204a);--card:light-dark(#fffdf6,#1f2d63);--ink:light-dark(#18275e,#f4f1e6);--soft:light-dark(#5a6593,#b9c1e6);--blue:#2747c9;--coral:#ff5a5f;--green:#1fae6a;--line:light-dark(#e9e2cc,#33427e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.ar{font-family:"Baloo Bhaijaan 2","Baloo 2",sans-serif;direction:rtl}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{max-width:820px;margin:0 auto;padding:20px 16px 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.05;font-weight:800;flex:1 1 260px}
+.top h1 small{display:block;font-size:17px;font-weight:600;color:var(--soft)}
+.score{background:var(--card);border-radius:999px;padding:6px 18px;font-weight:800;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.12);white-space:nowrap}
+.track{max-width:820px;margin:6px auto 0;padding:0 16px}
+.bar{height:14px;background:rgba(0,0,0,.12);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .5s cubic-bezier(.3,1.4,.6,1)}
+.secs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.secs span{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.35);opacity:.6}
+.secs span.on{background:var(--blue);color:#fff;opacity:1}
+.secs span.done{opacity:1;background:rgba(31,174,106,.25)}
+</style>
+<header class="top">
+  <h1>Grade 6 English Review<small class="ar">مراجعة الوحدتين الثانية والثالثة — الصف السادس</small></h1>
+  <div class="score" id="score" aria-live="polite">0 / 20</div>
+</header>
+<div class="track"><div class="bar"><i id="bar"></i></div><div class="secs" id="secs"></div></div>
+
+<style>
+.stage{max-width:820px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:0 10px 0 rgba(0,0,0,.13),0 20px 40px rgba(0,0,0,.12);animation:in .5s cubic-bezier(.2,1.3,.5,1)}
+.card.out{animation:out .28s ease-in forwards}
+@keyframes in{from{opacity:0;transform:translateX(60px) rotate(2deg) scale(.96)}}
+@keyframes out{to{opacity:0;transform:translateX(-60px) rotate(-2deg) scale(.96)}}
+.sec{font-size:14px;font-weight:800;color:var(--coral);margin:0 0 2px}
+.task{margin:0 0 12px;color:var(--soft);font-weight:600;font-size:16px}
+.q{font-size:clamp(22px,4.2vw,30px);line-height:1.2;font-weight:800;margin:0 0 18px;text-wrap:balance}
+.q u{text-decoration-thickness:3px;text-decoration-color:var(--coral)}
+.blank{display:inline-block;min-width:4.5em;border-bottom:4px dashed var(--blue);text-align:center;color:var(--blue);transition:color .3s}
+.pic{display:grid;place-items:center;margin:0 auto 18px;width:min(300px,78vw);aspect-ratio:1;background:radial-gradient(circle at 50% 55%,light-dark(#fff3c4,#2c3b7a) 0 58%,transparent 59%);border-radius:24px}
+.pic svg{width:100%;height:100%;animation:pop .7s cubic-bezier(.2,1.6,.5,1),bob 3.2s ease-in-out .7s infinite}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-7px) rotate(1deg)}}
+.word{font-size:clamp(36px,9vw,56px);font-weight:800;letter-spacing:.06em;text-align:center;margin:0 0 18px}
+.word .gap{display:inline-block;width:.85em;border-bottom:5px solid var(--coral);color:var(--green)}
+.word .gap.fill{animation:drop .5s cubic-bezier(.2,1.6,.5,1)}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.opts.letters{grid-template-columns:repeat(2,1fr);max-width:360px;margin:0 auto}
+.opt{min-height:60px;padding:12px 18px;border-radius:18px;border:3px solid var(--line);background:var(--card);font-size:20px;font-weight:700;text-align:start;display:flex;align-items:center;gap:12px;box-shadow:0 5px 0 var(--line);transition:transform .15s,box-shadow .15s,background .2s,border-color .2s}
+.letters .opt{justify-content:center;font-size:38px;min-height:84px}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-size:17px}
+.letters .opt b{display:none}
+.opt:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 0 var(--line);border-color:var(--blue)}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.opt:disabled{cursor:default}
+.opt.ok{background:#dff7ea;border-color:var(--green);box-shadow:0 5px 0 #149356;color:#0d5b36;animation:yay .5s}
+.opt.ok b{background:var(--green);color:#fff}
+.opt.no{background:#ffe3e3;border-color:var(--coral);box-shadow:0 5px 0 #d9383d;color:#8e1d21;animation:shake .45s}
+.opt.dim{opacity:.45}
+@keyframes yay{40%{transform:scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.fb{min-height:56px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.msg{font-weight:800;font-size:20px}
+.msg.ok{color:var(--green)}.msg.no{color:var(--coral)}
+.next{border:0;border-radius:16px;background:var(--blue);color:#fff;font-weight:800;font-size:20px;padding:10px 26px;min-height:52px;box-shadow:0 5px 0 #18308f;visibility:hidden}
+.next.show{visibility:visible;animation:pop .4s}
+.burst{position:fixed;pointer-events:none;width:12px;height:12px;border-radius:3px;z-index:9;animation:fly 1s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+.end{text-align:center}
+.end .big{font-size:clamp(64px,16vw,110px);font-weight:800;line-height:1;color:var(--blue);margin:8px 0}
+.end p{font-size:20px;margin:0 0 18px}
+.review{text-align:start;margin:18px 0;display:grid;gap:8px}
+.review div{padding:10px 14px;border-radius:14px;background:light-dark(#fff1f1,#3a2440);font-size:16px}
+.mean{display:block;font-family:"Baloo Bhaijaan 2","Baloo 2",sans-serif;direction:rtl;font-size:.62em;font-weight:600;opacity:.45;line-height:1.3;margin-top:2px}
+.opt span{display:block}.opt .mean{font-size:15px}.q .mean{font-size:.6em;margin-top:4px}.word .mean{font-size:.4em;letter-spacing:0}.task .mean{font-size:14px}
+.note{max-width:820px;margin:0 auto;padding:0 16px 30px;text-align:center;font-size:14px;color:var(--soft)}
+</style>
+<main class="stage"><div id="card" class="card"></div></main>
+<p class="note ar">ملاحظة: أوراق العمل هذه لا تُعد اختباراً ولا تغني عن مذاكرة الصفحات الموضحة في جدول الاختبارات. مع خالص الأمنيات بالتوفيق والنجاح</p>
+
+<script>
+{
+const P={
+sushi:`<svg viewBox="0 0 200 200"><ellipse cx="100" cy="128" rx="84" ry="44" fill="#1d1d2b"/><ellipse cx="100" cy="122" rx="84" ry="44" fill="#2e2e44"/><ellipse cx="100" cy="120" rx="70" ry="34" fill="#3b3b57"/>
+<g><rect x="46" y="98" width="46" height="24" rx="12" fill="#fff"/><path d="M42 100q24-18 54-2q-4 12-26 12t-28-10z" fill="#ff7b4a"/><path d="M52 96l6 10M62 93l6 12M73 93l5 12M84 95l4 10" stroke="#ffd3c0" stroke-width="3" stroke-linecap="round"/></g>
+<g><rect x="104" y="102" width="46" height="24" rx="12" fill="#fff"/><path d="M100 104q24-18 54-2q-4 12-26 12t-28-10z" fill="#e23e3e"/><path d="M118 98h14" stroke="#ffb3b3" stroke-width="3" stroke-linecap="round"/><rect x="123" y="98" width="8" height="26" fill="#1f3a2a"/></g>
+<g><circle cx="76" cy="138" r="17" fill="#1f3a2a"/><circle cx="76" cy="138" r="13" fill="#fff"/><circle cx="76" cy="138" r="6" fill="#ff7b4a"/><circle cx="73" cy="136" r="2" fill="#5fc96b"/></g>
+<g><circle cx="118" cy="142" r="17" fill="#1f3a2a"/><circle cx="118" cy="142" r="13" fill="#fff"/><circle cx="118" cy="142" r="6" fill="#ffd23f"/><circle cx="121" cy="140" r="2" fill="#5fc96b"/></g>
+<path d="M150 128q10-6 14 4q-8 8-14-4z" fill="#8fd16b"/><path d="M38 60l130 40M44 52l130 40" stroke="#c98b4a" stroke-width="6" stroke-linecap="round"/><path d="M38 60l20 6M44 52l20 6" stroke="#a5672c" stroke-width="6" stroke-linecap="round"/></svg>`,
+clock:`<svg viewBox="0 0 200 200"><defs><radialGradient id="cf" cx=".45" cy=".4"><stop offset="0" stop-color="#3567e0"/><stop offset="1" stop-color="#16328f"/></radialGradient></defs><circle cx="100" cy="104" r="80" fill="#8b97a8"/><circle cx="100" cy="100" r="80" fill="#d9dee6"/><circle cx="100" cy="100" r="70" fill="url(#cf)"/>
+<g fill="#fff" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" text-anchor="middle"><text x="100" y="47">12</text><text x="154" y="106">3</text><text x="100" y="164">6</text><text x="46" y="106">9</text></g>
+<g stroke="#9fb6ff" stroke-width="3" stroke-linecap="round">${[30,60,120,150,210,240,300,330].map(a=>`<line x1="${100+60*Math.sin(a*Math.PI/180)}" y1="${100-60*Math.cos(a*Math.PI/180)}" x2="${100+54*Math.sin(a*Math.PI/180)}" y2="${100-54*Math.cos(a*Math.PI/180)}"/>`).join('')}</g>
+<path d="M128 112a22 22 0 1 1-6-30a17 17 0 1 0 6 30z" fill="#ffd23f"/><g fill="#fff"><circle cx="70" cy="80" r="2.5"/><circle cx="78" cy="128" r="2"/><circle cx="138" cy="70" r="2"/></g>
+<line x1="100" y1="100" x2="100" y2="58" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="100" x2="100" y2="48" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#ff5a5f"/></svg>`,
+vr:`<svg viewBox="0 0 200 200"><g fill="none" stroke="#9fb6ff" stroke-width="3"><circle cx="100" cy="90" r="78" stroke-dasharray="4 10"/></g><g fill="#ffd23f"><circle cx="30" cy="70" r="5"/><circle cx="172" cy="56" r="4"/></g><g fill="#ff5a5f"><circle cx="160" cy="120" r="5"/><rect x="34" y="118" width="9" height="9" transform="rotate(20 38 122)"/></g>
+<path d="M40 200q4-62 60-62t60 62z" fill="#3b6fe0"/><path d="M84 140l16 18 16-18" fill="#2747c9"/><rect x="88" y="118" width="24" height="22" rx="8" fill="#e8a77c"/>
+<circle cx="100" cy="88" r="34" fill="#f2b88f"/><path d="M66 84q2-36 36-36q32 0 34 34q-14-14-36-14t-34 16z" fill="#3a2a22"/>
+<rect x="60" y="72" width="80" height="34" rx="14" fill="#2b2f45"/><rect x="66" y="77" width="68" height="24" rx="10" fill="#4b5fff"/><path d="M72 82h30" stroke="#a9b8ff" stroke-width="4" stroke-linecap="round"/><path d="M60 88h-6M140 88h6" stroke="#2b2f45" stroke-width="8"/>
+<path d="M90 118q10 6 20 0" stroke="#b06a4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g><path d="M50 178l-6-30" stroke="#3b6fe0" stroke-width="16" stroke-linecap="round"/><rect x="34" y="128" width="16" height="30" rx="6" fill="#2b2f45" transform="rotate(-12 42 143)"/><circle cx="38" cy="128" r="6" fill="#4be0c8"/></g>
+<g><path d="M150 178l6-30" stroke="#3b6fe0" stroke-width="16" stroke-linecap="round"/><rect x="150" y="128" width="16" height="30" rx="6" fill="#2b2f45" transform="rotate(12 158 143)"/><circle cx="162" cy="128" r="6" fill="#4be0c8"/></g></svg>`,
+stove:`<svg viewBox="0 0 200 200"><path d="M18 120l110-40 56 24-110 44z" fill="#4a4f60"/><path d="M18 120l56 28v20l-56-28z" fill="#24273a"/><path d="M74 148l110-44v20l-110 44z" fill="#33374b"/>
+<ellipse cx="70" cy="118" rx="26" ry="11" fill="#1a1c28"/><ellipse cx="70" cy="117" rx="16" ry="6" fill="#5b6075"/><ellipse cx="132" cy="96" rx="26" ry="11" fill="#1a1c28"/><ellipse cx="132" cy="95" rx="16" ry="6" fill="#5b6075"/>
+<g class="fl"><path d="M120 94q-2-14 6-22q0 10 6 12q2-10 8-14q2 14-4 24z" fill="#3b8bff"/><path d="M126 94q0-8 5-12q1 6 4 7q2-4 3-6q1 8-3 11z" fill="#9fd0ff"/></g>
+<g fill="#8b90a6"><circle cx="100" cy="150" r="6"/><circle cx="130" cy="138" r="6"/><circle cx="160" cy="126" r="7" fill="#ff5a5f"/></g>
+<path d="M150 112q6-10 18-6" stroke="#ff5a5f" stroke-width="3" fill="none" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#ff5a5f"/></marker></defs>
+<path d="M200 70q-24 4-30 22l-6 22q-2 8 6 10q6 1 8-6l4-14q10 4 18-4z" fill="#f2b88f"/><path d="M176 94l-10 26" stroke="#d99670" stroke-width="2"/><rect x="186" y="62" width="20" height="22" fill="#2747c9" transform="rotate(-10 196 73)"/></svg>`,
+chess:`<svg viewBox="0 0 200 200"><path d="M10 140l90-40 90 40-90 44z" fill="#6b4226"/><path d="M10 140v10l90 44v-10z" fill="#4a2c17"/><path d="M190 140v10l-90 44v-10z" fill="#3a2211"/>
+<g>${(()=>{let s='';for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=100+(i-j)*22.5,y=100+(i+j)*10.5;s+=`<path d="M${x} ${y}l22.5 10.5-22.5 10.5-22.5-10.5z" fill="${(i+j)%2?'#f3dfb8':'#8a5a35'}"/>`}return s})()}</g>
+<g><path d="M60 140h36l-4-8h-28z" fill="#222"/><path d="M66 132q-2-30 12-44q14 14 12 44z" fill="#2a2a2a"/><circle cx="78" cy="84" r="8" fill="#2a2a2a"/><path d="M78 64v14M72 70h12" stroke="#2a2a2a" stroke-width="5"/><path d="M72 120q4-18 4-30" stroke="#555" stroke-width="3" fill="none"/></g>
+<g><path d="M112 152h32l-4-8h-24z" fill="#ddd"/><path d="M118 144q0-18 10-26q10 8 10 26z" fill="#f4f4f4"/><circle cx="128" cy="112" r="9" fill="#f4f4f4"/><path d="M122 138q2-10 6-18" stroke="#ccc" stroke-width="3" fill="none"/></g>
+<g><path d="M144 128h24l-3-6h-18z" fill="#222"/><path d="M148 122q0-14 8-20q8 6 8 20z" fill="#2a2a2a"/><circle cx="156" cy="98" r="7" fill="#2a2a2a"/></g></svg>`,
+band:`<svg viewBox="0 0 200 200"><g fill="#2747c9"><path d="M30 50v-24l14-4v22" stroke="#2747c9" stroke-width="3" fill="none"/><circle cx="26" cy="50" r="5"/><circle cx="40" cy="46" r="5"/></g><g fill="#ff5a5f"><path d="M168 40v-20" stroke="#ff5a5f" stroke-width="3"/><circle cx="164" cy="40" r="5"/><path d="M168 20q8 2 8 10" stroke="#ff5a5f" stroke-width="3" fill="none"/></g>
+<g><circle cx="52" cy="78" r="16" fill="#f2b88f"/><path d="M36 74q0-18 16-18t16 18q-8-8-16-8t-16 8z" fill="#6b3b1f"/><path d="M36 160l4-58q12-8 24 0l4 58z" fill="#3fae6b"/><path d="M34 168h14v-10H34zM56 168h14v-10H56z" fill="#24273a"/>
+<ellipse cx="58" cy="128" rx="18" ry="14" fill="#e08a2e" transform="rotate(-30 58 128)"/><circle cx="58" cy="128" r="5" fill="#5a2f0e"/><path d="M66 118l30-34" stroke="#8a4f1b" stroke-width="6" stroke-linecap="round"/></g>
+<g><circle cx="100" cy="66" r="17" fill="#c98a64"/><path d="M83 62q0-20 17-20t17 20q-6-6-17-6t-17 6z" fill="#1b1b1b"/><path d="M84 150l4-62q12-8 24 0l4 62z" fill="#ffd23f"/><path d="M112 96l18-14" stroke="#c98a64" stroke-width="8" stroke-linecap="round"/><rect x="126" y="70" width="10" height="16" rx="5" fill="#333"/><path d="M90 54q10 8 20 0" stroke="#fff" stroke-width="0"/></g>
+<g><ellipse cx="100" cy="168" rx="30" ry="9" fill="#d23c40"/><rect x="70" y="150" width="60" height="18" fill="#ff5a5f"/><ellipse cx="100" cy="150" rx="30" ry="9" fill="#ffe9d6"/><path d="M74 152l12 14M86 152l12 14M98 152l12 14M110 152l12 14" stroke="#fff" stroke-width="2"/></g>
+<g><circle cx="150" cy="80" r="16" fill="#f2c09a"/><path d="M134 80q-2-22 16-22t16 22l-4 16q0-20-12-24q-12 4-12 24z" fill="#e0a020"/><path d="M134 160l4-58q12-8 24 0l4 58z" fill="#3b6fe0"/><path d="M132 168h14v-10h-14zM154 168h14v-10h-14z" fill="#24273a"/>
+<path d="M128 140l42-28" stroke="#8a2fd1" stroke-width="10" stroke-linecap="round"/><path d="M168 110l16-10" stroke="#5a1c8f" stroke-width="5" stroke-linecap="round"/></g></svg>`,
+spoon:`<svg viewBox="0 0 200 200"><defs><linearGradient id="sb" x1="0" x2="1"><stop offset="0" stop-color="#f5f7fa"/><stop offset=".5" stop-color="#b9c0cc"/><stop offset="1" stop-color="#8a93a3"/></linearGradient><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#b6e08c"/><stop offset="1" stop-color="#5e9a3a"/></linearGradient></defs>
+<ellipse cx="104" cy="178" rx="60" ry="8" fill="rgba(0,0,0,.12)"/><g transform="rotate(40 100 100)"><ellipse cx="100" cy="46" rx="26" ry="36" fill="url(#sb)"/><ellipse cx="100" cy="48" rx="18" ry="27" fill="#d7dce4"/><ellipse cx="92" cy="38" rx="6" ry="12" fill="#fff" opacity=".85"/>
+<path d="M96 80q4 30 0 40l-4 62q8 8 16 0l-4-62q-4-10 0-40z" fill="url(#sh)"/><path d="M98 126l-2 50" stroke="#e3f5cf" stroke-width="2" stroke-linecap="round"/></g></svg>`,
+bandage:`<svg viewBox="0 0 200 200"><g><ellipse cx="66" cy="150" rx="40" ry="14" fill="#e9a99f"/><rect x="26" y="80" width="80" height="70" fill="#f6c3b9"/><ellipse cx="66" cy="80" rx="40" ry="14" fill="#fbd8d1"/><ellipse cx="66" cy="80" rx="14" ry="5" fill="#d98a7e"/>
+<g stroke="#eeb0a5" stroke-width="2">${[90,100,110,120,130,140].map(y=>`<path d="M26 ${y}q40 12 80 0" fill="none"/>`).join('')}</g><path d="M106 130q30 10 70 4v18q-40 6-70-4z" fill="#f6c3b9"/><path d="M110 136q30 8 62 4" stroke="#eeb0a5" stroke-width="2" fill="none"/></g>
+<g transform="rotate(-28 140 70)"><rect x="90" y="54" width="100" height="34" rx="17" fill="#f0b48a"/><rect x="122" y="54" width="36" height="34" fill="#fbe1cc"/><g fill="#e09a6a">${[100,108,168,176].map(x=>`<circle cx="${x}" cy="66" r="1.8"/><circle cx="${x}" cy="76" r="1.8"/>`).join('')}</g></g>
+<g transform="translate(150 150)"><rect x="-14" y="-5" width="28" height="10" rx="3" fill="#ff5a5f"/><rect x="-5" y="-14" width="10" height="28" rx="3" fill="#ff5a5f"/></g></svg>`,
+trophy:`<svg viewBox="0 0 200 200"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ffb800"/><stop offset="1" stop-color="#d98a00"/></linearGradient></defs>
+<path d="M58 44q-36 0-30 30q6 22 36 26" stroke="#e0a000" stroke-width="10" fill="none"/><path d="M142 44q36 0 30 30q-6 22-36 26" stroke="#e0a000" stroke-width="10" fill="none"/>
+<path d="M52 34h96q0 70-48 80q-48-10-48-80z" fill="url(#tg)"/><path d="M62 40q4 44 26 62" stroke="#fff3c0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+<path d="M100 52l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ff8a00"/><rect x="90" y="112" width="20" height="24" fill="#e0a000"/><path d="M68 136h64l6 16H62z" fill="url(#tg)"/><rect x="58" y="152" width="84" height="20" rx="4" fill="#8a4f1b"/><rect x="80" y="157" width="40" height="10" rx="2" fill="#ffd23f"/>
+<g fill="#fff"><path d="M160 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M36 120l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg>`,
+stamps:`<svg viewBox="0 0 200 200">${[[18,30,-10,'#ffd23f','#2747c9','sun'],[96,48,8,'#cfe9ff','#1fae6a','tree'],[40,104,4,'#ffe3e3','#ff5a5f','plane']].map(([x,y,r,bg,fg,k])=>`<g transform="translate(${x} ${y}) rotate(${r} 42 34)"><rect width="84" height="68" fill="#fff" stroke="#ddd" stroke-dasharray="3 3"/>${Array.from({length:12},(_,i)=>`<circle cx="${i*7+3}" cy="0" r="2.6" fill="var(--card)"/><circle cx="${i*7+3}" cy="68" r="2.6" fill="var(--card)"/>`).join('')}<rect x="7" y="7" width="70" height="54" fill="${bg}"/>${k=='sun'?`<circle cx="42" cy="32" r="12" fill="${fg}"/><path d="M42 12v6M42 46v6M22 32h6M56 32h6" stroke="${fg}" stroke-width="3"/>`:k=='tree'?`<rect x="39" y="36" width="6" height="18" fill="#8a4f1b"/><circle cx="42" cy="30" r="14" fill="${fg}"/>`:`<path d="M16 38l50-14 6 4-44 16zM40 30l8-12h6l-6 14z" fill="${fg}"/>`}<text x="72" y="57" font-size="10" font-weight="800" text-anchor="end" fill="#18275e" font-family="Baloo 2">5</text><circle cx="${k=='plane'?66:18}" cy="18" r="12" fill="none" stroke="#18275e" stroke-width="1.5" opacity=".45"/></g>`).join('')}</svg>`,
+salt:`<svg viewBox="0 0 200 200"><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e6f3ff" stop-opacity=".95"/><stop offset=".5" stop-color="#bcdcff" stop-opacity=".6"/><stop offset="1" stop-color="#8fbde8" stop-opacity=".9"/></linearGradient><linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#fafbfc"/><stop offset=".5" stop-color="#aab2bf"/><stop offset="1" stop-color="#6f7888"/></linearGradient></defs>
+<g transform="rotate(-24 110 100)"><path d="M78 70h64l6 96q0 10-38 10t-38-10z" fill="url(#gl)" stroke="#7aa9d6" stroke-width="2"/><path d="M76 120h68l4 46q0 10-38 10t-38-10z" fill="#fff"/><path d="M86 78l-2 86" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+<path d="M76 70q0-30 34-30t34 30z" fill="url(#cap)"/><rect x="74" y="66" width="72" height="10" rx="4" fill="#8a93a3"/><g fill="#4b5263"><circle cx="100" cy="50" r="2.6"/><circle cx="112" cy="48" r="2.6"/><circle cx="124" cy="52" r="2.6"/><circle cx="106" cy="58" r="2.6"/><circle cx="118" cy="58" r="2.6"/></g></g>
+<g fill="#fff" stroke="#c9d6e6" stroke-width=".6">${[[58,48],[50,62],[64,70],[44,80],[56,92],[40,104],[52,116],[36,130],[48,142],[30,150]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="5" height="5" transform="rotate(${i*23} ${x} ${y})"/>`).join('')}</g><path d="M14 176q20-12 46 0z" fill="#fff" stroke="#d9e3ef"/></svg>`,
+finger:`<svg viewBox="0 0 200 200"><defs><linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#ffd2b0"/><stop offset=".6" stop-color="#f2b088"/><stop offset="1" stop-color="#d98d64"/></linearGradient></defs>
+<g transform="rotate(-38 100 100)"><path d="M76 196V52q0-30 24-30t24 30v144z" fill="url(#sk)"/><path d="M84 30q16-14 32 0v22q-16 8-32 0z" fill="#ffe3d3" stroke="#e8a588" stroke-width="2"/><path d="M88 34q12-8 24 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g stroke="#c97a55" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M86 96q14 6 28 0"/><path d="M90 102q10 4 20 0"/><path d="M86 150q14 6 28 0"/><path d="M90 156q10 4 20 0"/></g><path d="M82 60v110" stroke="#ffe6d6" stroke-width="5" stroke-linecap="round" opacity=".7"/></g></svg>`
+};
+const S=['General Questions','Reading','Grammar','Vocabulary','Fill in the blanks','Spelling'];
+const T=['Choose the correct answer.','Read the sentences, then choose the one that matches the picture.','Choose the correct answer.','Choose the word that matches the picture.','Fill in the blank with a word from the box: pyramids – flower – knee','Choose the correct missing letter.'];
+const TM=['اختر الإجابة الصحيحة.','اقرأ الجمل، ثم اختر الجملة المناسبة للصورة.','اختر الإجابة الصحيحة.','اختر الكلمة المناسبة للصورة.','املأ الفراغ بكلمة من الصندوق: أهرامات – زهرة – ركبة','اختر الحرف الناقص الصحيح.'];
+const Q=[
+{s:0,q:'What did you do to get better?',qm:'ماذا فعلت لكي تتحسن؟',o:['I took some medicine.','I played football.'],m:['تناولت بعض الدواء.','لعبت كرة القدم.'],a:0},
+{s:0,q:'Name 2 genres of music.',qm:'اذكر نوعين من الموسيقى.',o:['classical, traditional','drums, oud'],m:['كلاسيكية، تقليدية','طبول، عود'],a:0},
+{s:0,q:'Name three parts of your body.',qm:'اذكر ثلاثة أجزاء من جسمك.',o:['hand, elbow & toes','cereal, jam & olives'],m:['يد، مرفق، أصابع القدم','حبوب الإفطار، مربى، زيتون'],a:0},
+{s:1,p:'sushi',o:['It’s popular in Japan.','It’s popular in Italy.'],m:['إنه مشهور في اليابان.','إنه مشهور في إيطاليا.'],a:0},
+{s:1,p:'clock',o:['It is midday.','It is midnight.'],m:['إنه منتصف النهار.','إنه منتصف الليل.'],a:1},
+{s:1,p:'vr',o:['I play video games.','I use virtual reality.'],m:['ألعب ألعاب الفيديو.','أستخدم الواقع الافتراضي.'],a:1},
+{s:1,p:'stove',o:['I turn on the stove.','I pour oil in the pan.'],m:['أشعل الموقد.','أصبّ الزيت في المقلاة.'],a:0},
+{s:2,q:'I went to the supermarket, and I bought ___ <u>milk</u>.',qm:'ذهبت إلى السوبرماركت واشتريت ___ حليب.',o:['a few','a little','many'],m:['بعض (للمعدود)','قليل من (لغير المعدود)','كثير (للمعدود)'],a:1},
+{s:2,q:'I have been at the festival ___ <u>two days</u>.',qm:'أنا في المهرجان ___ يومين.',o:['for','since','ago'],m:['منذ / لمدة (مع المدة)','منذ (مع نقطة البداية)','مضى / قبل'],a:0},
+{s:2,q:'<u>If you</u> ___ breakfast, you will have more energy.',qm:'إذا ___ الإفطار، ستحصل على طاقة أكثر.',o:['eating','eats','eat'],m:['يأكل (صيغة ing)','يأكل (للمفرد الغائب)','تأكل'],a:2},
+{s:3,p:'chess',o:['chess','poetry'],m:['شطرنج','شِعر'],a:0},
+{s:3,p:'band',o:['invitation','band'],m:['دعوة','فرقة موسيقية'],a:1},
+{s:3,p:'spoon',o:['knife','spoon'],m:['سكين','ملعقة'],a:1},
+{s:3,p:'bandage',o:['bandage','bread'],m:['ضمادة','خبز'],a:0},
+{s:4,q:'My ___ is in the middle of my leg.',qm:'___ الخاصة بي في منتصف ساقي.',o:['pyramids','flower','knee'],m:['أهرامات','زهرة','ركبة'],a:2},
+{s:4,q:'Why don’t we visit the ___ in Egypt?',qm:'لماذا لا نزور ___ في مصر؟',o:['pyramids','flower','knee'],m:['أهرامات','زهرة','ركبة'],a:0},
+{s:5,p:'trophy',w:['pri','e'],wm:'جائزة',o:['s','z'],a:1},
+{s:5,p:'stamps',w:['stam','s'],wm:'طوابع',o:['b','p'],a:1},
+{s:5,p:'salt',w:['s','lt'],wm:'ملح',o:['a','o'],a:0},
+{s:5,p:'finger',w:['fin','er'],wm:'إصبع',o:['j','g'],a:1}];
+const mean=t=>t?`<span class="mean">${t}</span>`:'';
+const card=document.getElementById('card'),bar=document.getElementById('bar'),sc=document.getElementById('score'),secs=document.getElementById('secs');
+let i=0,score=0,miss=[];
+const praise=['Great job!','Excellent!','Well done!','Super!','Brilliant!','You got it!'];
+const fill=(q,t)=>q.replace('___',`<span class="blank">${t}</span>`);
+function drawSecs(){const s=Q[i]?.s??6;secs.innerHTML=S.map((n,k)=>`<span class="${k==s?'on':k<s?'done':''}">${n}</span>`).join('')}
+function show(){
+  drawSecs();bar.style.width=(i/Q.length*100)+'%';
+  if(i>=Q.length)return end();
+  const q=Q[i],L='abc';
+  card.className='card';void card.offsetWidth;card.style.animation='none';void card.offsetWidth;card.style.animation='';
+  card.innerHTML=`<p class="sec">Question ${i+1} of ${Q.length} · ${S[q.s]}</p><p class="task">${T[q.s]}${mean(TM[q.s])}</p>
+  ${q.p?`<div class="pic" role="img" aria-label="picture">${P[q.p]}</div>`:''}
+  ${q.w?`<p class="word">${q.w[0]}<span class="gap" id="gap">&nbsp;</span>${q.w[1]}${mean(q.wm)}</p>`:''}
+  ${q.q?`<div class="q"><span id="qt">${fill(q.q,'&nbsp;')}</span>${mean(q.qm)}</div>`:''}
+  <div class="opts ${q.w?'letters':''}">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${o}${mean(q.m&&q.m[k])}</span></button>`).join('')}</div>
+  <div class="fb"><span class="msg" id="msg" aria-live="polite"></span><button class="next" id="next">${i==Q.length-1?'See my score':'Next'}</button></div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k,b));
+  document.getElementById('next').onclick=go;
+}
+function pick(k,b){
+  const q=Q[i],bs=[...card.querySelectorAll('.opt')],m=document.getElementById('msg');
+  bs.forEach(x=>x.disabled=true);
+  const good=bs[q.a];good.classList.add('ok');
+  if(k==q.a){score++;m.className='msg ok';m.textContent=praise[i%praise.length];confetti(b)}
+  else{b.classList.add('no');m.className='msg no';m.textContent='Correct answer: '+q.o[q.a];miss.push(q)}
+  bs.forEach((x,j)=>{if(j!=q.a&&x!=b)x.classList.add('dim')});
+  if(q.q){const t=document.getElementById('qt');t.innerHTML=fill(q.q,q.o[q.a])}
+  if(q.w){const g=document.getElementById('gap');g.textContent=q.o[q.a];g.classList.add('fill')}
+  sc.textContent=score+' / '+Q.length;
+  const n=document.getElementById('next');n.classList.add('show');n.focus({preventScroll:true});
+}
+function go(){card.classList.add('out');setTimeout(()=>{i++;show();window.scrollTo({top:0,behavior:'smooth'})},260)}
+function confetti(el){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=el.getBoundingClientRect(),c=['#ff5a5f','#2747c9','#1fae6a','#ffd23f','#8a2fd1'];
+  for(let n=0;n<26;n++){const d=document.createElement('i');d.className='burst';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';d.style.background=c[n%5];
+    const a=Math.random()*Math.PI*2,v=80+Math.random()*140;d.style.setProperty('--x',Math.cos(a)*v+'px');d.style.setProperty('--y',Math.sin(a)*v-60+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+}
+function end(){
+  const pct=score/Q.length,word=pct==1?'Perfect score!':pct>=.8?'Excellent work!':pct>=.6?'Good job — keep practising!':'Keep going — try again!';
+  card.className='card end';
+  card.innerHTML=`<div class="pic" style="width:min(200px,50vw)">${P.trophy}</div><p class="sec">Your score</p><p class="big">${score}/${Q.length}</p><p>${word}</p>
+  ${miss.length?`<div class="review"><strong>Review these:</strong>${miss.map(q=>`<div>${q.q?q.q.replace('___','<b>'+q.o[q.a]+'</b>'):q.w?q.w[0]+'<b>'+q.o[q.a]+'</b>'+q.w[1]:'<b>'+q.o[q.a]+'</b>'}</div>`).join('')}</div>`:''}
+  <button class="next show" id="again">Try again</button>`;
+  document.getElementById('again').onclick=()=>{i=0;score=0;miss=[];sc.textContent='0 / '+Q.length;show()};
+  if(pct>=.6){const b=card.querySelector('.big');for(let k=0;k<3;k++)setTimeout(()=>confetti(b),k*300)}
+}
+document.addEventListener('keydown',e=>{const n=document.getElementById('next');if(e.key>='1'&&e.key<='3'){const b=card.querySelectorAll('.opt')[e.key-1];if(b&&!b.disabled)b.click()}});
+show();
+}
+</script>
+</body>
+</html>
