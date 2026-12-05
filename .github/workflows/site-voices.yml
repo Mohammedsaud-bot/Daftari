@@ -1,0 +1,42 @@
+name: Record website voices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+  push:
+    paths: [tool/site_voice.json, tool/site_voices.trigger]
+permissions:
+  contents: write
+concurrency: site-voices
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Skip if every book is already recorded
+        id: check
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import hashlib, json, os
+          cfg = json.load(open('tool/site_voice.json'))
+          sig = hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:12]
+          st = json.load(open('tool/site_voice_state.json')) if os.path.exists('tool/site_voice_state.json') else {}
+          books = [f[:-5] for f in os.listdir('tool/site_texts')]
+          print('todo=' + ('yes' if any(st.get(b) != sig for b in books) else 'no'))
+          EOF
+      - if: steps.check.outputs.todo == 'yes'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - if: steps.check.outputs.todo == 'yes'
+        name: Record with ElevenLabs
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 tool/site_voices.py
+      - if: always() && steps.check.outputs.todo == 'yes'
+        name: Save to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A books sw.js tool/site_voice_cache tool/site_voice_state.json
+          git diff --cached --quiet || git commit -m "Record website voices with ElevenLabs"
+          git push
