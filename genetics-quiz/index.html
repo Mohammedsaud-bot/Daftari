@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الوراثة التفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرح علمي، مختبر أحياء حيّ يكافئ كل إجابة
+   IDEA: دفتر مختبر الوراثة — شريط DNA يُبنى قاعدة بقاعدة مع كل سؤال
+   PICTURE: لولب DNA متحرك ضخم + صور الاختبار الأصلية داخل بطاقات عرض مجهرية
+   COLOUR and TYPE: أخضر البازلاء الداكن + أخضر فاتح + وردي/كهرماني القواعد؛ Readex Pro + IBM Plex Arabic
+   LAYOUT: شاشة بداية، ثم بطاقة سؤال واحدة في المنتصف، ثم شاشة نتيجة بحلقة ومراجعة */
+:root{color-scheme:light dark;--bg:light-dark(#eef6e6,#071c15);--card:light-dark(#ffffff,#0e2b21);--ink:light-dark(#0b2a20,#e6f5dc);--mute:light-dark(#4f6b5e,#9fc0ad);--pea:#7cc242;--deep:light-dark(#145c3a,#9be06a);--pink:#ff3d7f;--amb:#ffb400;--blue:#2d8cff;--line:light-dark(#d5e6c8,#1d4436);--ok:#1fae5b;--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.screen{display:none;min-height:100dvh;position:relative}
+.screen.on{display:block;animation:fadeUp .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+
+<!-- ============ START ============ -->
+<style>
+#start{background:radial-gradient(1200px 600px at 80% -10%,color-mix(in srgb,var(--pea) 35%,transparent),transparent 60%),var(--bg);overflow:hidden}
+.hero{max-width:1180px;margin:auto;padding:clamp(24px,5vw,64px) max(5vw,18px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:100dvh}
+.tag{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:14px;color:var(--mute)}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--pea);box-shadow:0 0 0 4px color-mix(in srgb,var(--pea) 30%,transparent);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px transparent}}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:800;margin:18px 0 14px;color:var(--deep)}
+.hero p{color:var(--mute);max-width:52ch;margin:0 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;font-size:14px;color:var(--mute)}
+.stat b{display:block;font:800 24px "Readex Pro";color:var(--ink)}
+.go{background:var(--deep);color:var(--bg);border:0;border-radius:18px;padding:16px 30px;font:700 19px "Readex Pro";display:inline-flex;gap:12px;align-items:center;box-shadow:0 12px 30px -10px color-mix(in srgb,var(--deep) 70%,transparent);transition:transform .2s}
+.go:hover{transform:translateY(-3px) scale(1.02)}
+.go svg{transition:transform .3s}.go:hover svg{transform:translateX(-6px)}
+.helixbox{position:relative;height:min(78vh,620px)}
+#helix{position:absolute;inset:0;width:100%;height:100%}
+.pea{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8f5b0,var(--pea) 55%,#3f7f1c);box-shadow:inset -4px -6px 10px rgba(0,0,0,.18);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-22px) rotate(20deg)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:auto}.helixbox{height:300px;order:-1}}
+</style>
+<section id="start" class="screen on">
+  <div class="hero">
+    <div>
+      <span class="tag"><i></i>اختبار الفترة الثانية · علوم</span>
+      <h1>مختبر الوراثة التفاعلي</h1>
+      <p>من بازلاء مندل إلى لولب الـDNA وسلاسل البروتين. أجب، وشاهد شريط الـDNA يُبنى قاعدةً بقاعدة مع كل إجابة صحيحة.</p>
+      <div class="stats">
+        <div class="stat"><b>١٠</b>اختيار من متعدد</div>
+        <div class="stat"><b>١٠</b>صح أو خطأ</div>
+        <div class="stat"><b>٢</b>أكمل الفراغ</div>
+        <div class="stat"><b>٢٢</b>الدرجة الكلية</div>
+      </div>
+      <button class="go" id="startBtn">ابدأ التجربة
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+    </div>
+    <div class="helixbox">
+      <canvas id="helix"></canvas>
+      <span class="pea" style="width:38px;height:38px;top:8%;right:6%"></span>
+      <span class="pea" style="width:24px;height:24px;top:62%;right:2%;animation-delay:-2s"></span>
+      <span class="pea" style="width:30px;height:30px;bottom:6%;left:10%;animation-delay:-4s"></span>
+      <span class="pea" style="width:18px;height:18px;top:20%;left:4%;animation-delay:-1s"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<style>
+#quiz{padding:0 max(4vw,14px) 40px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);padding:14px 0 10px;max-width:880px;margin:auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sec{font:600 15px "Readex Pro";color:var(--deep)}
+.pills{display:flex;gap:8px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.pill b{font-family:"Readex Pro"}
+.fire{transition:transform .3s}.fire.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.35)}}
+.strand{position:relative;height:34px;margin-top:10px}
+#strand{width:100%;height:100%;display:block}
+.card{max-width:880px;margin:18px auto 0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3.5vw,36px);box-shadow:0 30px 60px -40px rgba(10,60,30,.45)}
+.card.in{animation:cardIn .5s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes cardIn{from{opacity:0;transform:translateX(-60px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.card.out{animation:cardOut .3s ease-in forwards}
+@keyframes cardOut{to{opacity:0;transform:translateX(70px) rotate(1.5deg)}}
+.qn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--deep);color:var(--bg);font:800 18px "Readex Pro";margin-inline-end:12px;flex:none}
+.qhead{display:flex;align-items:flex-start}
+.qtext{font:600 clamp(18px,2.4vw,22px)/1.6 "Readex Pro"}
+.fig{margin:20px auto 6px;display:grid;place-items:center}
+.fig img{max-width:100%;max-height:260px;border-radius:16px;border:6px solid #fff;box-shadow:0 14px 30px -16px rgba(0,0,0,.4);animation:zoomIn .7s cubic-bezier(.2,.9,.25,1.25);cursor:zoom-in;background:#fff}
+@keyframes zoomIn{from{opacity:0;transform:scale(.7) rotate(-4deg)}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;text-align:start;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:60px;font-size:17px;transition:transform .15s,border-color .2s,background .2s;animation:optIn .45s both}
+.opt:nth-child(2){animation-delay:.06s}.opt:nth-child(3){animation-delay:.12s}.opt:nth-child(4){animation-delay:.18s}
+@keyframes optIn{from{opacity:0;transform:translateY(14px)}}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--pea)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font:700 15px "Readex Pro";background:var(--card)}
+.opt.img{flex-direction:column;padding:12px}
+.opt.img img{max-height:150px;max-width:100%;border-radius:12px;background:#fff}
+.opt.img .k{position:absolute;top:10px;inset-inline-start:10px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));animation:okBounce .5s}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));animation:shake .45s}
+.opt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default}.opt.dim{opacity:.5}
+@keyframes okBounce{40%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tf .opt{justify-content:center;font:700 20px "Readex Pro";min-height:84px;flex-direction:column;gap:4px}
+.tf .opt .ic{font-size:30px;line-height:1}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:center}
+.chip{background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:10px 18px;font-weight:600;transition:transform .15s}
+.chip:hover:not(:disabled){transform:translateY(-2px) rotate(-1deg);border-color:var(--pea)}
+.blank{display:inline-block;min-width:120px;border-bottom:3px dashed var(--pea);text-align:center;color:var(--pink);padding:0 8px;transition:all .3s}
+.blank.ok{color:var(--ok);border-color:var(--ok);border-bottom-style:solid}
+.blank.bad{color:var(--bad);border-color:var(--bad)}
+.exp{margin-top:20px;border-radius:18px;padding:16px 18px;display:none;gap:12px;align-items:flex-start;font-size:16px}
+.exp.show{display:flex;animation:fadeUp .4s}
+.exp.g{background:color-mix(in srgb,var(--ok) 13%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+.exp.r{background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.exp b{font-family:"Readex Pro"}
+.exp .em{font-size:26px;line-height:1.2}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px}
+.next{background:var(--deep);color:var(--bg);border:0;border-radius:16px;padding:13px 26px;font:700 17px "Readex Pro";opacity:0;pointer-events:none;transform:translateY(8px);transition:all .3s}
+.next.show{opacity:1;pointer-events:auto;transform:none}
+.hint{color:var(--mute);font-size:14px}
+.lb{position:fixed;inset:0;background:rgba(3,15,10,.85);display:none;place-items:center;z-index:60;padding:20px;cursor:zoom-out}
+.lb.on{display:grid;animation:fadeUp .3s}
+.lb img{max-width:min(92vw,900px);max-height:86vh;border-radius:16px;background:#fff}
+.secbanner{position:fixed;inset:0;display:none;place-items:center;z-index:40;background:color-mix(in srgb,var(--deep) 92%,transparent);color:var(--bg);text-align:center}
+.secbanner.on{display:grid;animation:bannerIn 1.6s ease forwards}
+.secbanner h2{font-size:clamp(30px,6vw,56px)}
+.secbanner p{opacity:.8;margin:8px 0 0}
+@keyframes bannerIn{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.tf{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.imgs{grid-template-columns:repeat(2,minmax(0,1fr))}.opt.img img{max-height:110px}}
+</style>
+<section id="quiz" class="screen">
+  <div class="top">
+    <div class="toprow">
+      <span class="sec" id="secName"></span>
+      <div class="pills">
+        <span class="pill">السؤال <b id="qNum">1</b> / 22</span>
+        <span class="pill">الدرجة <b id="score">0</b></span>
+        <span class="pill fire" id="streakP">🔥 <b id="streak">0</b></span>
+      </div>
+    </div>
+    <div class="strand"><svg id="strand" preserveAspectRatio="none"></svg></div>
+  </div>
+  <div class="card" id="card"></div>
+</section>
+<div class="lb" id="lb"><img alt=""></div>
+<div class="secbanner" id="banner"><div><h2 id="bT"></h2><p id="bS"></p></div></div>
+
+<!-- ============ RESULT ============ -->
+<style>
+#result{padding:clamp(24px,5vw,60px) max(5vw,16px)}
+.res{max-width:880px;margin:auto;text-align:center}
+.ring{width:220px;height:220px;margin:10px auto 18px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-content:center;font:800 52px/1 "Readex Pro";color:var(--deep)}
+.ring .v small{font-size:18px;color:var(--mute);font-weight:500;margin-top:6px}
+.res h2{font-size:clamp(28px,4.5vw,44px);color:var(--deep)}
+.res .msg{color:var(--mute);margin:8px auto 22px;max-width:50ch}
+.breaks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.bk b{display:block;font:800 26px "Readex Pro"}
+.bk span{font-size:14px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px}
+.ghost{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 22px;font:700 16px "Readex Pro"}
+.rev{text-align:start;display:grid;gap:10px}
+.ri{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;animation:fadeUp .4s both}
+.ri .d{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.ri .a{color:var(--mute);font-size:14px}
+@media(max-width:600px){.breaks{grid-template-columns:1fr 1fr 1fr}.bk b{font-size:20px}}
+</style>
+<section id="result" class="screen">
+  <div class="res">
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--pea)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/></svg>
+      <div class="v"><span id="fin">0</span><small>من ٢٢</small></div></div>
+    <h2 id="resT"></h2>
+    <p class="msg" id="resM"></p>
+    <div class="breaks" id="breaks"></div>
+    <div class="acts">
+      <button class="go" id="again">إعادة الاختبار</button>
+      <button class="ghost" id="wrongOnly">أعد الأسئلة الخاطئة فقط</button>
+    </div>
+    <h3 style="text-align:start;margin-bottom:12px">مراجعة الإجابات</h3>
+    <div class="rev" id="rev"></div>
+  </div>
+</section>
+
+<script>
+{
+const L=['أ','ب','ج','د'];
+const IMG=n=>'img/'+n+'.jpg';
+const Q=[
+ {s:0,t:'تُظهر الصورة قرون أفراد الجيل الثاني في تجربة مندل على صفة لون القرن في نبات البازلاء. ما نسبة أفراد الصفة السائدة إلى أفراد الصفة المتنحية في هذا الجيل؟',img:'pods_f2',o:['1 : 1','1 : 3','1 : 4','3 : 1'],ltr:1,a:3,e:'في الصورة ثلاثة قرون خضراء (سائدة) مقابل قرن أصفر واحد (متنحٍّ)، فالنسبة ٣ سائد : ١ متنحٍّ، وهي النسبة الشهيرة في الجيل الثاني عند مندل.'},
+ {s:0,t:'أي مما يلي يمثل طرازاً جينياً لمخلوق حي (متماثل الجينات) لصفة الطول؟',o:['tT','Tt','TT','T'],ltr:1,it:1,a:2,e:'متماثل الجينات يعني أن الجينين المتقابلين متشابهان. TT جينان سائدان متماثلان لصفة الطول، أما Tt و tT فهجينة.'},
+ {s:0,t:'أيُّ الأشكال الآتية يمثّل الطور الذي ينقسم فيه السنترومير فتنفصل الكروماتيدات بعضها عن بعض وتتحرك نحو طرفي الخلية؟',imgs:['anaphase','telophase','metaphase','prophase'],a:0,e:'هذا هو الطور الانفصالي: ينقسم السنترومير وتُسحب الكروماتيدات الشقيقة بخيوط المغزل نحو قطبي الخلية، كما في الشكل (أ).'},
+ {s:0,t:'تسمى الصفات المظهرية للمخلوق الحي وسلوكه الناتجة عن الطرز الجينية بـ:',o:['الطرز الشكلية','الجينات المتقابلة','الكروموسومات','الأليلات'],a:0,e:'الطراز الشكلي هو ما يظهر من صفات وسلوك، وهو نتيجة الطراز الجيني.'},
+ {s:0,t:'القاعدة النيتروجينية التي توجد في جزيء RNA ولا توجد في جزيء DNA هي:',o:['الأدنين (A)','اليوراسيل (U)','الجوانين (G)','السايتوسين (C)'],a:1,e:'في RNA يحل اليوراسيل (U) محل الثايمين (T) الموجود في DNA.'},
+ {s:0,t:'بدأ العالم النمساوي جريجور مندل تجاربه على نبات البازلاء عام ١٨٥٦م. لماذا عُرف مندل بأنه مؤسس علم الوراثة؟',o:['لأنه أول من درس أكثر من صفة في التجربة الواحدة معتمداً على الملاحظة والوصف فقط','لأنه أول من اكتشف الـDNA والكروموسومات داخل الخلية','لأنه أول من تتبع انتقال الصفة الوراثية الواحدة عبر أكثر من جيل، وأول من استعمل الاحتمالات في تفسير نتائج تجاربه','لأنه أول من زرع نبات البازلاء في الحدائق'],one:1,a:2,e:'تميّز مندل بتتبع صفة واحدة عبر الأجيال وتحليل النتائج رياضياً بالاحتمالات، وهذا ما جعله مؤسس علم الوراثة.'},
+ {s:0,t:'العالم الذي يُعد مؤسس علم الوراثة وأجرى تجاربه على نبات البازلاء هو:',o:['نيوتن','أينشتاين','جريجور مندل','روبرت هوك'],a:2,e:'جريجور مندل هو أبو علم الوراثة بفضل تجاربه على البازلاء.'},
+ {s:0,t:'تبيّن الصورة ما يحدث داخل الرايبوسوم أثناء تصنيع البروتين، حيث ترتبط كل قاعدة نيتروجينية في mRNA مع ما يقابلها في tRNA. ما الذي يحمله tRNA وترتبط وحداته بعضها ببعض لتكوين سلسلة البروتين؟',img:'ribosome',o:['القواعد النيتروجينية','مجموعات الفوسفات','جزيئات السكر الخماسي','الأحماض الأمينية'],a:3,e:'ينقل tRNA الأحماض الأمينية إلى الرايبوسوم، وترتبط الأحماض الأمينية معاً لتكوّن سلسلة البروتين.'},
+ {s:0,t:'في مربع بانيت، يُستعمل الحرف الكبير (مثل T) للتعبير عن:',o:['الجين المتنحي','الجين السائد','الصفة المكتسبة','الطرز الشكلية'],a:1,e:'الحرف الكبير للجين السائد، والحرف الصغير (t) للجين المتنحي.'},
+ {s:0,t:'ما اسم الشكل الذي يشبه السلم الملتوي والذي يمثل تركيب جزيء DNA؟',o:['مربع مسطح','خيط مفرد','لولب مزدوج','دائرة مغلقة'],a:2,e:'جزيء DNA لولب مزدوج: جانبا السلم من السكر والفوسفات، ودرجاته أزواج القواعد النيتروجينية.'},
+ {s:1,t:'الطفرات التي تحدث في الخلايا الجسمية تنتقل إلى الأبناء.',a:1,e:'خطأ: الطفرات التي تنتقل للأبناء هي التي تحدث في الخلايا الجنسية فقط.'},
+ {s:1,t:'الجين المتنحي هو الجين الذي يخفي تأثير الجين المقابل له.',a:1,e:'خطأ: الجين السائد هو الذي يخفي تأثير الجين المتنحي.'},
+ {s:1,t:'يتكون جزيء DNA من سلسلتين، أما جزيء RNA فيتكون من سلسلة واحدة.',a:0,e:'صح: DNA ثنائي السلسلة، و RNA أحادي السلسلة.'},
+ {s:1,t:'في جزيء DNA، ترتبط قاعدة الأدنين (A) دائماً مع قاعدة الجوانين (G).',a:1,e:'خطأ: الأدنين (A) يرتبط مع الثايمين (T)، والجوانين (G) مع السايتوسين (C).'},
+ {s:1,t:'لاحظ العلماء أن كمية السايتوسين في الخلية تساوي دائماً كمية الجوانين، وأن كمية الأدنين مساوية لكمية الثايمين.',img:'dna',a:0,e:'صح: لأن C يرتبط دائماً مع G، و A مع T، فتتساوى كمياتها.'},
+ {s:1,t:'تُظهر الصورة قرون أفراد الجيل الأول في تجربة مندل على لون القرن، وجميعها خضراء؛ أي إن الصفة المتنحية لم تظهر في أفراد هذا الجيل.',img:'pods_f1',a:0,e:'صح: في الجيل الأول تظهر الصفة السائدة فقط (الأخضر) وتختفي المتنحية.'},
+ {s:1,t:'المخلوقات الحية وحيدة الخلية — ومنها الأميبا الظاهرة في الصورة — تصل إلى حجم معين ثم تنقسم لتتكاثر.',img:'amoeba',a:0,e:'صح: الأميبا تنمو حتى حجم معين ثم تنقسم إلى خليتين.'},
+ {s:1,t:'ترتبط القاعدة النيتروجينية الأدنين (A) في جزيء DNA دائماً مع القاعدة السايتوسين (C).',a:1,e:'خطأ: الأدنين (A) يرتبط مع الثايمين (T).'},
+ {s:1,t:'المخلوق الحي الهجين هو الذي يحمل زوجاً من الجينات المتقابلة المختلفة للصفة الوراثية.',a:0,e:'صح: مثل Tt — جينان مختلفان للصفة نفسها.'},
+ {s:1,t:'تحتوي الخلايا النباتية على المريكزات في أثناء الانقسام المتساوي.',a:1,e:'خطأ: المريكزات توجد في الخلايا الحيوانية، ولا توجد في الخلايا النباتية.'},
+ {s:2,t:'تُرتّب القواعد النيتروجينية في DNA بحيث يرتبط السايتوسين (C) دائماً مع ____.',w:['الجوانين G','الأدنين A','الثايمين T','اليوراسيل U'],a:0,e:'C ↔ G و A ↔ T. لذلك يرتبط السايتوسين دائماً مع الجوانين.'},
+ {s:2,t:'لون القرن الأخضر الظاهر في الصورة هو الصفة ____ في صفة لون قرن نبات البازلاء.',img:'green_pod',w:['المتنحية','السائدة','المكتسبة','الهجينة'],a:1,e:'اللون الأخضر للقرن هو الصفة السائدة، والأصفر هو المتنحي.'}
+];
+const SEC=['اختر الإجابة الصحيحة','ضع علامة صح أو خطأ','أكمل الفراغات'];
+const $=id=>document.getElementById(id);
+let order=[],pos=0,score=0,streak=0,ans={},AC=null;
+
+/* ---- sound ---- */
+function tone(f,d,type='sine',t0=0,v=.12){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t0+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d)}catch(e){}}
+const sOk=()=>{tone(660,.15,'triangle');tone(880,.2,'triangle',.1);tone(1320,.25,'triangle',.2)};
+const sBad=()=>{tone(220,.25,'sawtooth',0,.06);tone(160,.3,'sawtooth',.12,.05)};
+
+/* ---- confetti / particles ---- */
+const fx=$('fx'),cx=fx.getContext('2d');let parts=[];
+function fit(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio}fit();addEventListener('resize',fit);
+const COL=['#7cc242','#ff3d7f','#ffb400','#2d8cff','#b6f07a'];
+function burst(x,y,n=60,peas){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=4+Math.random()*9;parts.push({x:x*devicePixelRatio,y:y*devicePixelRatio,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,r:(peas?5:3)+Math.random()*4,c:peas?'#7cc242':COL[i%5],l:90,rot:Math.random()*6,round:peas||Math.random()<.4})}if(parts.length===n)loop()}
+function loop(){cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.985;p.l--;p.rot+=.2;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);const r=p.r*devicePixelRatio;if(p.round){cx.beginPath();cx.arc(0,0,r,0,7);cx.fill()}else cx.fillRect(-r,-r/2,r*2,r);cx.restore()}if(parts.length)requestAnimationFrame(loop);else cx.clearRect(0,0,fx.width,fx.height)}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---- hero helix ---- */
+const hc=$('helix'),hx=hc.getContext('2d');let ht=0,heroOn=true;
+function helix(){if(!heroOn)return;const W=hc.clientWidth,H=hc.clientHeight,d=devicePixelRatio;if(hc.width!==W*d){hc.width=W*d;hc.height=H*d}hx.setTransform(d,0,0,d,0,0);hx.clearRect(0,0,W,H);const n=26,amp=Math.min(W*.3,120),cxm=W/2,pc=['#ff3d7f','#ffb400','#2d8cff','#7cc242'];const pts=[];
+for(let i=0;i<n;i++){const y=20+i*(H-40)/(n-1),ph=i*.42+ht,x1=cxm+Math.sin(ph)*amp,x2=cxm-Math.sin(ph)*amp,z=Math.cos(ph);pts.push({y,x1,x2,z,i})}
+for(const p of pts){const g=hx.createLinearGradient(p.x1,0,p.x2,0);g.addColorStop(0,pc[p.i%4]);g.addColorStop(.5,pc[p.i%4]);g.addColorStop(.5,pc[(p.i+2)%4]);g.addColorStop(1,pc[(p.i+2)%4]);hx.globalAlpha=.35+.45*Math.abs(p.z);hx.strokeStyle=g;hx.lineWidth=6;hx.lineCap='round';hx.beginPath();hx.moveTo(p.x1,p.y);hx.lineTo(p.x2,p.y);hx.stroke()}
+hx.globalAlpha=1;for(const k of ['x1','x2']){hx.beginPath();pts.forEach((p,j)=>j?hx.lineTo(p[k],p.y):hx.moveTo(p[k],p.y));hx.strokeStyle=k==='x1'?'#145c3a':'#5aa52a';hx.lineWidth=7;hx.stroke();for(const p of pts){const s=k==='x1'?p.z:-p.z;hx.beginPath();hx.arc(p[k],p.y,5+3*Math.max(0,s),0,7);hx.fillStyle=k==='x1'?'#1f7a4c':'#7cc242';hx.fill()}}
+if(!reduce)ht+=.018;requestAnimationFrame(helix)}
+helix();
+
+/* ---- strand progress ---- */
+const BASE={A:'#ff3d7f',T:'#ffb400',G:'#2d8cff',C:'#7cc242'},PAIR={A:'T',T:'A',G:'C',C:'G'},SEQ='ATGCGTACGTTAGCCATGACGT';
+function drawStrand(){const s=$('strand'),W=s.clientWidth||600,H=34,n=order.length||22,w=W/n;let h=`<line x1="0" y1="5" x2="${W}" y2="5" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><line x1="0" y1="29" x2="${W}" y2="29" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>`;
+order.forEach((qi,j)=>{const x=W-(j+.5)*w,b=SEQ[qi],st=ans[qi];if(st===undefined){h+=`<line x1="${x}" y1="9" x2="${x}" y2="25" stroke="var(--line)" stroke-width="${Math.max(2,w*.35)}" stroke-dasharray="2 3" opacity="${j===pos?1:.5}"/>`}else if(st){h+=`<line x1="${x}" y1="7" x2="${x}" y2="17" stroke="${BASE[b]}" stroke-width="${Math.max(3,w*.45)}" stroke-linecap="round"/><line x1="${x}" y1="17" x2="${x}" y2="27" stroke="${BASE[PAIR[b]]}" stroke-width="${Math.max(3,w*.45)}" stroke-linecap="round"/>`}else h+=`<line x1="${x}" y1="12" x2="${x}" y2="22" stroke="var(--bad)" stroke-width="${Math.max(2,w*.3)}" stroke-linecap="round" opacity=".7"/>`;
+if(j===pos)h+=`<circle cx="${x}" cy="17" r="5" fill="var(--pink)"><animate attributeName="r" values="4;7;4" dur="1.2s" repeatCount="indefinite"/></circle>`});s.innerHTML=h}
+new ResizeObserver(drawStrand).observe($('strand'));
+
+/* ---- flow ---- */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));heroOn=id==='start';if(heroOn)helix();scrollTo(0,0)}
+function start(list){order=list;pos=0;score=0;streak=0;ans={};$('score').textContent=0;$('streak').textContent=0;show('quiz');banner(Q[order[0]].s,()=>render(true))}
+function banner(s,cb){const b=$('banner');$('bT').textContent=['السؤال الأول','السؤال الثاني','السؤال الثالث'][s];$('bS').textContent=SEC[s];b.classList.remove('on');void b.offsetWidth;b.classList.add('on');setTimeout(()=>{b.classList.remove('on');cb()},reduce?200:1500)}
+function render(first){const i=order[pos],q=Q[i],c=$('card');$('secName').textContent=SEC[q.s];$('qNum').textContent=pos+1;drawStrand();
+const go=()=>{let h=`<div class="qhead"><span class="qn">${pos+1}</span><div class="qtext">${q.w?q.t.replace('____','<span class="blank" id="blank">؟</span>'):q.t.replace(/(DNA|RNA|mRNA|tRNA)/g,'<span dir="ltr">$1</span>')}</div></div>`;
+if(q.img)h+=`<div class="fig"><img src="${IMG(q.img)}" alt="صورة السؤال" data-z></div>`;
+if(q.s===0&&q.imgs)h+=`<div class="opts imgs">${q.imgs.map((m,k)=>`<button class="opt img" data-k="${k}"><span class="k">${L[k]}</span><img src="${IMG(m)}" alt="الشكل ${L[k]}"></button>`).join('')}</div>`;
+else if(q.s===0)h+=`<div class="opts" ${q.one?'style="grid-template-columns:1fr"':''}>${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${L[k]}</span><span ${q.ltr?'dir="ltr" style="font:700 20px Readex Pro'+(q.it?';font-style:italic':'')+'"':''}>${o}</span></button>`).join('')}</div>`;
+else if(q.s===1)h+=`<div class="opts tf"><button class="opt" data-k="0"><span class="ic" style="color:var(--ok)">✓</span>صح</button><button class="opt" data-k="1"><span class="ic" style="color:var(--bad)">✗</span>خطأ</button></div>`;
+else h+=`<div class="bank">${q.w.map((o,k)=>`<button class="chip" data-k="${k}">${o}</button>`).join('')}</div>`;
+h+=`<div class="exp" id="exp"></div><div class="nav"><span class="hint">${q.s===2?'اختر الكلمة المناسبة لملء الفراغ':'اختر إجابة واحدة'}</span><button class="next" id="next">${pos===order.length-1?'عرض النتيجة':'التالي'} ←</button></div>`;
+c.innerHTML=h;c.classList.remove('out','in');void c.offsetWidth;c.classList.add('in');
+c.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>pick(+b.dataset.k,b,e));
+c.querySelectorAll('[data-z]').forEach(im=>im.onclick=()=>{$('lb').querySelector('img').src=im.src;$('lb').classList.add('on')});
+$('next').onclick=next};
+if(first)go();else{c.classList.add('out');setTimeout(go,reduce?0:280)}}
+function pick(k,btn,e){const i=order[pos],q=Q[i];if(ans[i]!==undefined)return;const ok=k===q.a;ans[i]=ok;
+const all=[...$('card').querySelectorAll('[data-k]')];all.forEach(b=>b.disabled=true);
+if(q.s===2){const bl=$('blank');bl.textContent=q.w[k];bl.classList.add(ok?'ok':'bad');if(!ok)setTimeout(()=>{bl.textContent=q.w[q.a];bl.classList.remove('bad');bl.classList.add('ok')},900);btn.style.borderColor=ok?'var(--ok)':'var(--bad)';all[q.a].style.borderColor='var(--ok)';all[q.a].style.borderStyle='solid'}
+else{btn.classList.add(ok?'ok':'bad');if(!ok)all[q.a].classList.add('ok');all.forEach((b,j)=>{if(j!==k&&j!==q.a)b.classList.add('dim')})}
+const r=btn.getBoundingClientRect();
+if(ok){score++;streak++;sOk();if(!reduce)burst(r.left+r.width/2,r.top+r.height/2,streak>=3?90:50,streak%5===0)}else{streak=0;sBad();if(navigator.vibrate)try{navigator.vibrate(120)}catch(_){}}
+$('score').textContent=score;$('streak').textContent=streak;const sp=$('streakP');sp.classList.remove('pop');void sp.offsetWidth;if(ok)sp.classList.add('pop');
+const ex=$('exp');const praise=['ممتاز!','رائع!','إجابة عبقرية!','أحسنت!','مذهل!'];ex.className='exp show '+(ok?'g':'r');
+ex.innerHTML=`<span class="em">${ok?(streak>=3?'🔥':'🧬'):'🔬'}</span><div><b>${ok?praise[score%5]+(streak>=3?` سلسلة ${streak} إجابات صحيحة`:''):'ليست هذه.'}</b><br>${q.e}</div>`;
+drawStrand();$('next').classList.add('show');$('next').focus({preventScroll:true});ex.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+function next(){if(pos===order.length-1)return finish();const prev=Q[order[pos]].s;pos++;const s=Q[order[pos]].s;if(s!==prev){$('card').classList.add('out');banner(s,()=>render(true))}else render()}
+function finish(){show('result');const tot=order.length,pct=score/tot;$('fin').textContent=0;
+setTimeout(()=>{$('arc').style.strokeDashoffset=326.7*(1-pct);let v=0;const t=setInterval(()=>{v++;if(v>score){clearInterval(t);return}$('fin').textContent=v},Math.max(30,1400/Math.max(score,1)))},200);
+$('result').querySelector('.v small').textContent='من '+tot;
+const[T,M]=pct===1?['علامة كاملة! عالم وراثة صغير 🧬','حللت كل الأسئلة. مندل نفسه سيفخر بك.']:pct>=.85?['ممتاز جداً','فهم قوي للوراثة و DNA. راجع ما فاتك وستصل للكمال.']:pct>=.65?['جيد، وتستطيع أكثر','الأساسيات واضحة. راجع الأسئلة الخاطئة أدناه ثم أعدها.']:['لنراجع معاً','لا بأس، كل عالم بدأ بتجربة. اقرأ الشروح ثم جرّب الأسئلة الخاطئة مرة أخرى.'];
+$('resT').textContent=T;$('resM').textContent=M;
+$('breaks').innerHTML=[0,1,2].map(s=>{const qs=order.filter(i=>Q[i].s===s);if(!qs.length)return'';return`<div class="bk"><b>${qs.filter(i=>ans[i]).length}/${qs.length}</b><span>${SEC[s]}</span></div>`}).join('');
+$('rev').innerHTML=order.map((i,j)=>{const q=Q[i],ok=ans[i],cor=q.s===0?(q.imgs?'الشكل ('+L[q.a]+')':q.o[q.a]):q.s===1?(q.a?'خطأ':'صح'):q.w[q.a];return`<div class="ri" style="animation-delay:${j*.03}s"><span class="d" style="background:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓':'✗'}</span><div>${q.t.replace('____','____')}<div class="a">الإجابة الصحيحة: <b>${cor}</b></div></div></div>`}).join('');
+$('wrongOnly').style.display=order.some(i=>!ans[i])?'':'none';
+if(pct>=.65&&!reduce){[.2,.5,.8].forEach((f,k)=>setTimeout(()=>burst(innerWidth*f,innerHeight*.35,80,k===1),k*300+600))}}
+$('startBtn').onclick=()=>start(Q.map((_,i)=>i));
+$('again').onclick=()=>start(Q.map((_,i)=>i));
+$('wrongOnly').onclick=()=>start(order.filter(i=>!ans[i]));
+$('lb').onclick=()=>$('lb').classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on');if(!$('quiz').classList.contains('on'))return;const m={'1':0,'2':1,'3':2,'4':3,'أ':0,'ب':1,'ج':2,'د':3}[e.key];if(m!==undefined){const b=$('card').querySelector(`[data-k="${m}"]`);if(b&&!b.disabled)b.click()}});
+}
+</script>
+</body>
+</html>
