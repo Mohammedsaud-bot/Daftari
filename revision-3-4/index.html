@@ -37,6 +37,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @keyframes tilt{25%{transform:rotate(-12deg)}75%{transform:rotate(10deg)}}
 .bubble{position:relative;background:var(--card);border-radius:20px;padding:10px 16px;font-weight:700;box-shadow:0 4px 0 #0001;margin-bottom:18px}
 .bubble::after{content:"";position:absolute;inset-inline-start:-9px;bottom:14px;border:10px solid transparent;border-inline-end-color:var(--card);border-inline-start:0}
+.mute{margin-inline-start:auto;align-self:flex-start;width:46px;height:46px;border-radius:50%;background:var(--card);font-size:20px;flex:none;box-shadow:0 4px 0 #0001}
 .bubble small{display:block;color:var(--mute);font-weight:500;font-size:14px}
 </style>
 <div class="wrap">
@@ -55,6 +56,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
     <path id="mouth" d="M40 60q10 10 20 0" fill="none" stroke="#1b2440" stroke-width="3.5" stroke-linecap="round"/>
   </svg>
   <div class="bubble" id="bubble">أهلاً! أنا شمسة ☀️ <small>جاهز نراجع الإنجليزي سوا؟</small></div>
+  <button class="mute" id="mute" aria-label="كتم الصوت">🔊</button>
 </div>
 
 <style>
@@ -166,9 +168,19 @@ const retry=['قريب! حاول مرة ثانية 🙂','لا بأس، جرّب
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let ac;function tone(f,d,t=0,type='sine'){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.18,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)}catch(e){}}
-const good=()=>{tone(660,.15);tone(880,.15,.1);tone(1175,.25,.2)},bad=()=>{tone(220,.25,0,'triangle');tone(180,.3,.12,'triangle')};
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/_+/g,' blank '));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+let ac,out,muted=false;try{muted=localStorage.getItem('rev34mute')==='1'}catch(e){}
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor();out=ac.createGain();out.gain.value=.5;out.connect(c).connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+/* soft bell / marimba: a sine with a faint overtone, quick attack, natural fade */
+function tone(f,d=.5,t=0,v=.22){if(muted)return;try{const a=audio(),s=a.currentTime+t;[[1,v],[3.01,v*.12]].forEach(([m,g0])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(g0,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+(m>1?d*.35:d));o.connect(g).connect(out);o.start(s);o.stop(s+d+.05)})}catch(e){}}
+const good=()=>{tone(784,.45,0);tone(988,.45,.09);tone(1319,.7,.18,.18)},
+ bad=()=>{tone(330,.35,0,.16);tone(294,.45,.14,.14)},
+ click=()=>tone(1568,.12,0,.08);
+let voice=null;const pref=['Samantha','Google US English','Microsoft Aria','Microsoft Jenny','Ava','Allison','Karen','Daniel','Google UK English Female'];
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return;voice=vs.find(v=>/natural|enhanced|premium/i.test(v.name))||pref.map(n=>vs.find(v=>v.name.includes(n))).find(Boolean)||vs.find(v=>v.lang==='en-US')||vs[0]}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t){if(muted)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/_+/g,' ... '));if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=.9;u.pitch=1.05;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
+function setMute(m){muted=m;try{localStorage.setItem('rev34mute',m?'1':'0')}catch(e){}const b=$('mute');b.textContent=m?'🔇':'🔊';b.setAttribute('aria-label',m?'تشغيل الصوت':'كتم الصوت');if(m)try{speechSynthesis.cancel()}catch(e){}}
+$('mute').onclick=()=>{setMute(!muted);if(!muted)good()};setMute(muted);
 
 function talk(a,b,mood){$('bubble').innerHTML=a+(b?'<small>'+b+'</small>':'');const m=$('mascot');m.classList.remove('jump','sad');void m.offsetWidth;if(mood)m.classList.add(mood);$('mouth').setAttribute('d',mood==='sad'?'M40 64q10-8 20 0':'M40 60q10 10 20 0')}
 function right(n=1){score+=n;secPts[steps[cur].s]=(secPts[steps[cur].s]||0)+n;$('score').textContent=score;good();talk(pick(praise),'',"jump");burst(30)}
@@ -197,12 +209,12 @@ function bindOpts(q,c){c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(b
  if(+b.dataset.i===q.a){b.classList.add('ok');c.querySelectorAll('.opt').forEach(x=>x.disabled=true);right(miss?0:1);if(q.k==='mc')speak(q.p.replace(/_+/,q.o[q.a]));next()}
  else{b.disabled=true;wrong(b,q.hint)}})}
 function bindOrder(q,c){const ln=c.querySelector('#ln'),pl=c.querySelector('#pl');
- c.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(busy)return;(t.parentNode===pl?ln:pl).appendChild(t);
+ c.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(busy)return;click();(t.parentNode===pl?ln:pl).appendChild(t);
   if(!pl.children.length){const s=[...ln.children].map(x=>x.dataset.w).join(' ')+' .';
    if(s===q.a){ln.classList.add('ok');right(miss?0:1);speak('I like horse riding');next(1600)}
    else{wrong();busy=true;setTimeout(()=>{[...ln.children].forEach(x=>pl.appendChild(x));busy=false},700)}}})}
 function bindSpell(q,c){const sl=[...c.querySelectorAll('.slot')],used=[];
- c.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(busy)return;const k=used.length;if(k>=sl.length)return;sl[k].textContent=t.dataset.l;sl[k].className='slot f';t.style.visibility='hidden';used.push(t);
+ c.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(busy)return;click();const k=used.length;if(k>=sl.length)return;sl[k].textContent=t.dataset.l;sl[k].className='slot f';t.style.visibility='hidden';used.push(t);
   if(used.length===sl.length){const w=used.map(x=>x.dataset.l).join('');
    if(w===q.w){sl.forEach(s=>s.style.color='var(--good)');right(miss?0:1);speak('I feed the fish');next(1500)}
    else{wrong();busy=true;setTimeout(()=>{used.splice(0).forEach(x=>x.style.visibility='');sl.forEach(s=>s.textContent='');busy=false},700)}}});
