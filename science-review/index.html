@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مغامرة العلوم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful science revision game, encouraging Arabic, a short fact after every answer
+   IDEA: a nature explorer's sticker cards — habitats, food chains, saving water
+   PICTURE: the live question card, with a leaf mascot reacting to each answer
+   COLOUR and TYPE: fresh leaf green ground, sun yellow, coral accent; Baloo Bhaijaan 2
+   LAYOUT: progress bar, mascot + bubble, one big card; stacks naturally on phones */
+:root{color-scheme:light dark;--bg:light-dark(#dff5e3,#0d1f17);--bg2:light-dark(#bfe9c9,#123326);--card:light-dark(#fff,#183528);--ink:light-dark(#18301f,#eaf7ee);--mute:light-dark(#4f6d58,#a6c7b1);--sun:#ffc83d;--coral:#ff6b5b;--good:#1fae6b;--leaf:#2e9d57;--line:light-dark(#e1efe4,#25493a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% -10%,var(--bg2),var(--bg) 60%);color:var(--ink);font:17px/1.55 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bar{flex:1;height:16px;background:var(--card);border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 4px #0002}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--sun));border-radius:99px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.pts{font-weight:800;background:var(--card);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.pts b{color:#e8a400}
+.hero{display:flex;align-items:flex-end;gap:10px;margin-bottom:12px}
+.mascot{width:88px;height:88px;flex:none}
+.mascot.jump{animation:jump .7s}.mascot.sad{animation:tilt .6s}
+@keyframes jump{30%{transform:translateY(-22px) rotate(-8deg)}60%{transform:none}75%{transform:translateY(-8px)}}
+@keyframes tilt{25%{transform:rotate(-12deg)}75%{transform:rotate(10deg)}}
+.bubble{position:relative;background:var(--card);border-radius:20px;padding:10px 16px;font-weight:700;box-shadow:0 4px 0 #0001;margin-bottom:18px}
+.bubble::after{content:"";position:absolute;inset-inline-start:-9px;bottom:14px;border:10px solid transparent;border-inline-end-color:var(--card);border-inline-start:0}
+.bubble small{display:block;color:var(--mute);font-weight:500;font-size:15px}
+.mute{margin-inline-start:auto;align-self:flex-start;width:46px;height:46px;border-radius:50%;background:var(--card);font-size:20px;flex:none;box-shadow:0 4px 0 #0001}
+</style>
+<div class="wrap">
+<div class="top" id="top" hidden><div class="bar"><i id="fill"></i></div><div class="pts">⭐ <b id="score">0</b></div></div>
+<div class="hero">
+  <svg class="mascot" id="mascot" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 6C22 22 14 52 26 76c8 14 40 16 50 0C88 52 80 22 50 6z" fill="#3fbf6d"/>
+    <path d="M50 6C22 22 14 52 26 76c8 14 40 16 50 0C88 52 80 22 50 6z" fill="none" stroke="#25884a" stroke-width="2.5"/>
+    <path d="M50 14v80" stroke="#25884a" stroke-width="2.5" opacity=".5"/>
+    <ellipse cx="38" cy="30" rx="8" ry="5" fill="#fff" opacity=".35"/>
+    <circle cx="40" cy="52" r="5" fill="#18301f"/><circle cx="60" cy="52" r="5" fill="#18301f"/>
+    <circle cx="41.5" cy="50.5" r="1.6" fill="#fff"/><circle cx="61.5" cy="50.5" r="1.6" fill="#fff"/>
+    <circle cx="32" cy="62" r="5" fill="#ff8a7a" opacity=".55"/><circle cx="68" cy="62" r="5" fill="#ff8a7a" opacity=".55"/>
+    <path id="mouth" d="M41 64q9 9 18 0" fill="none" stroke="#18301f" stroke-width="3.5" stroke-linecap="round"/>
+  </svg>
+  <div class="bubble" id="bubble">أهلاً! أنا ورقة 🍃<small>تعال نراجع العلوم ونلعب</small></div>
+  <button class="mute" id="mute" aria-label="كتم الصوت">🔊</button>
+</div>
+
+<style>
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,4vw,30px);box-shadow:0 10px 0 var(--line),0 18px 40px #0b3a1f22;animation:in .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes in{from{transform:translateY(30px) scale(.94);opacity:0}}
+.card.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes pop{50%{transform:scale(1.06)}}
+.tag{display:inline-flex;gap:8px;align-items:center;background:var(--sun);color:#3a2a00;font-weight:800;font-size:14px;padding:4px 14px;border-radius:99px}
+.ask{display:flex;align-items:center;gap:14px;margin:16px 0 18px}
+.pic{font-size:60px;line-height:1;flex:none;filter:drop-shadow(0 6px 4px #0002);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.q{font-size:clamp(21px,4.8vw,28px);font-weight:800;line-height:1.3;flex:1;text-wrap:balance}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--bg);border-radius:18px;padding:12px 14px;font-size:19px;font-weight:700;box-shadow:0 5px 0 var(--line);transition:transform .15s;min-height:60px;line-height:1.3}
+.opt:active{transform:translateY(3px)}
+.opt.ok{background:var(--good);color:#fff;box-shadow:0 5px 0 #13804d;animation:pop .4s}
+.opt.no{background:var(--coral);color:#fff;opacity:.55;box-shadow:none;animation:shake .4s}
+.opt.big{font-size:26px}
+@media(max-width:420px){.opt{font-size:17px}}
+.fact{margin-top:16px;background:light-dark(#fff7dc,#2c2a14);border-radius:16px;padding:10px 14px;font-weight:600;animation:in .4s}
+.fact b{color:#c98a00}
+.nextb{display:block;margin:14px auto 0;background:var(--leaf);color:#fff;font-weight:800;font-size:20px;padding:8px 36px;border-radius:99px;box-shadow:0 5px 0 #1e6e3c;animation:pop .4s}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.word{background:var(--bg);border-radius:99px;padding:8px 16px;font-weight:800;box-shadow:0 4px 0 var(--line);min-height:44px}
+.word.sel{background:var(--sun);color:#3a2a00;transform:translateY(-4px)}
+.word.used{visibility:hidden}
+.defs{display:grid;gap:10px}
+.def{background:var(--bg);border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:start;box-shadow:0 4px 0 var(--line);font-weight:600;min-height:56px}
+.def .w{flex:none;min-width:96px;text-align:center;font-weight:800;color:var(--good);border-bottom:3px dotted var(--line);padding:2px 6px}
+.def.done{background:light-dark(#dcf7e9,#173d32);animation:pop .4s}.def.done .w{border-color:transparent}
+.def.no{animation:shake .4s}
+</style>
+<main id="stage"></main>
+
+<style>
+.start{text-align:center}
+.start h1{font-size:clamp(34px,8vw,50px);line-height:1.1;margin:8px 0;text-wrap:balance}
+.start p{color:var(--mute);margin:0 0 18px}
+.lv{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:8px}
+.lvb{background:var(--bg);border-radius:22px;padding:16px;box-shadow:0 6px 0 var(--line);font-weight:800;font-size:20px;display:grid;gap:2px}
+.lvb span{font-size:40px}.lvb small{font-weight:600;color:var(--mute);font-size:14px}
+.lvb.all{background:var(--coral);color:#fff;box-shadow:0 6px 0 #c94436}.lvb.all small{color:#fff;opacity:.85}
+.stars{font-size:60px;letter-spacing:6px;margin:6px 0}
+.stars span{display:inline-block;animation:starin .6s backwards}.stars span.off{filter:grayscale(1);opacity:.3}
+@keyframes starin{from{transform:scale(0) rotate(-180deg)}}
+.res{display:grid;gap:8px;margin:18px 0 22px;text-align:start}
+.res div{display:grid;grid-template-columns:minmax(0,1fr) 100px 52px;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.res i{display:block;height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.res i s{display:block;height:100%;background:var(--good)}
+.res em{font-style:normal;text-align:end;direction:ltr}
+.go{background:var(--coral);color:#fff;font-weight:800;font-size:22px;padding:10px 36px;border-radius:99px;box-shadow:0 7px 0 #c94436;margin:4px}
+.go.alt{background:var(--leaf);box-shadow:0 7px 0 #1e6e3c}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:22px}
+</style>
+<p class="foot">مبنية على نموذجَي مراجعة العلوم (40 سؤالاً)</p>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const M=[
+ {name:'النموذج الأول',ic:'🌍',S:[
+  {t:'اختر الإجابة الصحيحة',ic:'🔤',q:[
+   {k:'mc',p:'ماذا نسمّي المكان الذي يعيش فيه المخلوق الحيّ ويجد حاجاته؟',pic:'🏡',o:['الموطن','التلوّث','التكيّف','الجفاف'],a:0,ex:'الموطن يوفّر للمخلوق الغذاء والماء والمأوى.'},
+   {k:'mc',p:'ما الذي يساعد بعض الأعشاب البحريّة على الطفو؟',pic:'🌿',o:['الأزهار','الأشواك','الأكياس الهوائيّة','الجذور الطويلة'],a:2,ex:'الأكياس المملوءة بالهواء ترفع العشب نحو ضوء الشمس.'},
+   {k:'mc',p:'ماذا يحدث عندما تتزاحم النباتات على الماء القليل؟',pic:'🌱',o:['الهجرة','التدوير','التخفّي','التنافس'],a:3,ex:'التنافس: مخلوقات تحتاج المورد نفسه وهو قليل.'},
+   {k:'mc',p:'أيّ ممّا يأتي قد يجعل بعض الحيوانات مهدّدة بالانقراض؟',pic:'🦌',o:['حماية موطنها','الصيد الجائر','منع الصيد','زيادة أعدادها'],a:1,ex:'الصيد الجائر يُنقص أعداد الحيوان بسرعة.'},
+   {k:'mc',p:'أيّ مخلوق يساعد على تحليل البقايا وإضافة أملاح إلى التربة؟',pic:'🍂',o:['العصفور','القطّة','دودة الأرض','الجرادة'],a:2,ex:'دودة الأرض من المحلّلات، تُغني التربة.'},
+   {k:'mc',p:'أيّ مورد تتنافس عليه النباتات عندما تظلّلها أشجار كبيرة؟',pic:'🌳',o:['ضوء الشمس','الأعشاش','الحشرات','الأزهار'],a:0,ex:'النبات يحتاج ضوء الشمس ليصنع غذاءه.'}]},
+  {t:'صح أم خطأ',ic:'✅',q:[
+   {k:'tf',p:'يصنع المُنتِج غذاءه بنفسه.',pic:'🌻',a:1,ex:'النباتات منتجة تصنع غذاءها من ضوء الشمس.'},
+   {k:'tf',p:'قد يكون الحيوان جزءًا من أكثر من سلسلة غذائيّة.',pic:'🐇',a:1,ex:'مثل الأرنب، تأكله الثعالب والصقور.'},
+   {k:'tf',p:'يساعد قطع أشجار الغابة على حفظ مواطن حيواناتها.',pic:'🪓',a:0,ex:'قطع الأشجار يدمّر مواطن الحيوانات.'},
+   {k:'tf',p:'تبقى التربة رطبة دائمًا في أثناء الجفاف.',pic:'🏜️',a:0,ex:'في الجفاف تقلّ الأمطار فتجفّ التربة.'}]},
+  {t:'تركيب في الجسم أم سلوك؟',ic:'🧬',q:[
+   {k:'mc',p:'خفّ الجمل يساعده على المشي فوق الرمل.',pic:'🐪',o:['تركيب في الجسم','سلوك'],a:0,ex:'الخفّ جزء من جسم الجمل.'},
+   {k:'mc',p:'ينشط الخفّاش ليلًا للبحث عن الغذاء.',pic:'🦇',o:['تركيب في الجسم','سلوك'],a:1,ex:'النشاط الليلي شيء يفعله الحيوان، إذن سلوك.'},
+   {k:'mc',p:'الطبقة الشمعيّة في الصبّار تقلّل فقد الماء.',pic:'🌵',o:['تركيب في الجسم','سلوك'],a:0,ex:'الطبقة الشمعيّة جزء من جسم النبات.'},
+   {k:'mc',p:'تهاجر بعض الحيتان عندما يقلّ الغذاء.',pic:'🐋',o:['تركيب في الجسم','سلوك'],a:1,ex:'الهجرة سلوك يقوم به الحيوان.'}]},
+  {t:'السبب والنتيجة',ic:'➡️',q:[
+   {k:'mc',p:'هطلت أمطار غزيرة فغطّى الماء الأرض. ما اسم هذا التغيّر؟',pic:'🌧️',o:['الفيضان','الجفاف','التدوير','الهجرة'],a:0,ex:'الفيضان: ماء كثير يغطّي الأرض.'},
+   {k:'mc',p:'تصاعد الدخان من أشجار الغابة المحترقة. ما أثره في الهواء؟',pic:'🔥',o:['يلوّث الهواء','ينظّف الهواء','لا يؤثّر','يزيد الأمطار'],a:0,ex:'الدخان يلوّث الهواء ويضرّ المخلوقات.'}]},
+  {t:'أجب عن الأسئلة',ic:'💡',q:[
+   {k:'mc',p:'هل إغلاق الصنبور بعد الاستعمال ترشيد أم تدوير؟',pic:'🚰',o:['ترشيد','تدوير'],a:0,ex:'الترشيد: استعمال الماء بقدر الحاجة.'},
+   {k:'mc',p:'ما اسم الطريقة التي نستخدم فيها الشيء أكثر من مرّة؟',pic:'♻️',o:['إعادة الاستخدام','التدوير','الترشيد','التلوّث'],a:0,ex:'إعادة الاستخدام: نستعمل الشيء نفسه مرّة أخرى.'},
+   {k:'mc',p:'تأمّل صورة العصفور. ما الحيوان الذي يتغذّى عليه؟',pic:'🐦🐛',o:['الحشرات','الأسماك','الثعالب','العشب فقط'],a:0,ex:'العصفور في الصورة يحمل حشرة في منقاره.'},
+   {k:'mc',p:'طائر الحبارى قليل العدد. كيف نحميه من الانقراض؟',pic:'🪶',o:['منع صيده وحماية موطنه','قطع الأشجار حوله','صيده بكثرة','تلويث موطنه'],a:0,ex:'منع الصيد وحماية الموطن يزيدان أعداده.'}]}]},
+ {name:'النموذج الثاني',ic:'🌿',S:[
+  {t:'اختر الإجابة الصحيحة',ic:'🔤',q:[
+   {k:'mc',p:'أين تعيش السمكة وتجد حاجاتها الأساسيّة؟',pic:'🐟',o:['فوق الشجرة','على الرمل الجافّ','في الماء','داخل صخرة'],a:2,ex:'موطن السمكة هو الماء.'},
+   {k:'mc',p:'أين يخزّن الجمل الدهون؟',pic:'🐪',o:['في سنامه','في خفّه','في شفته','في عينه'],a:0,ex:'السنام مخزن دهون يساعد الجمل في الصحراء.'},
+   {k:'mc',p:'أيّ عمل يُعدّ ترشيدًا لاستهلاك الماء؟',pic:'💧',o:['إغلاق الصنبور','تركه مفتوحًا','سكب ماء الشرب','استعمال ماء أكثر'],a:0,ex:'إغلاق الصنبور يحفظ الماء.'},
+   {k:'mc',p:'أيّ حيوان ذكره الكتاب مثالًا على المهدّد بالانقراض؟',pic:'⚠️',o:['الخفّاش','غزال الريم','الجراد','الضفدع'],a:1,ex:'غزال الريم مهدّد بالانقراض بسبب الصيد.'},
+   {k:'mc',p:'ما فائدة آذان الأرنب البرّي الكبيرة في الجوّ الحارّ؟',pic:'🐇',o:['تخزين الماء','فقد بعض الحرارة','تخزين الدهون','السباحة'],a:1,ex:'الآذان الكبيرة تُخرج الحرارة من جسمه فيبرد.'},
+   {k:'mc',p:'أيّ ممّا يأتي قد يحدث بسبب الفيضان؟',pic:'🌊',o:['جفاف الأنهار','زيادة الأشجار','توقّف الأمطار','انجراف التربة'],a:3,ex:'الماء القوي يجرف التربة معه.'}]},
+  {t:'صح أم خطأ',ic:'✅',q:[
+   {k:'tf',p:'تحصل الحيوانات على الطاقة من الغذاء الذي تأكله.',pic:'🍎',a:1,ex:'الغذاء مصدر الطاقة للحيوانات.'},
+   {k:'tf',p:'تساعد الزعانف الدلفين على المشي فوق الرمال.',pic:'🐬',a:0,ex:'الزعانف تساعد الدلفين على السباحة.'},
+   {k:'tf',p:'قد يلوّث دخان السيّارات الهواء.',pic:'🚗',a:1,ex:'عوادم السيّارات من أسباب تلوّث الهواء.'},
+   {k:'tf',p:'لا تؤثّر حرائق الغابات في مواطن الحيوانات.',pic:'🔥',a:0,ex:'الحرائق تدمّر مواطن الحيوانات.'}]},
+  {t:'المصطلح المناسب',ic:'🧩',q:[
+   {k:'match',n:5,m:[['مخلوقات تحلّل بقايا النباتات والحيوانات الميّتة.','المحلّلات'],['نشاط بعض الحيوانات ليلًا عندما يبرد الجوّ.','النشاط الليلي'],['استخدام العلبة الفارغة مرّة أخرى.','إعادة الاستخدام'],['تغيّر بيئي ينتج عن انحباس الأمطار مدّة طويلة.','الجفاف'],['صنع علب جديدة من علب معدنيّة مستعملة.','التدوير']]}]},
+  {t:'تأمّل الصور ثم أجب',ic:'🖼️',q:[
+   {k:'mc',p:'العصفور الذي يأكل الجراد: مُنتِج أم مُستهلِك؟',pic:'🐦🦗',o:['منتِج','مستهلِك'],a:1,ex:'العصفور لا يصنع غذاءه، فهو مستهلك.'},
+   {k:'mc',p:'ما المشكلة التي تظهر في صورة الشاطئ المليء بالنفايات؟',pic:'🏖️🗑️',o:['التلوّث','الفيضان','الجفاف','الهجرة'],a:0,ex:'النفايات على الشاطئ تلوّث البيئة.'},
+   {k:'mc',p:'كيف تساعد أشواك القنفذ على بقائه؟',pic:'🦔',o:['تحميه من أعدائه','تساعده على الطيران','تخزّن الماء','تجذب الفريسة'],a:0,ex:'الأشواك تركيب يحمي القنفذ من المفترسات.'}]},
+  {t:'أجب بإيجاز',ic:'💡',q:[
+   {k:'mc',p:'أين يدفن الضفدع نفسه ليتحمّل الجفاف؟',pic:'🐸',o:['تحت الطين','فوق الأشجار','في الهواء','على الصخور الحارّة'],a:0,ex:'يبقى تحت الطين الرطب حتى تعود الأمطار.'},
+   {k:'mc',p:'ما اسم المخطّط الذي يبيّن انتقال الغذاء بين المخلوقات الحيّة في ترتيب واحد؟',pic:'🌾➡️🐇➡️🦊',o:['السلسلة الغذائيّة','دورة الماء','الموطن','التكيّف'],a:0,ex:'السلسلة الغذائيّة تبدأ بمنتِج ثم مستهلكات.'}]}]}
+];
+const $=id=>document.getElementById(id),stage=$('stage');
+let steps=[],secs=[],cur=0,score=0,miss=0,secPts=[],busy=false,total=0,pickModels=[];
+const praise=['أحسنت! 🌟','رائع جداً! 👏','ممتاز! 🎉','بطل العلوم! 💪','شاطر! 😍','إجابة صحيحة! ✨'];
+const retry=['قريب! حاول مرة ثانية 🙂','لا بأس، جرّب مرة أخرى 💡','فكّر شوي وجرّب 🤔'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let ac,out,muted=false;try{muted=localStorage.getItem('sciMute')==='1'}catch(e){}
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor();out=ac.createGain();out.gain.value=.5;out.connect(c).connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+function tone(f,d=.5,t=0,v=.22){if(muted)return;try{const a=audio(),s=a.currentTime+t;[[1,v],[3.01,v*.12]].forEach(([m,g0])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(g0,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+(m>1?d*.35:d));o.connect(g).connect(out);o.start(s);o.stop(s+d+.05)})}catch(e){}}
+const good=()=>{tone(784,.45);tone(988,.45,.09);tone(1319,.7,.18,.18)},bad=()=>{tone(330,.35,0,.16);tone(294,.45,.14,.14)},click=()=>tone(1568,.12,0,.08);
+function setMute(m){muted=m;try{localStorage.setItem('sciMute',m?'1':'0')}catch(e){}$('mute').textContent=m?'🔇':'🔊';$('mute').setAttribute('aria-label',m?'تشغيل الصوت':'كتم الصوت')}
+$('mute').onclick=()=>{setMute(!muted);if(!muted)good()};setMute(muted);
+
+function talk(a,b,mood){$('bubble').innerHTML=a+(b?'<small>'+b+'</small>':'');const m=$('mascot');m.classList.remove('jump','sad');void m.offsetWidth;if(mood)m.classList.add(mood);$('mouth').setAttribute('d',mood==='sad'?'M41 68q9-8 18 0':'M41 64q9 9 18 0')}
+function addPts(n){score+=n;const s=steps[cur].sec;secPts[s]=(secPts[s]||0)+n;$('score').textContent=score}
+function right(n){addPts(n);good();talk(pick(praise),'','jump');burst(30)}
+function wrong(el){miss++;bad();talk(pick(retry),'','sad');const c=el||stage.querySelector('.card');c.classList.remove('shake','no');void c.offsetWidth;c.classList.add(el?'no':'shake')}
+function done(c,ex){busy=true;c.insertAdjacentHTML('beforeend',(ex?`<div class="fact"><b>💡 معلومة:</b> ${ex}</div>`:'')+`<button class="nextb" id="nx">${cur===steps.length-1?'النتيجة 🏆':'التالي ←'}</button>`);$('nx').focus({preventScroll:true});$('nx').onclick=()=>{busy=false;click();cur++;cur<steps.length?show():finish()}}
+
+function build(ids){steps=[];secs=[];ids.forEach(mi=>M[mi].S.forEach(s=>{const si=secs.length;secs.push({t:s.t,ic:s.ic,m:M[mi].name,tot:s.q.reduce((a,q)=>a+(q.n||1),0)});s.q.forEach(q=>steps.push({...q,sec:si}))}));total=secs.reduce((a,s)=>a+s.tot,0)}
+
+function show(){
+ const q=steps[cur],s=secs[q.sec];miss=0;$('fill').style.width=(cur/steps.length*100)+'%';
+ if(cur===0||steps[cur-1].sec!==q.sec)talk(s.ic+' '+s.t,s.m+' — خذ وقتك وفكّر 😊');
+ let h=`<span class="tag">${s.ic} ${s.m} · ${s.t}</span>`;
+ if(q.k==='mc'||q.k==='tf'){const o=q.k==='tf'?['✓ صح','✗ خطأ']:q.o,ans=q.k==='tf'?(q.a?0:1):q.a;
+  const ord=q.k==='tf'||o.length===2?o.map((_,i)=>i):shuf(o.map((_,i)=>i));
+  h+=`<div class="ask"><div class="pic">${q.pic}</div><div class="q">${q.p}</div></div><div class="opts">`+ord.map(i=>`<button class="opt${q.k==='tf'?' big':''}" data-i="${i}" data-ok="${i===ans?1:0}">${o[i]}</button>`).join('')+'</div>'}
+ if(q.k==='match'){h+=`<p style="margin:12px 0;text-align:center;font-weight:700">اضغط على المصطلح 👆 ثم على العبارة التي تناسبه</p><div class="words">`+shuf(q.m).map(m=>`<button class="word" data-w="${m[1]}">${m[1]}</button>`).join('')+'</div><div class="defs">'+q.m.map(m=>`<button class="def" data-w="${m[1]}"><span>${m[0]}</span><span class="w">؟</span></button>`).join('')+'</div>'}
+ stage.innerHTML=`<div class="card">${h}</div>`;
+ const c=stage.querySelector('.card');(q.k==='match'?bindMatch:bindOpts)(q,c);
+ c.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function bindOpts(q,c){c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy||b.disabled)return;
+ if(b.dataset.ok==='1'){b.classList.add('ok');c.querySelectorAll('.opt').forEach(x=>x.disabled=true);right(miss?0:1);done(c,q.ex)}
+ else{b.disabled=true;wrong(b)}})}
+function bindMatch(q,c){let sel=null,left=q.m.length,errs=0;
+ c.querySelectorAll('.word').forEach(w=>w.onclick=()=>{click();c.querySelectorAll('.word').forEach(x=>x.classList.remove('sel'));sel=w;w.classList.add('sel')});
+ c.querySelectorAll('.def').forEach(p=>p.onclick=()=>{if(p.classList.contains('done')||busy)return;if(!sel){talk('اختر مصطلحًا أولاً 👆','ثم اضغط على العبارة المناسبة');return}
+  if(sel.dataset.w===p.dataset.w){p.classList.add('done');p.querySelector('.w').textContent=sel.dataset.w;sel.classList.add('used');sel.classList.remove('sel');sel=null;left--;good();burst(14);
+   if(!left){addPts(Math.max(0,q.n-errs));talk(pick(praise),'طابقت كل المصطلحات!','jump');burst(40);done(c,'')}else talk(pick(praise),'باقي '+left,'jump')}
+  else{errs++;wrong(p)}})}
+
+function start(){
+ talk('أهلاً! أنا ورقة 🍃','اختر النموذج اللي تبي تراجعه');$('top').hidden=true;
+ stage.innerHTML=`<div class="card start"><span class="tag">مراجعة العلوم</span><h1>مغامرة المستكشف الصغير 🔍</h1><p>المواطن، السلاسل الغذائيّة، التكيّف، والمحافظة على البيئة</p><div class="lv">
+ <button class="lvb" data-m="0"><span>🌍</span>النموذج الأول<small>20 سؤالاً</small></button>
+ <button class="lvb" data-m="1"><span>🌿</span>النموذج الثاني<small>20 سؤالاً</small></button>
+ <button class="lvb all" data-m="0,1"><span>🏆</span>التحدّي الكامل<small>40 سؤالاً</small></button></div></div>`;
+ stage.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{pickModels=b.dataset.m.split(',').map(Number);begin()})}
+function begin(){build(pickModels);cur=0;score=0;secPts=[];busy=false;$('score').textContent=0;$('top').hidden=false;tone(523,.3);tone(784,.4,.1);show()}
+function finish(){
+ $('fill').style.width='100%';const p=score/total,st=p>=.9?3:p>=.7?2:1;
+ talk(st===3?'عالِم صغير! 🏆':st===2?'شغل حلو جداً! 👏':'أحسنت المحاولة! 💪',st===3?'أداء رائع، استمر':'جرّب مرة ثانية واجمع نجوم أكثر','jump');
+ stage.innerHTML=`<div class="card start"><span class="tag">النتيجة</span><div class="stars">`+[0,1,2].map(i=>`<span class="${i<st?'':'off'}" style="animation-delay:${.2+i*.25}s">⭐</span>`).join('')+`</div><h1 style="direction:ltr">${score} / ${total}</h1><div class="res">`+secs.map((s,i)=>{const v=secPts[i]||0;return `<div><span>${s.ic} ${s.t}${pickModels.length>1?' <small style="color:var(--mute)">('+s.m+')</small>':''}</span><i><s style="width:${v/s.tot*100}%"></s></i><em>${v}/${s.tot}</em></div>`}).join('')+`</div><button class="go" id="again">العب مرة ثانية 🔁</button><button class="go alt" id="home">اختر نموذجًا آخر</button></div>`;
+ $('again').onclick=begin;$('home').onclick=start;[0,300,700].forEach(t=>setTimeout(()=>burst(90),t));[523,659,784,1047].forEach((f,i)=>tone(f,.6,i*.12,.18))}
+
+const fx=$('fx'),ctx=fx.getContext('2d');let parts=[],raf=0;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n){if(rm)return;fx.width=innerWidth;fx.height=innerHeight;const cs=['#ffc83d','#ff6b5b','#2e9d57','#3fbf6d','#5aa9ff'];
+ for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,r:Math.random()*6+4,c:pick(cs),a:Math.random()*6,l:90});
+ if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){ctx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.l-->0);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.2;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.globalAlpha=Math.min(1,p.l/30);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/3,p.r,p.r*.66);ctx.restore()});
+ raf=parts.length?requestAnimationFrame(tick):0}
+start();
+}
+</script>
+</body>
+</html>
