@@ -3,158 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>English Passport · Grade 5</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<title>English Review · Grade 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident, adventurous, a grade-5 explorer collecting stamps
-   IDEA: a travel passport — each exercise is a country stamp you earn
-   PICTURE: passport cover with gold crest, stamped pages that slam down when a level is cleared
-   COLOUR and TYPE: passport teal #0b5d6b, stamp coral #ff6b4a, gold #ffb703 on warm paper; Fredoka + Tajawal
-   LAYOUT: passport home → one question card per screen with lesson tip → stamp & review screen */
-:root{color-scheme:light dark;--tl:#0b5d6b;--tl2:#063c46;--co:#ff6b4a;--co2:#c9452a;--gd:#ffb703;--ok:#14a36b;--bad:#e5484d;--bg:light-dark(#fbf6ec,#0b1a1d);--card:light-dark(#fff,#13272b);--ink:light-dark(#10303a,#e7f4f6);--mute:light-dark(#5f7a80,#9db7bc);--line:light-dark(#eadfcb,#24454b)}
+/* VOICE: clear, calm worksheet — answer, then learn why
+   IDEA: the review sheet itself, made alive: every question opens its explanation when answered
+   PICTURE: the sheet's own pictures in the match and write sections
+   COLOUR and TYPE: deep teal ink, coral for mistakes, green for correct on warm paper; Fredoka + Tajawal
+   LAYOUT: one column, sections stacked, sticky score bar */
+:root{color-scheme:light dark;--tl:#0b5d6b;--co:#e5484d;--ok:#14a36b;--gd:#ffb703;--bg:light-dark(#fbf6ec,#0b1a1d);--card:light-dark(#fff,#13272b);--ink:light-dark(#10303a,#e7f4f6);--mute:light-dark(#5f7a80,#9db7bc);--line:light-dark(#eadfcb,#24454b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Fredoka,Tajawal,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
-button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:3px solid var(--gd);outline-offset:3px}
-.ar{font-family:Tajawal,sans-serif;direction:rtl}
-.screen{display:none;min-height:100dvh}.screen.on{display:block;animation:up .45s cubic-bezier(.2,.9,.3,1.15)}
-.wrap{max-width:880px;margin:auto;padding:20px 16px 48px}
-@keyframes up{from{opacity:0;transform:translateY(22px)}}
-@keyframes pop{from{opacity:0;transform:scale(.6)}}
-@keyframes no{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-@keyframes yay{40%{transform:scale(1.07)}}
-@keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-25deg)}70%{opacity:1;transform:scale(.92) rotate(-8deg)}100%{transform:scale(1) rotate(-10deg)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.ar{font-family:Tajawal,sans-serif;direction:rtl;text-align:right}
+.wrap{max-width:820px;margin:auto;padding:0 14px 60px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:820px;margin:auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top h1{flex:1;font-size:19px;color:var(--tl);margin:0;line-height:1.2}.top h1 small{display:block;font:500 13px Tajawal;color:var(--mute)}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:600;white-space:nowrap}.sc b{color:var(--ok)}
+.rs{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;font-size:14px}
+.bar{height:6px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.sec{margin-top:26px}
+.sec h2{font-size:22px;margin:0 0 4px;color:var(--tl)}
+.sec .ar.h{color:var(--mute);font-size:15px;margin-bottom:10px}
+.lesson{background:color-mix(in srgb,var(--gd) 15%,var(--card));border:1px solid color-mix(in srgb,var(--gd) 55%,transparent);border-radius:14px;padding:10px 14px;font:500 15px/1.9 Tajawal;direction:rtl;margin-bottom:12px}
+.lesson bdi{font-family:Fredoka;font-weight:600;color:var(--tl)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;border-inline-start:5px solid var(--line);transition:border-color .3s}
+.q.ok{border-inline-start-color:var(--ok)}.q.no{border-inline-start-color:var(--co)}
+.qt{display:flex;gap:8px;align-items:baseline;font-weight:500}
+.qt .n{flex:none;color:var(--mute);font-size:15px;min-width:26px}
+.say{flex:none;border:0;background:none;font-size:16px;padding:0 4px;opacity:.7}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 34px}
+.op{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:7px 16px;font-weight:500;min-height:42px;transition:border-color .2s}
+.op:hover:not(:disabled){border-color:var(--tl)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.op.bad{border-color:var(--co);background:color-mix(in srgb,var(--co) 11%,var(--card));animation:no .4s}
+.op:disabled{cursor:default}.op.dim{opacity:.45}
+@keyframes no{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.ex{display:none;margin:10px 0 0 34px;padding:8px 12px;border-radius:12px;font:500 15.5px/1.8 Tajawal;direction:rtl;text-align:right}
+.ex.on{display:block;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.ex.g{background:color-mix(in srgb,var(--ok) 11%,var(--card))}.ex.r{background:color-mix(in srgb,var(--co) 9%,var(--card))}
+.ex b{font-family:Fredoka;direction:ltr;unicode-bidi:isolate}
+.blank{display:inline-block;min-width:70px;border-bottom:2px dashed var(--mute);text-align:center;color:var(--tl);font-weight:600}
+.bank{display:flex;flex-wrap:wrap;gap:6px;background:var(--card);border:1px dashed var(--tl);border-radius:14px;padding:10px;margin-bottom:12px;justify-content:center}
+.bank span{border:1px solid var(--line);border-radius:10px;padding:2px 12px;background:var(--bg)}
+.bank span.u{text-decoration:line-through;opacity:.45}
+.pics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;border-bottom:5px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.pq.ok{border-bottom-color:var(--ok)}.pq.no{border-bottom-color:var(--co)}
+.pq .im{background:#fff;border-radius:10px;aspect-ratio:1.25;display:grid;place-items:center;padding:4px}
+.pq img{max-width:100%;max-height:100%;object-fit:contain}
+.pq select,.pq input{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px;background:var(--bg);font-size:16px;text-align:center}
+.pq .ex{margin:0;font-size:13.5px;padding:4px 6px}
+@media(max-width:600px){.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.ops,.ex{margin-inline-start:0}}
+.end{margin-top:30px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.end b{font-size:34px;color:var(--tl)}
 </style>
 </head>
 <body>
-<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60"></canvas>
-
-<!-- HOME -->
-<style>
-.pass{background:var(--tl);color:#f7e7c2;border-radius:22px 28px 28px 22px;padding:clamp(22px,5vw,40px);position:relative;overflow:hidden;box-shadow:inset 16px 0 0 var(--tl2),0 26px 40px -24px var(--tl2);text-align:center}
-.pass::after{content:"";position:absolute;inset:12px 12px 12px 28px;border:2px solid rgba(247,231,194,.35);border-radius:16px;pointer-events:none}
-.crest{width:92px;height:92px;margin:4px auto 12px;border-radius:50%;border:3px solid var(--gd);display:grid;place-items:center;position:relative;animation:pop .7s cubic-bezier(.2,.9,.3,1.4)}
-.crest svg{width:62px;height:62px}
-.pass h1{font-size:clamp(34px,8vw,56px);letter-spacing:3px;color:var(--gd)}
-.pass .sub{margin:4px 0 0;opacity:.85;letter-spacing:2px;font-size:15px}
-.pass .ar{display:block;margin-top:8px;opacity:.85}
-.meta{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
-.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(247,231,194,.3);border-radius:12px;padding:6px 14px;font-size:15px}
-.meta b{color:var(--gd);font-size:20px}
-.page{background:var(--card) repeating-linear-gradient(transparent 0 35px,color-mix(in srgb,var(--line) 70%,transparent) 35px 36px);border:1px solid var(--line);border-radius:22px;margin-top:18px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.stp{position:relative;border:3px dashed var(--line);border-radius:18px;padding:14px 10px;background:var(--card);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s,border-color .2s;animation:up .45s both;min-height:170px}
-.stp:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--co)}
-.stp .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:700 24px Fredoka;color:#fff}
-.stp b{font-size:16.5px;line-height:1.15}.stp small{font:500 13.5px Tajawal;color:var(--mute);direction:rtl}
-.stp .cnt{font-size:13px;color:var(--mute)}
-.stamp{position:absolute;inset:auto 8px 8px auto;width:76px;height:76px;border-radius:50%;border:4px double var(--co);color:var(--co);display:grid;place-items:center;font:700 13px/1.05 Fredoka;transform:rotate(-10deg);background:color-mix(in srgb,var(--card) 70%,transparent);text-align:center}
-.stamp.slam{animation:slam .6s cubic-bezier(.2,.9,.3,1.3)}
-.go{display:block;margin:20px auto 0;border:0;border-radius:20px;padding:15px 34px;font:700 21px Fredoka;background:var(--co);color:#fff;box-shadow:0 6px 0 var(--co2)}
-.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--co2)}
-@media(max-width:640px){.page{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section id="home" class="screen on"><div class="wrap">
-  <div class="pass">
-    <div class="crest"><svg viewBox="0 0 64 64" fill="none" stroke="#ffb703" stroke-width="3"><circle cx="32" cy="32" r="20"/><path d="M12 32h40M32 12c7 6 7 34 0 40M32 12c-7 6-7 34 0 40"/></svg></div>
-    <h1>PASSPORT</h1><p class="sub">ENGLISH REVIEW · GRADE 5</p><span class="ar">جواز سفر المراجعة — اجمع الأختام الستة</span>
-    <div class="meta"><span>Stamps <b id="mS">0</b>/6</span><span>Points <b id="mP">0</b>/128</span></div>
-  </div>
-  <div class="page" id="stamps"></div>
-  <button class="go" id="goBtn">Start the journey ✈️</button>
-</div></section>
-
-<!-- LEVEL -->
-<style>
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar .in{max-width:880px;margin:auto;padding:10px 16px 8px;display:flex;align-items:center;gap:10px}
-.hb{border:0;background:var(--card);border:1px solid var(--line);border-radius:14px;width:44px;height:44px;font-size:20px}
-.lt{flex:1;line-height:1.2}.lt b{display:block;font-size:18px;color:var(--tl)}.lt small{color:var(--mute);font:500 13.5px Tajawal;direction:rtl;display:block}
-.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:600;white-space:nowrap;font-size:16px}
-.prog{display:flex;gap:2px;max-width:880px;margin:0 auto;padding:0 16px 8px}.prog i{flex:1;height:7px;border-radius:9px;background:var(--line);transition:background .3s}.prog i.ok{background:var(--ok)}.prog i.no{background:var(--bad)}.prog i.cur{background:var(--gd)}
-.tip{background:color-mix(in srgb,var(--gd) 16%,var(--card));border:1px solid color-mix(in srgb,var(--gd) 55%,transparent);border-radius:18px;margin-top:14px;overflow:hidden}
-.tip summary{cursor:pointer;padding:10px 14px;font:700 15.5px Tajawal;direction:rtl;list-style:none}.tip summary::-webkit-details-marker{display:none}
-.tip div{padding:0 16px 12px;font:500 15.5px/1.9 Tajawal;direction:rtl}
-.tip bdi{font-family:Fredoka;font-weight:600;color:var(--tl)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(16px,4vw,30px);margin-top:14px;box-shadow:0 16px 30px -26px var(--tl2);animation:pop .4s cubic-bezier(.2,.9,.3,1.25)}
-.qn{display:inline-block;background:var(--tl);color:#fff;border-radius:10px;padding:2px 10px;font-size:14px;margin-bottom:8px}
-.q{display:flex;gap:10px;align-items:flex-start;font:600 clamp(21px,4.4vw,27px)/1.4 Fredoka}
-.say{flex:none;border:0;width:44px;height:44px;border-radius:50%;background:var(--gd);font-size:19px;box-shadow:0 4px 0 #c78f00}
-.say:active{transform:translateY(3px);box-shadow:0 1px 0 #c78f00}
-.blank{display:inline-block;min-width:96px;border-bottom:3px dashed var(--co);color:var(--co);text-align:center;padding:0 4px}
-.blank.ok{border-bottom-style:solid;border-color:var(--ok);color:var(--ok);animation:yay .4s}
-.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-.op{border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:14px;font:600 21px Fredoka;min-height:64px;box-shadow:0 4px 0 var(--line);transition:transform .12s,border-color .2s;animation:up .35s both}
-.op:nth-child(2){animation-delay:.06s}
-.op:hover:not(:disabled){transform:translateY(-2px);border-color:var(--tl)}
-.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));box-shadow:0 4px 0 var(--ok);animation:yay .45s}
-.op.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,var(--card));box-shadow:0 4px 0 var(--bad);animation:no .45s}
-.op.dim{opacity:.45}.op:disabled{cursor:default}
-.op .tf{display:block;font-size:30px;line-height:1}
-.fb{display:none;margin-top:16px;border-radius:18px;padding:12px 14px;gap:10px;align-items:flex-start}
-.fb.on{display:flex;animation:up .3s}.fb.g{background:color-mix(in srgb,var(--ok) 13%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}.fb.r{background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
-.fb .em{font-size:24px;line-height:1.2}.fb b{font-size:17px}.fb p{margin:2px 0 0;font:500 15.5px/1.8 Tajawal;direction:rtl;color:var(--ink)}
-.nx{display:block;margin:16px auto 0;border:0;border-radius:18px;padding:13px 32px;font:700 19px Fredoka;background:var(--tl);color:#fff;box-shadow:0 5px 0 var(--tl2)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
-.ch{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:9px 14px;font:600 18px Fredoka;box-shadow:0 3px 0 var(--line)}
-.ch.sel{border-color:var(--co);background:color-mix(in srgb,var(--co) 12%,var(--card))}.ch.used{opacity:.3;pointer-events:none}.ch.bad{animation:no .45s;border-color:var(--bad)}
-/* un */
-.un{display:flex;align-items:center;justify-content:center;gap:4px;margin:18px 0 6px;min-height:96px}
-.un .w{font:700 clamp(40px,10vw,60px) Fredoka;color:var(--tl)}
-.un .pre{font:700 clamp(40px,10vw,60px) Fredoka;color:var(--co);display:none}
-.un.on .pre{display:inline;animation:slam .55s cubic-bezier(.2,.9,.3,1.3);transform:none}
-.unbtn{display:block;margin:6px auto;border:0;width:96px;height:96px;border-radius:50%;background:var(--co);color:#fff;font:700 30px Fredoka;box-shadow:0 7px 0 var(--co2),0 0 0 8px color-mix(in srgb,var(--co) 20%,transparent)}
-.unbtn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--co2)}
-.mean{text-align:center;color:var(--mute);font:500 16px Tajawal;direction:rtl}
-/* pictures */
-.pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
-.pc{position:relative;border:3px solid var(--line);border-radius:16px;background:#fff;padding:6px;aspect-ratio:1.25;transition:transform .15s}
-.pc img{width:100%;height:100%;object-fit:contain}
-.pc:hover{transform:scale(1.03)}.pc.ok{border-color:var(--ok);animation:yay .45s}.pc.bad{border-color:var(--bad);animation:no .45s}.pc:disabled{cursor:default}
-.pc .lb{position:absolute;inset:auto 4px 4px;background:var(--ok);color:#fff;border-radius:9px;font:600 13.5px Fredoka;padding:1px 4px;animation:pop .3s}
-@media(max-width:560px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* spell */
-.sp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:center}
-.sp .pic{background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px;aspect-ratio:1.25;display:grid;place-items:center}
-.sp .pic img{max-width:100%;max-height:100%;object-fit:contain}
-.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
-.slots i{width:42px;height:50px;border-bottom:4px solid var(--line);font:700 30px/50px Fredoka;text-align:center;font-style:normal;color:var(--tl)}
-.slots.ok i{color:var(--ok);border-color:var(--ok)}.slots.bad{animation:no .45s}.slots.bad i{color:var(--bad)}
-.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.tl{width:48px;height:52px;border:0;border-radius:12px;background:var(--gd);font:700 26px Fredoka;color:#3a2a00;box-shadow:0 4px 0 #c78f00;animation:pop .3s both}
-.tl.used{visibility:hidden}
-.mini{display:flex;gap:8px;justify-content:center;margin-top:12px}.mini button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-size:15px}
-@media(max-width:600px){.sp{grid-template-columns:1fr}.sp .pic{max-width:260px;margin:auto}.slots i{width:34px}}
-</style>
-<section id="lvl" class="screen">
-  <div class="bar"><div class="in"><button class="hb" id="homeB" aria-label="Passport">🛂</button><div class="lt"><b id="lN"></b><small id="lA"></small></div><span class="pill">⭐ <span id="lS">0</span></span></div><div class="prog" id="prog"></div></div>
-  <div class="wrap" style="padding-top:0"><details class="tip" id="tip" open><summary>📘 شرح سريع قبل ما تبدأ</summary><div id="tipT"></div></details><div class="card" id="card"></div></div>
-</section>
-
-<!-- RESULT -->
-<style>
-.res{max-width:640px;margin:30px auto;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 20px;text-align:center;position:relative}
-.big-stamp{width:150px;height:150px;margin:0 auto 14px;border-radius:50%;border:6px double var(--co);color:var(--co);display:grid;place-items:center;font:700 22px/1.1 Fredoka;transform:rotate(-10deg);animation:slam .7s cubic-bezier(.2,.9,.3,1.3)}
-.res h2{font-size:clamp(28px,6vw,40px);color:var(--tl)}
-.rv{display:grid;gap:8px;text-align:start;margin-top:18px}
-.ri{border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;border-inline-start:5px solid var(--bad)}
-.ri .a{color:var(--ok);font-weight:600}.ri p{margin:2px 0 0;font:500 14.5px Tajawal;direction:rtl;color:var(--mute)}
-.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.gh{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:13px 22px;font:600 18px Fredoka}
-</style>
-<section id="res" class="screen"><div class="wrap">
-  <div class="res"><div class="big-stamp" id="rStamp"></div><h2 id="rT"></h2><p class="ar" id="rM" style="color:var(--mute)"></p>
-  <div class="acts"><button class="go" id="rNext" style="margin:0">Next stamp →</button><button class="gh" id="rWrong">Practice my mistakes</button><button class="gh" id="rHome">🛂 Passport</button></div>
-  <div class="rv" id="rv"></div></div>
-</div></section>
-
+<div class="top"><div class="in"><h1>English Review · Grade 5<small>أجب على كل سؤال ليظهر الشرح تحته</small></h1><span class="sc"><b id="sOk">0</b> / <span id="sDone">0</span></span><button class="rs" id="reset">↺ من جديد</button></div><div class="bar"><i id="bar"></i></div></div>
+<main class="wrap" id="main"></main>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ---------- data (from the review sheet) ---------- */
 const MC=[
@@ -240,90 +155,44 @@ const LV=[
  {n:'Add “un”',ar:'أضف un للكلمة',ic:'un',c:'#8b5cf6',city:'TOKYO',max:20,tip:'<bdi>un-</bdi> بداية تُضاف للكلمة فتقلب معناها إلى <b>غير</b> أو <b>العكس</b>:<br><bdi>happy</bdi> سعيد ← <bdi>unhappy</bdi> غير سعيد · <bdi>lock</bdi> يقفل ← <bdi>unlock</bdi> يفتح القفل.<br>اضغط زر <b>un</b> لتختم الكلمة، ثم اختر معناها الجديد.'},
  {n:'Match the word with the picture',ar:'صِل الكلمة بالصورة',ic:'⇄',c:'#14a36b',city:'CAIRO',max:20,tip:'اضغط الكلمة ثم الصورة المناسبة لها. انتبه: <bdi>Cut</bdi> صورة السكين تقطع، و<bdi>Roll</bdi> صورة فرد العجين، و<bdi>Wifi</bdi> صورة جهاز الإنترنت (الراوتر).'},
  {n:'Write the word under the picture',ar:'اكتب الكلمة تحت الصورة',ic:'Aa',c:'#e5484d',city:'ROME',max:10,tip:'رتّب الحروف لتكتب الكلمة بالإنجليزي. صورة الطبّاخ والبخار تعني <bdi>smell</bdi> (يشمّ)، والسهم عند الشخص الطويل يعني <bdi>tall</bdi>.'}];
-let S={};try{S=JSON.parse(localStorage.getItem('en5')||'{}')}catch(e){}S.best=S.best||{};const save=()=>{try{localStorage.setItem('en5',JSON.stringify(S))}catch(e){}};
 
-/* ---------- fx ---------- */
-let AC;function tone(f,d,s=0,v=.12,t='triangle'){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+s);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+s+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+s);o.stop(AC.currentTime+s+d)}catch(e){}}
-const sOk=()=>{tone(587,.11);tone(784,.11,.08);tone(1175,.2,.16)},sBad=()=>tone(190,.26,0,.05,'square'),sTap=()=>tone(950,.04,0,.05,'sine'),sStamp=()=>{tone(90,.18,0,.25,'sine');tone(140,.12,.02,.15,'square')};
-function say(t,r=.85){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/_+|…/g,'blank'));u.lang='en-US';u.rate=r;speechSynthesis.speak(u)}catch(e){}}
-const fx=$('fx'),cx=fx.getContext('2d');let P=[];const fit=()=>{fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio};fit();addEventListener('resize',fit);
-const CO=['#0b5d6b','#ff6b4a','#ffb703','#14a36b','#8b5cf6'];
-function burst(x,y,n=40){if(reduce)return;const go=!P.length;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=3+Math.random()*8;P.push({x:x*devicePixelRatio,y:y*devicePixelRatio,vx:Math.cos(a)*s,vy:Math.sin(a)*s-7,r:3+Math.random()*4,c:CO[i%5],l:80,rt:Math.random()*6})}if(go)loop()}
-function loop(){cx.clearRect(0,0,fx.width,fx.height);P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.33;p.rt+=.15;cx.globalAlpha=Math.min(1,p.l/25);cx.save();cx.translate(p.x,p.y);cx.rotate(p.rt);cx.fillStyle=p.c;const r=p.r*devicePixelRatio;cx.fillRect(-r,-r/2,r*2.2,r);cx.restore()}if(P.length)requestAnimationFrame(loop)}
-const ctr=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
-
-/* ---------- home ---------- */
-function home(slamI){const tot=Object.values(S.best).reduce((a,b)=>a+b,0);$('mP').textContent=tot;$('mS').textContent=LV.filter((l,i)=>(S.best[i]||0)>=l.max*.6).length;
-$('stamps').innerHTML=LV.map((l,i)=>{const b=S.best[i]||0,got=b>=l.max*.6;return`<button class="stp" data-i="${i}" style="animation-delay:${i*.06}s"><span class="ic" style="background:${l.c}">${l.ic}</span><b>${l.n}</b><small>${l.ar}</small><span class="cnt">${b?`best ${b}/${l.max}`:`${l.max} questions`}</span>${got?`<span class="stamp ${slamI===i?'slam':''}">${l.city}<br>✓</span>`:''}</button>`}).join('');
-$('stamps').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>open(+b.dataset.i));show('home');if(slamI!==undefined)setTimeout(sStamp,150)}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
-$('goBtn').onclick=()=>{const n=LV.findIndex((l,i)=>(S.best[i]||0)<l.max*.6);open(n<0?0:n)};$('homeB').onclick=()=>home();$('rHome').onclick=()=>home();
-
-/* ---------- level engine ---------- */
-let L=0,items=[],pos=0,score=0,res=[],onlyIdx=null;
-function open(i,only){L=i;onlyIdx=only||null;const l=LV[i];$('lN').textContent=l.n;$('lA').textContent=l.ar;$('tipT').innerHTML=l.tip;$('tip').open=!only&&!S.best[i];score=0;pos=0;res=[];$('lS').textContent=0;show('lvl');
- const all=[MC,TF,CP,UN,null,WR][i];if(i===4){items=only||[0,1];}else items=only||all.map((_,k)=>k);
- dots();[mc,tf,cp,un,match,write][i]()}
-function dots(){const n=L===4?20:items.length;$('prog').innerHTML=Array.from({length:Math.min(n,40)},(_,k)=>`<i class="${res[k]===true?'ok':res[k]===false?'no':k===pos?'cur':''}"></i>`).join('')}
-function fbk(ok,head,ar){const f=$('fb');f.className='fb on '+(ok?'g':'r');f.innerHTML=`<span class="em">${ok?'🎯':'💡'}</span><div><b>${esc(head)}</b><p>${esc(ar)}</p></div>`}
-function mark(ok,el,n=1){res[pos]=ok;if(ok){score+=n;sOk();burst(...ctr(el),30)}else sBad();$('lS').textContent=score;dots()}
-function nextBtn(fn){const b=document.createElement('button');b.className='nx';b.textContent=pos<items.length-1?'Next →':'Finish ✓';b.onclick=fn;$('card').append(b);b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
-function step(render){pos++;if(pos<items.length){dots();render()}else finish()}
-
-/* 1 MCQ */
-function mc(){const k=items[pos],[q,a,b,ans,e]=MC[k];
- $('card').innerHTML=`<span class="qn">${k+1} / 34</span><div class="q"><button class="say" aria-label="Listen">🔊</button><span>${esc(q).replace(/…/,'<span class="blank" id="bl">?</span>')}</span></div><div class="ops">${[a,b].map((o,i)=>`<button class="op" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
- $('card').querySelector('.say').onclick=()=>say(q);
- const B=[...$('card').querySelectorAll('.op')];B.forEach(btn=>btn.onclick=()=>{B.forEach(x=>x.disabled=true);const ok=+btn.dataset.i===ans;btn.classList.add(ok?'ok':'bad');if(!ok)B[ans].classList.add('ok');else B[1-ans].classList.add('dim');const bl=$('bl');const right=[a,b][ans];if(bl){bl.textContent=right;bl.classList.add('ok')}mark(ok,btn);fbk(ok,ok?'Correct!':'The answer is: '+right,e);say(q.includes('…')?q.replace('…',right):right);nextBtn(()=>step(mc))})}
-/* 2 TF */
-function tf(){const k=items[pos],[s,t,e]=TF[k];
- $('card').innerHTML=`<span class="qn">${k+1} / 34</span><div class="q"><button class="say" aria-label="Listen">🔊</button><span>${esc(s)}</span></div><div class="ops">${['True','False'].map((o,i)=>`<button class="op" data-v="${1-i}"><span class="tf" style="color:${i?'var(--bad)':'var(--ok)'}">${i?'✗':'✓'}</span>${o}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
- $('card').querySelector('.say').onclick=()=>say(s);say(s);
- const B=[...$('card').querySelectorAll('.op')];B.forEach(btn=>btn.onclick=()=>{B.forEach(x=>x.disabled=true);const ok=+btn.dataset.v===t;btn.classList.add(ok?'ok':'bad');if(!ok)B.find(x=>+x.dataset.v===t).classList.add('ok');mark(ok,btn);fbk(ok,(ok?'Correct! ':'')+'It is '+(t?'TRUE':'FALSE')+'.',e);nextBtn(()=>step(tf))})}
-/* 3 complete */
-function cp(){const k=items[pos],[s,w,e]=CP[k];const usedBefore=items.slice(0,pos).map(j=>CP[j][1]).filter((_,j)=>res[j]);
- $('card').innerHTML=`<span class="qn">${k+1} / 10</span><div class="q"><button class="say" aria-label="Listen">🔊</button><span>${esc(s).replace('___','<span class="blank" id="bl">?</span>')}</span></div><div class="chips">${BANK.map(b=>`<button class="ch ${usedBefore.includes(b)?'used':''}" data-w="${b}">${b}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
- $('card').querySelector('.say').onclick=()=>say(s.replace('___',w));let tries=0;
- $('card').querySelectorAll('.ch').forEach(c=>c.onclick=()=>{if($('bl').classList.contains('ok'))return;if(c.dataset.w===w){$('bl').textContent=w;$('bl').classList.add('ok');c.classList.add('used');mark(!tries,$('bl'));if(tries)res[pos]=false;fbk(true,s.replace('___',w),e);say(s.replace('___',w));nextBtn(()=>step(cp))}else{tries++;c.classList.remove('bad');void c.offsetWidth;c.classList.add('bad');sBad();fbk(false,'Try again!','اقرأ الجملة: هل الناقص شخص أم مكان أم شيء؟')}})}
-/* 4 un */
-function un(){const k=items[pos],[w,m1,m2]=UN[k];const wrong=shuf(UN.filter((_,j)=>j!==k)).slice(0,1)[0][2];const opts=shuf([m2,m1,wrong]);
- $('card').innerHTML=`<span class="qn">${k+1} / 20</span><div class="un" id="uw"><span class="pre">un</span><span class="w">${w}</span></div><p class="mean" id="mn">${w} = ${m1}</p><button class="unbtn" id="ub" aria-label="Add un">un</button><p class="mean">اضغط الختم 👆</p>`;
- say(w);$('ub').onclick=()=>{$('uw').classList.add('on');sStamp();burst(...ctr($('uw')),20);say('un'+w);
-  $('card').innerHTML=`<span class="qn">${k+1} / 20</span><div class="un on"><span class="pre" style="animation:none">un</span><span class="w">${w}</span></div><p class="mean">${w} = ${m1} &nbsp;←&nbsp; <b>un${w}</b> = ؟</p><div class="ops" style="grid-template-columns:1fr">${opts.map(o=>`<button class="op ar" data-o="${esc(o)}" style="font-family:Tajawal">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
-  const B=[...$('card').querySelectorAll('.op')];B.forEach(btn=>btn.onclick=()=>{B.forEach(x=>x.disabled=true);const ok=btn.dataset.o===m2;btn.classList.add(ok?'ok':'bad');if(!ok)B.find(x=>x.dataset.o===m2).classList.add('ok');mark(ok,btn);fbk(ok,`un${w} = ${m2}`,`un + ${w} (${m1}) ← un${w} (${m2})`);nextBtn(()=>step(un))})}}
-/* 5 match: items = sets [0,1]; 10 words each */
-function match(){const set=items[pos],D=set?M2:M1;let sel=null,done=0;const miss=new Set();
- $('card').innerHTML=`<span class="qn">Set ${set+1} of 2</span><div class="q" style="font-size:20px">Tap a word, then tap its picture.</div><div class="chips">${shuf(D).map(d=>`<button class="ch" data-id="${d[0]}">${d[1]}</button>`).join('')}</div><div class="pg">${ORDER[set].map(id=>`<button class="pc" data-id="${id}"><img src="img/${id}.png" alt=""></button>`).join('')}</div><div class="fb" id="fb"></div>`;
- const W=[...$('card').querySelectorAll('.ch')];W.forEach(c=>c.onclick=()=>{W.forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;sTap();say(c.textContent)});
- $('card').querySelectorAll('.pc').forEach(p=>p.onclick=()=>{if(p.disabled)return;if(!sel){fbk(false,'Choose a word first ☝️','اختر كلمة أولًا ثم الصورة');return}const id=sel.dataset.id,d=D.find(x=>x[0]===id);
-  if(p.dataset.id===id){p.classList.add('ok');p.disabled=true;p.insertAdjacentHTML('beforeend',`<span class="lb">${d[1]}</span>`);sel.classList.add('used');sel.classList.remove('sel');sel=null;done++;const ok=!miss.has(id);res[set*10+done-1]=ok;if(ok)score++;$('lS').textContent=score;sOk();burst(...ctr(p),18);fbk(true,d[1],d[2]);dotsM();
-   if(done===10)nextBtn(()=>step(match))}
-  else{miss.add(id);p.classList.remove('bad');void p.offsetWidth;p.classList.add('bad');sBad();fbk(false,'Not this one!','انظر للصورة جيدًا: '+d[1]+' = '+d[2])}})}
 const ORDER=[['key','cut','apple','wifi','book','roll','pizza','waiter','pen','airport'],['cup','house','chair','moon','star','umbrella','ball','tree','heart','door']];
-function dotsM(){$('prog').innerHTML=Array.from({length:20},(_,k)=>`<i class="${res[k]===true?'ok':res[k]===false?'no':''}"></i>`).join('')}
-/* 6 write (spell with tiles) */
-function write(){const k=items[pos],[id,w,ar]=WR[k];let typed=[];let tries=0;
- $('card').innerHTML=`<span class="qn">${k+1} / 10</span><div class="sp"><div class="pic"><img src="img/${id}.png" alt="picture ${k+1}"></div><div><div class="slots" id="sl">${[...w].map(()=>'<i></i>').join('')}</div><div class="tiles" id="tl">${shuf([...w]).map((c,i)=>`<button class="tl" data-c="${c}" style="animation-delay:${i*.04}s">${c}</button>`).join('')}</div><div class="mini"><button id="bk">⌫ back</button><button id="hn">💡 hint</button></div></div></div><div class="fb" id="fb"></div>`;
- const T=[...$('tl').children],sl=[...$('sl').children];const draw=()=>sl.forEach((s,i)=>s.textContent=typed[i]?typed[i].dataset.c:'');
- T.forEach(t=>t.onclick=()=>{if(typed.length>=w.length||t.classList.contains('used'))return;sTap();t.classList.add('used');typed.push(t);draw();if(typed.length===w.length){const got=typed.map(x=>x.dataset.c).join('');if(got===w){$('sl').classList.add('ok');T.forEach(x=>x.disabled=true);mark(!tries,$('sl'));if(tries)res[pos]=false;fbk(true,w,ar);say(w);nextBtn(()=>step(write))}else{tries++;$('sl').classList.remove('bad');void $('sl').offsetWidth;$('sl').classList.add('bad');sBad();fbk(false,'Not quite — try again!','الحروف صحيحة لكن الترتيب لا. اضغط back أو hint');setTimeout(()=>{typed.forEach(x=>x.classList.remove('used'));typed=[];draw();$('sl').classList.remove('bad')},900)}}});
- $('bk').onclick=()=>{const t=typed.pop();if(t){t.classList.remove('used');draw()}};
- $('hn').onclick=()=>{tries++;typed.forEach(x=>x.classList.remove('used'));typed=[];const t=T.find(x=>x.dataset.c===w[0]&&!x.classList.contains('used'));if(t)t.click();say(w,.6)}}
 
-/* ---------- finish ---------- */
-function finish(){const l=LV[L],max=onlyIdx?(L===4?onlyIdx.length*10:onlyIdx.length):l.max;const pct=score/max;
- if(!onlyIdx){S.best[L]=Math.max(S.best[L]||0,score);save()}
- const stamped=!onlyIdx&&score>=l.max*.6;show('res');$('rStamp').innerHTML=stamped?`${l.city}<br>✓ ${score}/${max}`:`${score}/${max}`;$('rStamp').style.borderColor=$('rStamp').style.color=stamped?'var(--co)':'var(--mute)';
- if(stamped||pct>=.6){sStamp();setTimeout(()=>burst(innerWidth/2,innerHeight/3,100),200)}
- $('rT').textContent=pct===1?'Perfect! 🏆':pct>=.8?'Excellent! 🌟':pct>=.6?'Good job! 👏':'Keep practicing 💪';
- $('rM').textContent=pct>=.6?(onlyIdx?'أحسنت، صححت أخطاءك!':'حصلت على ختم '+l.city+' في جوازك!'):'تحتاج ٦٠٪ على الأقل للختم. راجع أخطاءك بالأسفل ثم جرّب مرة ثانية.';
- const wrong=[];
- if(L===4){res.forEach((r,i)=>{if(r===false){const set=i<10?0:1;if(!wrong.includes(set))wrong.push(set)}})}else res.forEach((r,i)=>{if(r===false)wrong.push(items[i])});
- const D=[MC,TF,CP,UN,null,WR][L];
- $('rv').innerHTML=L===4?'':wrong.map(k=>{const d=D[k];const line=L===0?[d[0].includes('…')?d[0].replace('…',d[1+d[3]]):d[0]+' → '+d[1+d[3]],d[4]]:L===1?[d[0]+' → '+(d[1]?'True':'False'),d[2]]:L===2?[d[0].replace('___',d[1]),d[2]]:L===3?['un'+d[0]+' = '+d[2],d[0]+' = '+d[1]]:[d[1],d[2]];return`<div class="ri"><span class="a">${esc(line[0])}</span><p>${esc(line[1])}</p></div>`}).join('');
- $('rWrong').style.display=wrong.length?'':'none';$('rWrong').onclick=()=>open(L,wrong);
- $('rNext').textContent=L<5?'Next stamp →':'🛂 See my passport';$('rNext').onclick=()=>L<5?open(L+1):home(stamped?L:undefined)}
-addEventListener('keydown',e=>{if(e.key==='Enter'){const b=document.querySelector('#lvl.on .nx');if(b)b.click()}});
-home();
+const TOTAL=MC.length+TF.length+CP.length+UN.length+M1.length+M2.length+WR.length;
+let ok=0,done=0;
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/_+|…/g,'blank'));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function tally(good,card){done++;if(good)ok++;card.classList.add(good?'ok':'no');$('sOk').textContent=ok;$('sDone').textContent=done;$('bar').style.width=(done/TOTAL*100)+'%';if(done===TOTAL)endBox()}
+function ex(card,good,txt){const e=card.querySelector('.ex');e.className='ex on '+(good?'g':'r');e.innerHTML=(good?'✅ ':'❌ ')+txt}
+const sec=(t,ar,lesson)=>`<section class="sec"><h2>${t}</h2><div class="ar h">${ar}</div>${lesson?`<div class="lesson">${lesson}</div>`:''}`;
+function render(){let h='';
+ h+=sec('1. Circle the correct answer','اختر الإجابة الصحيحة','<bdi>Who</bdi> = مَن (شخص) · <bdi>Where</bdi> = أين (مكان) · <bdi>When</bdi> = متى (وقت) · <bdi>What</bdi> = ماذا (شيء)');
+ MC.forEach((d,i)=>{h+=`<div class="q" data-t="mc" data-i="${i}"><div class="qt"><span class="n">${i+1}.</span><span>${esc(d[0]).replace('…','<span class="blank">……</span>')}</span><button class="say" data-say="${esc(d[0])}" aria-label="Listen">🔊</button></div><div class="ops">${[d[1],d[2]].map((o,j)=>`<button class="op" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="ex"></div></div>`});
+ h+='</section>'+sec('2. True or False','صح أم خطأ','<bdi>he / she / it → is</bdi> · <bdi>they / we / you → are</bdi><br><b>Action verb</b> = فعل حركة نشوفه: <bdi>run, jump, swim</bdi> (أما <bdi>love</bdi> فشعور)');
+ TF.forEach((d,i)=>{h+=`<div class="q" data-t="tf" data-i="${i}"><div class="qt"><span class="n">${i+1}.</span><span>${esc(d[0])}</span><button class="say" data-say="${esc(d[0])}" aria-label="Listen">🔊</button></div><div class="ops"><button class="op" data-v="1">✓ True</button><button class="op" data-v="0">✗ False</button></div><div class="ex"></div></div>`});
+ h+='</section>'+sec('3. Complete with the correct word','أكمل بالكلمة المناسبة')+`<div class="bank" id="bank">${BANK.map(b=>`<span data-b="${b}">${b}</span>`).join('')}</div>`;
+ CP.forEach((d,i)=>{h+=`<div class="q" data-t="cp" data-i="${i}"><div class="qt"><span class="n">${i+1}.</span><span>${esc(d[0]).replace('___','<span class="blank">……</span>')}</span></div><div class="ops">${BANK.map(b=>`<button class="op" data-w="${b}">${b}</button>`).join('')}</div><div class="ex"></div></div>`});
+ h+='</section>'+sec('4. Add “un” to the following words','أضف un للكلمة واختر معناها الجديد','<bdi>un-</bdi> تقلب المعنى إلى <b>غير</b> أو <b>العكس</b>: <bdi>happy</bdi> سعيد ← <bdi>unhappy</bdi> غير سعيد · <bdi>lock</bdi> يقفل ← <bdi>unlock</bdi> يفتح القفل');
+ UN.forEach((d,i)=>{const wrong=shuf(UN.filter((_,j)=>j!==i))[0][2];h+=`<div class="q" data-t="un" data-i="${i}"><div class="qt"><span class="n">${i+1}.</span><span>${d[0]} → <b>un</b>${d[0]} = ?</span><button class="say" data-say="un${d[0]}" aria-label="Listen">🔊</button></div><div class="ops">${shuf([d[2],d[1],wrong]).map(o=>`<button class="op ar" data-m="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="ex"></div></div>`});
+ const pics=(D,order,t)=>`<div class="pics">${order.map(id=>{const d=D.find(x=>x[0]===id);return`<div class="pq" data-t="${t}" data-id="${id}"><div class="im"><img src="img/${id}.png" alt=""></div>${t==='wr'?`<input placeholder="write…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Word for picture">`:`<select aria-label="Choose the word"><option value="">— choose —</option>${D.map(x=>`<option>${x[1]}</option>`).join('')}</select>`}<div class="ex"></div></div>`}).join('')}</div>`;
+ h+='</section>'+sec('5. Match the number with the right image','اختر الكلمة المناسبة لكل صورة')+pics(M1,ORDER[0],'m1')+'<div style="height:12px"></div>'+pics(M2,ORDER[1],'m2');
+ h+='</section>'+sec('6. Write the correct word below the correct picture','اكتب الكلمة تحت الصورة ثم اضغط Enter')+`<div class="bank">${WR.map(w=>`<span>${w[1]}</span>`).join('')}</div>`+pics(WR,WR.map(w=>w[0]),'wr')+'</section><div id="endBox"></div>';
+ $('main').innerHTML=h;wire()}
+function wire(){
+ document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+ document.querySelectorAll('.q').forEach(card=>{const t=card.dataset.t,i=+card.dataset.i,B=[...card.querySelectorAll('.op')];
+  B.forEach(b=>b.onclick=()=>{let good,txt,right;
+   if(t==='mc'){const d=MC[i];good=+b.dataset.j===d[3];right=B[d[3]];txt=(good?'':'الصحيح: <b>'+esc(d[1+d[3]])+'</b> — ')+esc(d[4]);const bl=card.querySelector('.blank');if(bl)bl.textContent=d[1+d[3]]}
+   if(t==='tf'){const d=TF[i];good=+b.dataset.v===d[1];right=B.find(x=>+x.dataset.v===d[1]);txt=(good?'':'الصحيح: <b>'+(d[1]?'True':'False')+'</b> — ')+esc(d[2])}
+   if(t==='cp'){const d=CP[i];good=b.dataset.w===d[1];right=B.find(x=>x.dataset.w===d[1]);txt=(good?'':'الصحيح: <b>'+d[1]+'</b> — ')+esc(d[2]);card.querySelector('.blank').textContent=d[1];document.querySelector(`#bank [data-b="${d[1]}"]`)?.classList.add('u')}
+   if(t==='un'){const d=UN[i];good=b.dataset.m===d[2];right=B.find(x=>x.dataset.m===d[2]);txt=`<b>un${d[0]}</b> = ${esc(d[2])} (لأن <b>${d[0]}</b> = ${esc(d[1])})`}
+   B.forEach(x=>{x.disabled=true;if(x!==b&&x!==right)x.classList.add('dim')});b.classList.add(good?'ok':'bad');right.classList.add('ok');ex(card,good,txt);tally(good,card)})});
+ document.querySelectorAll('.pq').forEach(card=>{const t=card.dataset.t,id=card.dataset.id,D=t==='m1'?M1:t==='m2'?M2:WR,d=D.find(x=>x[0]===id);
+  const check=v=>{const good=v.trim().toLowerCase()===d[1].toLowerCase();ex(card,good,(good?'':'<b>'+d[1]+'</b> — ')+esc(d[2]));tally(good,card);say(d[1])};
+  const sel=card.querySelector('select');if(sel)sel.onchange=()=>{if(!sel.value)return;sel.disabled=true;check(sel.value)};
+  const inp=card.querySelector('input');if(inp){const go=()=>{if(!inp.value.trim()||inp.disabled)return;inp.disabled=true;check(inp.value)};inp.onkeydown=e=>{if(e.key==='Enter')go()};inp.onblur=go}})}
+function endBox(){$('endBox').innerHTML=`<div class="end"><b>${ok} / ${TOTAL}</b><p class="ar" style="text-align:center">${ok/TOTAL>=.9?'ممتاز! أنت جاهز للاختبار 🌟':ok/TOTAL>=.7?'جيد جدًا، راجع الأسئلة الحمراء مرة ثانية':'راجع الشرح تحت الأسئلة الحمراء ثم اضغط «من جديد»'}</p></div>`}
+$('reset').onclick=()=>{ok=0;done=0;$('sOk').textContent=0;$('sDone').textContent=0;$('bar').style.width=0;render();scrollTo(0,0)};
+render();
 }
 </script>
 </body>
