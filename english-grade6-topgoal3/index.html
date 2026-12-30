@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Top Goal 3 · Model A</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear, calm worksheet — answer, then learn why
+   IDEA: the review sheet itself, made alive: every question opens its explanation when answered
+   PICTURE: the sheet's own pictures in the match and write sections
+   COLOUR and TYPE: deep teal ink, coral for mistakes, green for correct on warm paper; Fredoka + Tajawal
+   LAYOUT: one column, sections stacked, sticky score bar */
+:root{color-scheme:light dark;--tl:#0b5d6b;--co:#e5484d;--ok:#14a36b;--gd:#ffb703;--bg:light-dark(#fbf6ec,#0b1a1d);--card:light-dark(#fff,#13272b);--ink:light-dark(#10303a,#e7f4f6);--mute:light-dark(#5f7a80,#9db7bc);--line:light-dark(#eadfcb,#24454b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Fredoka,Tajawal,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.ar{font-family:Tajawal,sans-serif;direction:rtl;text-align:right}
+.wrap{max-width:820px;margin:auto;padding:0 14px 60px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:820px;margin:auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top h1{flex:1;font-size:19px;color:var(--tl);margin:0;line-height:1.2}.top h1 small{display:block;font:500 13px Tajawal;color:var(--mute)}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:600;white-space:nowrap}.sc b{color:var(--ok)}
+.rs{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;font-size:14px}
+.bar{height:6px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.sec{margin-top:26px}
+.sec h2{font-size:22px;margin:0 0 4px;color:var(--tl)}
+.sec .ar.h{color:var(--mute);font-size:15px;margin-bottom:10px}
+.lesson{background:color-mix(in srgb,var(--gd) 15%,var(--card));border:1px solid color-mix(in srgb,var(--gd) 55%,transparent);border-radius:14px;padding:10px 14px;font:500 15px/1.9 Tajawal;direction:rtl;margin-bottom:12px}
+.lesson bdi{font-family:Fredoka;font-weight:600;color:var(--tl)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;border-inline-start:5px solid var(--line);transition:border-color .3s}
+.q.ok{border-inline-start-color:var(--ok)}.q.no{border-inline-start-color:var(--co)}
+.qt{display:flex;gap:8px;align-items:baseline;font-weight:500}
+.qt .n{flex:none;color:var(--mute);font-size:15px;min-width:26px}
+.say{flex:none;border:0;background:none;font-size:16px;padding:0 4px;opacity:.7}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 34px}
+.op{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:7px 16px;font-weight:500;min-height:42px;transition:border-color .2s}
+.op:hover:not(:disabled){border-color:var(--tl)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.op.bad{border-color:var(--co);background:color-mix(in srgb,var(--co) 11%,var(--card));animation:no .4s}
+.op:disabled{cursor:default}.op.dim{opacity:.45}
+@keyframes no{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.ex{display:none;margin:10px 0 0 34px;padding:8px 12px;border-radius:12px;font:500 15.5px/1.8 Tajawal;direction:rtl;text-align:right}
+.ex.on{display:block;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.ex.g{background:color-mix(in srgb,var(--ok) 11%,var(--card))}.ex.r{background:color-mix(in srgb,var(--co) 9%,var(--card))}
+.ex b{font-family:Fredoka;direction:ltr;unicode-bidi:isolate}
+.blank{display:inline-block;min-width:70px;border-bottom:2px dashed var(--mute);text-align:center;color:var(--tl);font-weight:600}
+.bank{display:flex;flex-wrap:wrap;gap:6px;background:var(--card);border:1px dashed var(--tl);border-radius:14px;padding:10px;margin-bottom:12px;justify-content:center}
+.bank span{border:1px solid var(--line);border-radius:10px;padding:2px 12px;background:var(--bg)}
+.bank span.u{text-decoration:line-through;opacity:.45}
+.pics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;border-bottom:5px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.pq.ok{border-bottom-color:var(--ok)}.pq.no{border-bottom-color:var(--co)}
+.pq .im{background:#fff;border-radius:10px;aspect-ratio:1.25;display:grid;place-items:center;padding:4px}
+.pq img{max-width:100%;max-height:100%;object-fit:contain}
+.pq select,.pq input{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px;background:var(--bg);font-size:16px;text-align:center}
+.pq .ex{margin:0;font-size:13.5px;padding:4px 6px}
+@media(max-width:600px){.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.ops,.ex{margin-inline-start:0}}
+.end{margin-top:30px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.end b{font-size:34px;color:var(--tl)}
+.pic{width:110px;height:70px;background:#fff;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;padding:4px;margin:8px 0 0 34px}.pic img{max-width:100%;max-height:100%;object-fit:contain}
+.dict{display:flex;gap:8px;align-items:center;margin:10px 0 0 34px;flex-wrap:wrap}.dict input{flex:1;min-width:140px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:18px}.dict .say{font-size:22px;opacity:1;background:var(--gd);border-radius:50%;width:46px;height:46px}.chk{border:0;background:var(--tl);color:#fff;border-radius:12px;padding:9px 16px;font-weight:600}
+@media(max-width:600px){.pic,.dict{margin-inline-start:0}}
+.ph{font-size:16px;margin:22px 0 8px;color:var(--tl)}.box{border:1.5px dashed var(--tl);border-radius:12px;padding:8px 12px;margin:6px 0 12px;text-align:center;font-weight:600;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 12px;transition:.2s}.chip.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.psg{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gd);border-radius:14px;padding:12px 14px;margin:0 0 12px;line-height:1.7}.psg p{margin:6px 0 0}
+.pic{width:130px;height:110px}
+.lw{font-size:20px;font-weight:600;letter-spacing:.5px}.li{width:38px;height:40px;margin:0 3px;text-align:center;font:inherit;font-size:20px;border:2px solid var(--tl);border-radius:10px;background:var(--bg);color:var(--ink)}.li.g{border-color:var(--ok);background:#14a36b22}.li.r{border-color:var(--co);background:#e5484d22}
+.wr textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);line-height:1.6}
+.cnt{display:flex;justify-content:space-between;font-size:14px;margin:6px 0 10px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><h1>Top Goal 3<small>Model A · Grade 6 · أجيبي على كل سؤال ليظهر الشرح تحته</small></h1><span class="sc"><b id="sOk">0</b> / <span id="sDone">0</span></span><button class="rs" id="reset">↺ من جديد</button></div><div class="bar"><i id="bar"></i></div></div>
+<main class="wrap" id="main"></main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCD';
+const M=(q,o,a,e,img)=>({k:'m',q,o,a,e,img});
+const W=(q,re,m,e,img)=>({k:'w',q,re,m,e,img});
+const C=(w,a,e,img)=>({k:'c',w,a,e,img});
+const MB=['I like classical music.','For two years.','They put out fires.','I collect stamps.'];
+const RS=['There is a little milk.','It takes sick people to the hospital.','It is a swan.'];
+const VB=['extinct','firefighter','journey','nest'];
+const WB=['rocket','pharmacy','knife','concert'];
+const S=[
+{id:'gen',t:'I. General Questions',ar:'أسئلة عامة',parts:[
+ {h:'A. Choose the correct answer.',it:[
+  M('Where do camels live?',['In the desert.','In the ocean.','In a nest.'],0,'الجمل يعيش في <b>الصحراء desert</b>. ocean محيط، nest عش الطيور.'),
+  M('What can cover a small cut?',['A spoon.','A bandage.','A drum.'],1,'cut جرح صغير، يغطيه <b>bandage</b> لاصق طبي.'),
+  M('Who travels into space?',['A firefighter.','A police officer.','An astronaut.'],2,'<b>astronaut</b> رائد فضاء يسافر إلى space. firefighter رجل إطفاء.'),
+  M('What do you use to eat soup?',['A knife.','A spoon.','A comb.'],1,'الشوربة نأكلها بـ <b>spoon</b> ملعقة. knife سكين، comb مشط.'),
+  M('Which animal has eight arms?',['An eagle.','A camel.','An octopus.'],2,'eight arms ثماني أذرع ← <b>octopus</b> الأخطبوط. eagle نسر.'),
+  M('Where can you buy medicine?',['At a pharmacy.','At a concert.','At a pond.'],0,'medicine دواء ← نشتريه من <b>pharmacy</b> الصيدلية. concert حفلة، pond بركة.')]},
+ {h:'B. Match the questions with the answers.',it:[
+  M('What do firefighters do?',MB,2,'What do … do? يسأل عن العمل ← <b>They put out fires</b> يطفئون الحرائق.'),
+  M('What is your favorite music genre?',MB,0,'music genre نوع الموسيقى ← <b>classical music</b> موسيقى كلاسيكية.'),
+  M('How long have you played chess?',MB,1,'How long كم المدة؟ ← <b>For two years</b> منذ سنتين.'),
+  M('What do you like to collect?',MB,3,'collect يجمع ← <b>I collect stamps</b> أجمع الطوابع.')]},
+ {h:'C. Answer the following questions.',tip:'اكتبي جملة كاملة، ثم اضغطي «تحقّق». يكفي أن تحتوي إجابتك الكلمة المهمة.',it:[
+  W('Where do swans swim?',/pond|lake|river|water|sea/,'Swans swim in ponds and lakes.','swan البجعة تسبح في <b>pond</b> البركة أو lake البحيرة.'),
+  W('Name one musical instrument.',/violin|drum|piano|guitar|oud|flute|trumpet|harp|saxophone|cello|keyboard|tabla/,'The violin.','أمثلة: <b>violin</b> كمان، drum طبل، piano، guitar، oud عود.')]}]},
+{id:'wr',t:'II. Guided Composition',ar:'التعبير الموجّه — اكتبي فقرة لا تقل عن 30 كلمة',write:1},
+{id:'rd',t:'III. Reading Comprehension',ar:'الفهم القرائي',parts:[
+ {h:'A. Match the sentences to the pictures.',it:[
+  M('Picture A',RS,2,'الصورة طائر أبيض يسبح ← <b>It is a swan</b>.','swan'),
+  M('Picture B',RS,0,'كأس فيه قليل من الحليب ← <b>There is a little milk</b>.','milk'),
+  M('Picture C',RS,1,'ambulance سيارة إسعاف ← <b>takes sick people to the hospital</b>.','ambulance')]},
+ {h:'B. Read the passage and choose the correct answers.',passage:1,it:[
+  M('What is the passage mainly about?',['A school music club','A desert trip','A restaurant'],0,'العنوان والقصة كلها عن نادي موسيقى في المدرسة ← <b>A school music club</b>.'),
+  M('How long has Hala played the violin?',['One month','Two years','One week'],1,'في النص: <i>She has played the violin for <b>two years</b></i>.'),
+  M('When do the girls practice?',['Friday','Tuesday','Monday'],2,'في النص: <i>They practice together every <b>Monday</b></i>.'),
+  M('Where did they play last week?',['At a festival','At a hospital','At home'],0,'في النص: <i>they played at a school <b>festival</b></i>.'),
+  M('How did Hala feel at first?',['Angry','Nervous','Bored'],1,'في النص: <i>Hala was <b>nervous</b> at first</i> متوترة.')]},
+ {h:'C. Answer the questions about the passage.',tip:'ارجعي للنص وانسخي الجزء المناسب في جملة كاملة.',it:[
+  W('What instrument does Sara play?',/drum/,'Sara plays the drum.','في النص: <i>Her friend Sara plays the <b>drum</b></i>.'),
+  W('When did Hala join the club?',/last month/,'She joined the club last month.','في النص: <i><b>Last month</b>, Hala joined a new music club</i>.'),
+  W('What does Hala want to do next year?',/learn.*instrument/,'She wants to learn a new instrument.','في النص: <i>She wants to <b>learn a new instrument</b> next year</i>.')]}]},
+{id:'gr',t:'IV. Grammar',ar:'القواعد',lesson:'<b>المبني للمجهول:</b> <bdi>are + V3</bdi> (<bdi>seen, found, laid</bdi>) · <b>a few</b> مع المعدود و <b>a little</b> مع غير المعدود · <b>for</b> + مدة و <b>since</b> + بداية',parts:[
+ {h:'A. Choose the correct answer.',it:[
+  M('Butterflies are … in gardens.',['see','seen','sees'],1,'مبني للمجهول: <b>are + التصريف الثالث</b> ← are <b>seen</b>.'),
+  M('A pond is … swans swim.',['where','who','which'],0,'نستخدم <b>where</b> مع الأماكن. who للأشخاص، which للأشياء.'),
+  M('If you rest, you … better tomorrow.',['felt','will feel','feeling'],1,'الجملة الشرطية الأولى: <bdi>If + مضارع ، will + فعل</bdi> ← <b>will feel</b>.'),
+  M('Add … salt to the soup.',['a little','a few','many'],0,'salt ملح غير معدود ← <b>a little</b>. a few و many للمعدود.'),
+  M('How long … you played chess?',['have','has','is'],0,'المضارع التام مع <b>you</b> ← <b>have</b> + played. has مع he/she/it.'),
+  M('I was reading when the phone ….',['rings','rang','ringing'],1,'حدث مستمر في الماضي قطعه حدث قصير ← <b>rang</b> (ماضي ring).')]},
+ {h:'B. Complete using the correct word in brackets.',it:[
+  M('She has played the drums … 2023.',['for','since'],1,'2023 نقطة بداية ← <b>since</b>. for مع المدة مثل for two years.'),
+  M('I added … strawberries.',['a few','a little'],0,'strawberries معدودة (جمع) ← <b>a few</b>.')]},
+ {h:'C. Complete or correct as shown.',tip:'اكتبي الكلمات الناقصة فقط، أو الجملة كاملة.',it:[
+  W('Birds ______ (find) in forests.',/are found/,'are found','الطيور <b>تُوجد</b> في الغابات ← مبني للمجهول: <b>are found</b>.'),
+  W('The astronaut ______ (travel) when we called her.',/was travel?ling/,'was travelling','حدث مستمر في الماضي قطعه when we called ← <b>was travelling</b> (أو traveling).'),
+  W('The eggs are lay by birds. (Correct: lay)',/laid/,'The eggs are laid by birds.','بعد <b>are</b> في المبني للمجهول نستخدم التصريف الثالث: lay → <b>laid</b>.')]}]},
+{id:'vc',t:'V. Vocabulary',ar:'المفردات',parts:[
+ {h:'A. Write the words under the pictures.',bank:'octopus - soap - satellite - chess - butterfly - astronaut',it:[
+  W('',/^butterfly$/,'butterfly','<b>butterfly</b> فراشة.','butterfly'),
+  W('',/^soap$/,'soap','<b>soap</b> صابون.','soap'),
+  W('',/^chess$/,'chess','<b>chess</b> الشطرنج.','chess'),
+  W('',/^astronaut$/,'astronaut','<b>astronaut</b> رائدة فضاء.','astronaut'),
+  W('',/^octopus$/,'octopus','<b>octopus</b> أخطبوط.','octopus'),
+  W('',/^satellite$/,'satellite','<b>satellite</b> قمر صناعي.','satellite')]},
+ {h:'B. Match each meaning with the correct word.',it:[
+  M('A person who puts out fires.',VB,1,'<b>firefighter</b> رجل/امرأة إطفاء.'),
+  M('A bird’s home.',VB,3,'<b>nest</b> عش الطائر.'),
+  M('Not alive anymore.',VB,0,'<b>extinct</b> منقرض، مثل الديناصورات.'),
+  M('A long trip.',VB,2,'<b>journey</b> رحلة طويلة.')]},
+ {h:'C. Complete using the word bank.',it:[
+  M('We buy medicine at a ….',WB,1,'الدواء من <b>pharmacy</b> الصيدلية.'),
+  M('I listen to music at a ….',WB,3,'الموسيقى في <b>concert</b> حفلة موسيقية.'),
+  M('A … can travel into space.',WB,0,'<b>rocket</b> صاروخ يطير إلى الفضاء.'),
+  M('I use a … to cut bread.',WB,2,'نقطع الخبز بـ <b>knife</b> سكين.')]}]},
+{id:'or',t:'VI. Orthography',ar:'الإملاء — اكتبي الحرف الناقص',parts:[
+ {h:'A. Look at the pictures and fill in the missing letter.',it:[
+  C('b_etle','e','<b>beetle</b> خنفساء — فيها ee.','beetle'),
+  C('sp_on','o','<b>spoon</b> ملعقة — فيها oo.','spoon'),
+  C('v_olin','i','<b>violin</b> كمان.','violin'),
+  C('ambu_ance','l','<b>ambulance</b> سيارة إسعاف.','ambulance2'),
+  C('ea_le','g','<b>eagle</b> نسر.','eagle'),
+  C('br_ad','e','<b>bread</b> خبز — فيها ea.','bread')]},
+ {h:'B. Complete the words with one missing letter.',it:[
+  C('A wild animal has soft f_r.','u','<b>fur</b> فرو.'),
+  C('A camel lives in the d_sert.','e','<b>desert</b> صحراء (dessert بحرفين s تعني حلى).'),
+  C('She likes j_zz music.','a','<b>jazz</b> موسيقى الجاز.'),
+  C('The satellite goes around a pl_net.','a','<b>planet</b> كوكب.')]}]}];
+const WORDS=['last Friday','restaurant','family','pizza','delicious','enjoyed'];
+const MODEL='Last Friday, I went to a new restaurant with my family. We ordered a big pizza with cheese and vegetables. It was hot and delicious. My little brother ate three slices! We talked and laughed together. I really enjoyed that day, and I want to go there again.';
+let TOTAL=0,ok=0,done=0;S.forEach(s=>(s.parts||[]).forEach(p=>TOTAL+=p.it.length));
+function say(t,r=.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;speechSynthesis.speak(u)}catch(e){}}
+function tally(good,card){done++;if(good)ok++;card.classList.add(good?'ok':'no');$('sOk').textContent=ok;$('sDone').textContent=done;$('bar').style.width=(done/TOTAL*100)+'%';if(done===TOTAL)endBox()}
+function ex(card,good,txt){const e=card.querySelector('.ex');e.className='ex on '+(good?'g':'r');e.innerHTML=(good?'✅ ':'❌ ')+txt}
+const pic=d=>d.img?`<div class="pic"><img src="img/${d.img}.png" alt=""></div>`:'';
+function card(d,n,key){
+ if(d.k==='m')return `<div class="q" data-k="${key}"><div class="qt"><span class="n">${n}.</span><span>${esc(d.q).replace('…','<span class="blank">……</span>')}</span>${d.img?'':`<button class="say" data-say="${esc(d.q.replace('…','blank'))}" aria-label="Listen">🔊</button>`}</div>${pic(d)}<div class="ops">${d.o.map((o,j)=>`<button class="op" data-j="${j}">${L[j]}- ${esc(o)}</button>`).join('')}</div><div class="ex"></div></div>`;
+ if(d.k==='w')return `<div class="q" data-k="${key}"><div class="qt"><span class="n">${n}.</span><span>${d.q?esc(d.q):'<span class="ar" style="text-align:start">اكتبي اسم الصورة</span>'}</span>${d.q?`<button class="say" data-say="${esc(d.q.replace(/_+/,'blank'))}" aria-label="Listen">🔊</button>`:''}</div>${pic(d)}<div class="dict"><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type here…" aria-label="Answer ${n}"><button class="chk">تحقّق</button></div><div class="ex"></div></div>`;
+ const [a,b]=d.w.split('_');
+ return `<div class="q" data-k="${key}"><div class="qt"><span class="n">${n}.</span><span class="lw">${esc(a)}<input class="li" maxlength="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing letter">${esc(b)}</span></div>${pic(d)}<div class="ex"></div></div>`}
+const sec=s=>`<section class="sec" id="${s.id}"><h2>${s.t}</h2><div class="ar h">${s.ar}</div>${s.lesson?`<div class="lesson">${s.lesson}</div>`:''}`;
+function render(){let h='';
+ S.forEach((s,si)=>{h+=sec(s);
+  if(s.write){h+=`<div class="q wr"><div class="box">${WORDS.map(w=>`<span class="chip" data-w="${w}">${w}</span>`).join('')}</div><h3 style="text-align:center;margin:6px 0">My Food Experience</h3><textarea id="essay" rows="7" placeholder="Last Friday, I …"></textarea><div class="cnt"><span id="wc">0 words</span><span id="wu">0 / 6 كلمات من الصندوق</span></div><div class="ar" style="font-size:14px;color:var(--mute)">التصحيح (7): ترتيب الأفكار 2 · المفردات والقواعد 2 · علامات الترقيم والحروف الكبيرة 1 · الإملاء 2<br>نصيحة: ابدئي بـ Last Friday واكتبي بالماضي (went, ate, was, enjoyed)، وكل جملة تبدأ بحرف كبير وتنتهي بنقطة.</div><button class="chk" id="mdl" style="margin-top:10px">اعرضي فقرة نموذجية</button><div class="ex" id="mdlx"></div></div></section>`;return}
+  s.parts.forEach((p,pi)=>{h+=`<h3 class="ph">${p.h}</h3>`;if(p.tip)h+=`<div class="ar h">${p.tip}</div>`;if(p.bank)h+=`<div class="box">${p.bank}</div>`;
+   if(p.passage)h+=`<div class="psg"><b>A New Music Club</b> <button class="say" data-say="Last month, Hala joined a new music club at school. She has played the violin for two years. Her friend Sara plays the drum. They practice together every Monday. Last week, they played at a school festival. Hala was nervous at first, but she really enjoyed the concert. She wants to learn a new instrument next year." aria-label="Listen">🔊</button><p>Last month, Hala joined a new music club at school. She has played the violin for two years. Her friend Sara plays the drum. They practice together every Monday. Last week, they played at a school festival. Hala was nervous at first, but she really enjoyed the concert. She wants to learn a new instrument next year.</p></div>`;
+   p.it.forEach((d,i)=>h+=card(d,i+1,si+'.'+pi+'.'+i))});h+='</section>'});
+ $('main').innerHTML=h+'<div id="endBox"></div>';wire()}
+const get=k=>{const [a,b,c]=k.split('.').map(Number);return S[a].parts[b].it[c]};
+const norm=v=>v.trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+function wire(){
+ document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+ document.querySelectorAll('.q[data-k]').forEach(cd=>{const d=get(cd.dataset.k);
+  if(d.k==='m'){const B=[...cd.querySelectorAll('.op')];B.forEach(b=>b.onclick=()=>{const good=+b.dataset.j===d.a;B.forEach(x=>{x.disabled=true;if(x!==b&&x!==B[d.a])x.classList.add('dim')});b.classList.add(good?'ok':'bad');B[d.a].classList.add('ok');
+   const bl=cd.querySelector('.blank');if(bl)bl.textContent=d.o[d.a];ex(cd,good,(good?'':'الصحيح: <b>'+L[d.a]+'- '+esc(d.o[d.a])+'</b> — ')+d.e);tally(good,cd);say(d.q.includes('…')?d.q.replace('…',d.o[d.a]):d.o[d.a])})}
+  else if(d.k==='w'){const inp=cd.querySelector('input'),btn=cd.querySelector('.chk');const go=()=>{if(inp.disabled||!inp.value.trim())return;inp.disabled=btn.disabled=true;const good=d.re.test(norm(inp.value));
+   ex(cd,good,(good?'':'كتبتِ: '+esc(inp.value)+'<br>الإجابة: <b>'+esc(d.m)+'</b><br>')+d.e);tally(good,cd);say(d.m)};btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+  else{const inp=cd.querySelector('.li');inp.oninput=()=>{const v=inp.value.trim().toLowerCase();if(!v)return;inp.disabled=true;const good=v===d.a;inp.value=d.a;inp.classList.add(good?'g':'r');
+   ex(cd,good,(good?'':'كتبتِ: '+esc(v)+' — الحرف الصحيح <b>'+d.a+'</b><br>')+d.e);tally(good,cd);say(d.w.replace('_',d.a))}}});
+ const ta=$('essay');ta.oninput=()=>{const v=ta.value,n=(v.match(/[A-Za-z']+/g)||[]).length;$('wc').textContent=n+' words'+(n>=30?' ✅':'');$('wc').style.color=n>=30?'var(--ok)':'';let u=0;
+  document.querySelectorAll('.chip').forEach(c=>{const on=v.toLowerCase().includes(c.dataset.w.toLowerCase());c.classList.toggle('on',on);if(on)u++});$('wu').textContent=u+' / 6 كلمات من الصندوق'};
+ $('mdl').onclick=()=>{const e=$('mdlx');e.className='ex on g';e.innerHTML='<div dir="ltr" style="text-align:left;font-family:Fredoka,sans-serif;font-size:16px">'+esc(MODEL).replace(/(Last Friday|restaurant|family|pizza|delicious|enjoyed)/g,'<b>$1</b>')+'</div><div class="ar" style="margin-top:6px">48 كلمة — استخدمت كل كلمات الصندوق، والأفعال بالماضي.</div>';say(MODEL)}}
+function endBox(){$('endBox').innerHTML=`<div class="end"><b>${ok} / ${TOTAL}</b><p class="ar" style="text-align:center">${ok/TOTAL>=.9?'ممتاز! أنتِ جاهزة للاختبار 🌟':ok/TOTAL>=.7?'جيد جدًا، راجعي الأسئلة الحمراء مرة ثانية':'راجعي الشرح تحت الأسئلة الحمراء ثم اضغطي «من جديد»'}</p><p class="ar" style="text-align:center;font-size:14px">التعبير (7 درجات) لا يُصحَّح تلقائيًا — اعرضيه على معلمتك</p></div>`}
+$('reset').onclick=()=>{ok=0;done=0;$('sOk').textContent=0;$('sDone').textContent=0;$('bar').style.width=0;render();scrollTo(0,0)};
+render();
+}
+</script>
+</body>
+</html>
