@@ -142,7 +142,7 @@ function tally(good,card){done++;if(good)ok++;card.classList.add(good?'ok':'no')
 function ex(card,good,txt){const e=card.querySelector('.ex');e.className='ex on '+(good?'g':'r');e.innerHTML=(good?'✅ ':'❌ ')+txt}
 const qtxt=q=>esc(q).replace('…','<span class="blank">……</span>').replace(/&lt;|&gt;/g,m=>m);
 function card(d,n,key){
- if(d.k==='m')return `<div class="q" data-k="${key}"><div class="qt"><span class="n">${ar(n)}.</span><span>${qtxt(d.q)}</span></div><div class="ops">${d.o.map((o,j)=>`<button class="op" data-j="${j}"><i>${L[j]}</i> <bdi>${esc(o)}</bdi></button>`).join('')}</div><div class="ex"></div></div>`;
+ if(d.k==='m')return `<div class="q" data-k="${key}"><div class="qt"><span class="n">${ar(n)}.</span><span>${qtxt(d.q)}</span></div><div class="ops">${d.o.map((o,j)=>`<button class="op" data-j="${j}"><i>(${L[j]})</i> <bdi>${esc(o)}</bdi></button>`).join('')}</div><div class="ex"></div></div>`;
  return `<div class="q" data-k="${key}"><div class="qt"><span class="n">${ar(n)}.</span><span>${esc(d.q)}</span></div><div class="dict"><input inputmode="text" autocomplete="off" placeholder="${esc(d.ph)}" aria-label="الإجابة ${n}"><button class="chk">تحقّق</button></div><div class="ex"></div></div>`}
 function render(){let h='';
  S.forEach((s,si)=>{h+=`<section class="sec"><h2>${s.t}</h2><div class="ar h">${s.sub}</div><div class="lesson">${s.lesson}</div><details class="sol"><summary>📘 أمثلة محلولة (${ar(s.ex.length)})</summary>${s.ex.map(e=>`<div class="se"><b>${e[0]}</b><p>${e[1]}</p><div class="ans"><b>الحل:</b> ${e[2]}</div></div>`).join('')}</details>`;
@@ -151,7 +151,7 @@ function render(){let h='';
 const get=k=>{const [a,b,c]=k.split('.').map(Number);return S[a].parts[b].it[c]};
 function wire(){document.querySelectorAll('.q[data-k]').forEach(cd=>{const d=get(cd.dataset.k);
  if(d.k==='m'){const B=[...cd.querySelectorAll('.op')];B.forEach(b=>b.onclick=()=>{const good=+b.dataset.j===d.a;B.forEach(x=>{x.disabled=true;if(x!==b&&x!==B[d.a])x.classList.add('dim')});b.classList.add(good?'ok':'bad');B[d.a].classList.add('ok');
-  const bl=cd.querySelector('.blank');if(bl)bl.textContent=d.o[d.a];ex(cd,good,(good?'':'الصحيح: <b>'+L[d.a]+') '+esc(d.o[d.a])+'</b> — ')+d.e);tally(good,cd)})}
+  const bl=cd.querySelector('.blank');if(bl)bl.textContent=d.o[d.a];ex(cd,good,(good?'':'الصحيح: <b>('+L[d.a]+') '+esc(d.o[d.a])+'</b> — ')+d.e);tally(good,cd)})}
  else{const inp=cd.querySelector('input'),btn=cd.querySelector('.chk');const go=()=>{if(inp.disabled||!inp.value.trim())return;inp.disabled=btn.disabled=true;const good=d.ck(inp.value);
   ex(cd,good,(good?'':'كتبتِ: '+esc(inp.value)+'<br>الإجابة: <b>'+esc(d.m)+'</b><br>')+d.e);tally(good,cd)};btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}})}
 function endBox(){$('endBox').innerHTML=`<div class="end"><b>${ar(ok)} / ${ar(TOTAL)}</b><p class="ar" style="text-align:center">${ok/TOTAL>=.9?'ممتاز! أنتِ جاهزة للاختبار 🌟':ok/TOTAL>=.7?'جيد جدًا، راجعي الأسئلة الحمراء مرة ثانية':'راجعي الشرح تحت الأسئلة الحمراء ثم اضغطي «من جديد»'}</p></div>`}
