@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رياضيات · القيمة المنزلية والجمع</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear, calm worksheet — answer, then learn why
+   IDEA: the review sheet itself, made alive: every question opens its explanation when answered
+   PICTURE: the sheet's own pictures in the match and write sections
+   COLOUR and TYPE: deep teal ink, coral for mistakes, green for correct on warm paper; Fredoka + Tajawal
+   LAYOUT: one column, sections stacked, sticky score bar */
+:root{color-scheme:light dark;--tl:#0b5d6b;--co:#e5484d;--ok:#14a36b;--gd:#ffb703;--bg:light-dark(#fbf6ec,#0b1a1d);--card:light-dark(#fff,#13272b);--ink:light-dark(#10303a,#e7f4f6);--mute:light-dark(#5f7a80,#9db7bc);--line:light-dark(#eadfcb,#24454b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Fredoka,Tajawal,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.ar{font-family:Tajawal,sans-serif;direction:rtl;text-align:right}
+.wrap{max-width:820px;margin:auto;padding:0 14px 60px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:820px;margin:auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top h1{flex:1;font-size:19px;color:var(--tl);margin:0;line-height:1.2}.top h1 small{display:block;font:500 13px Tajawal;color:var(--mute)}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:600;white-space:nowrap}.sc b{color:var(--ok)}
+.rs{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;font-size:14px}
+.bar{height:6px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.sec{margin-top:26px}
+.sec h2{font-size:22px;margin:0 0 4px;color:var(--tl)}
+.sec .ar.h{color:var(--mute);font-size:15px;margin-bottom:10px}
+.lesson{background:color-mix(in srgb,var(--gd) 15%,var(--card));border:1px solid color-mix(in srgb,var(--gd) 55%,transparent);border-radius:14px;padding:10px 14px;font:500 15px/1.9 Tajawal;direction:rtl;margin-bottom:12px}
+.lesson bdi{font-family:Fredoka;font-weight:600;color:var(--tl)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;border-inline-start:5px solid var(--line);transition:border-color .3s}
+.q.ok{border-inline-start-color:var(--ok)}.q.no{border-inline-start-color:var(--co)}
+.qt{display:flex;gap:8px;align-items:baseline;font-weight:500}
+.qt .n{flex:none;color:var(--mute);font-size:15px;min-width:26px}
+.say{flex:none;border:0;background:none;font-size:16px;padding:0 4px;opacity:.7}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 34px}
+.op{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:7px 16px;font-weight:500;min-height:42px;transition:border-color .2s}
+.op:hover:not(:disabled){border-color:var(--tl)}
+.op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.op.bad{border-color:var(--co);background:color-mix(in srgb,var(--co) 11%,var(--card));animation:no .4s}
+.op:disabled{cursor:default}.op.dim{opacity:.45}
+@keyframes no{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.ex{display:none;margin:10px 0 0 34px;padding:8px 12px;border-radius:12px;font:500 15.5px/1.8 Tajawal;direction:rtl;text-align:right}
+.ex.on{display:block;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.ex.g{background:color-mix(in srgb,var(--ok) 11%,var(--card))}.ex.r{background:color-mix(in srgb,var(--co) 9%,var(--card))}
+.ex b{font-family:Fredoka;direction:ltr;unicode-bidi:isolate}
+.blank{display:inline-block;min-width:70px;border-bottom:2px dashed var(--mute);text-align:center;color:var(--tl);font-weight:600}
+.bank{display:flex;flex-wrap:wrap;gap:6px;background:var(--card);border:1px dashed var(--tl);border-radius:14px;padding:10px;margin-bottom:12px;justify-content:center}
+.bank span{border:1px solid var(--line);border-radius:10px;padding:2px 12px;background:var(--bg)}
+.bank span.u{text-decoration:line-through;opacity:.45}
+.pics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;border-bottom:5px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.pq.ok{border-bottom-color:var(--ok)}.pq.no{border-bottom-color:var(--co)}
+.pq .im{background:#fff;border-radius:10px;aspect-ratio:1.25;display:grid;place-items:center;padding:4px}
+.pq img{max-width:100%;max-height:100%;object-fit:contain}
+.pq select,.pq input{width:100%;border:2px solid var(--line);border-radius:10px;padding:6px;background:var(--bg);font-size:16px;text-align:center}
+.pq .ex{margin:0;font-size:13.5px;padding:4px 6px}
+@media(max-width:600px){.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.ops,.ex{margin-inline-start:0}}
+.end{margin-top:30px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.end b{font-size:34px;color:var(--tl)}
+.pic{width:110px;height:70px;background:#fff;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;padding:4px;margin:8px 0 0 34px}.pic img{max-width:100%;max-height:100%;object-fit:contain}
+.dict{display:flex;gap:8px;align-items:center;margin:10px 0 0 34px;flex-wrap:wrap}.dict input{flex:1;min-width:140px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:18px}.dict .say{font-size:22px;opacity:1;background:var(--gd);border-radius:50%;width:46px;height:46px}.chk{border:0;background:var(--tl);color:#fff;border-radius:12px;padding:9px 16px;font-weight:600}
+@media(max-width:600px){.pic,.dict{margin-inline-start:0}}
+body{font-family:Tajawal,system-ui,sans-serif;direction:rtl}
+.ops,.dict,.ex,.pic{margin:10px 34px 0 0!important}@media(max-width:600px){.ops,.dict,.ex{margin-right:0!important}}
+.ex{text-align:right}.ex b{font-family:Tajawal;direction:rtl}.lesson bdi{font-family:Tajawal;direction:rtl;color:var(--tl);font-weight:700}
+.op{font-family:Tajawal;font-size:18px;min-width:70px}.op i{font-style:normal;color:var(--mute);font-size:14px}
+.ph{font-size:17px;margin:22px 0 8px;color:var(--tl)}.lesson ul{margin:0;padding-inline-start:18px}.lesson li{margin:4px 0}
+.dict input{font-family:Tajawal;direction:rtl}
+.sol{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:4px 14px}.sol summary{cursor:pointer;font-weight:700;color:var(--tl);padding:8px 0}
+.se{border-top:1px dashed var(--line);padding:10px 0}.se p{margin:4px 0;font-weight:600}.ans{background:var(--bg);border-radius:10px;padding:8px 10px}.ans b:first-child{color:var(--tl)}
+.vert{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.vert>div{display:flex;flex-direction:column;align-items:flex-end;background:var(--card);border-radius:12px;padding:10px 16px;border:1px solid var(--line);flex:1;min-width:140px}
+.vert span{font-size:24px;font-weight:700;color:var(--tl);direction:ltr}.vert .r{border-top:2px solid var(--ink);min-width:70px;text-align:right}.vert small{font-size:13px;color:var(--mute);align-self:stretch;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><h1>رياضيات · مراجعة<small>القيمة المنزلية والجمع · أجيبي على كل سؤال ليظهر الشرح تحته</small></h1><span class="sc"><b id="sOk">٠</b> / <span id="sDone">٠</span></span><button class="rs" id="reset">↺ من جديد</button></div><div class="bar"><i id="bar"></i></div></div>
+<main class="wrap" id="main"></main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const nums=v=>(v.replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٬,](?=\d{3})/g,'').match(/\d+/g)||[]).map(Number);
+const L='أبجد';
+const M=(q,o,a,e)=>({k:'m',q,o,a,e}),W=(q,ck,m,e,ph)=>({k:'w',q,ck,m,e,ph});
+const S=[
+{t:'الفصل ١: القيمة المنزلية',sub:'المقارنة والترتيب والتقريب',
+ lesson:`<ul>
+ <li><b>المقارنة:</b> نقارن عدد الخانات أولًا، وإذا تساوت نبدأ من أكبر منزلة يسارًا. مثل: <bdi>٤٠٠ &lt; ٧٠٠</bdi> · <bdi>٥٠٠ &gt; ٣٥٠</bdi> · <bdi>١٢ = ١٢</bdi></li>
+ <li><b>الترتيب:</b> تصاعديًا من الأصغر إلى الأكبر (٢١٠، ٣٢٠، ٤٥٠)، وتنازليًا من الأكبر إلى الأصغر (٤٥٠، ٣٢٠، ٢١٠).</li>
+ <li><b>التقريب:</b> نحدد المنزلة وننظر للرقم على يمينها: <b>٠–٤</b> تبقى المنزلة كما هي، <b>٥–٩</b> نزيدها واحدًا، ثم نحوّل ما على يمينها إلى أصفار.<br>٣٤٧ ← ٣٥٠ (أقرب عشرة) · ٣٤٧ ← ٣٠٠ (أقرب مئة) · ٣٤٧٢ ← ٣٠٠٠ (أقرب ألف)</li></ul>`,
+ ex:[['الأنماط العددية','أكمل: ٤٢ ، … ، ٣٠ ، ٢٤ ، ١٨','الفرق بين كل عدد والذي يليه ٦، إذن العدد الناقص <b>٣٦</b>.'],
+  ['المنزلة والقيمة والصيغة','ما منزلة الرقم ٧ وقيمته في ٤٧٣٢٨؟','يقع في منزلة الألوف، وقيمته ٧٠٠٠. الصيغة التحليلية: <b>٤٠٠٠٠ + ٧٠٠٠ + ٣٠٠ + ٢٠ + ٨</b>.'],
+  ['المقارنة والترتيب','أي العددين أكبر: ٣٨٩٢ أم ٣٩٢٨؟','الألوف متساوية، نقارن المئات: ٩ أكبر من ٨، إذن <b>٣٩٢٨ &gt; ٣٨٩٢</b>.'],
+  ['التقريب في مسألة','زار المكتبة ٢٧٤٦ شخصًا. كم زائرًا تقريبًا إلى أقرب ألف؟','رقم المئات ٧، فنزيد الألوف واحدًا ونحوّل الباقي أصفارًا: <b>٣٠٠٠</b> زائر تقريبًا.']],
+ parts:[{h:'تدريبات على الفصل — اختاري الإجابة الصحيحة',it:[
+  M('العدد الناقص في النمط: ٣٤ ، … ، ٢٤ ، ١٩ ، ١٤',['٢٥','٣٠','٢٩','٣١'],2,'النمط ينقص ٥ كل مرة: ٣٤ − ٥ = <b>٢٩</b>، ثم ٢٩ − ٥ = ٢٤ ✔'),
+  M('ما اسم منزلة الرقم ٦ في العدد ٣٦٤٨١؟',['الألوف','المئات','الآحاد','عشرات الألوف'],0,'من اليمين: آحاد ١، عشرات ٨، مئات ٤، <b>ألوف ٦</b>، عشرات ألوف ٣.'),
+  M('القيمة المنزلية للرقم ٩ في العدد ٩٢١٥٤ هي:',['٩٠٠٠','٩٠٠','٩٠','٩٠٠٠٠'],3,'الرقم ٩ في منزلة عشرات الألوف، فقيمته <b>٩٠٠٠٠</b>.'),
+  M('الصيغة القياسية للعدد ٥٠٠٠ + ٣٠٠ + ٢٠ + ٧ هي:',['٥٣٧٢','٥٣٢٧','٥٢٠٧','٥٣٢٠'],1,'ألوف ٥، مئات ٣، عشرات ٢، آحاد ٧ ← <b>٥٣٢٧</b>.'),
+  M('العدد «ثمانية آلاف ومئة وأربعة» هو:',['٨١٤٠','٨١٠٤','٨٠١٤','٨٠٤١'],1,'٨ ألوف، ١ مئات، <b>٠ عشرات</b>، ٤ آحاد ← <b>٨١٠٤</b>.'),
+  M('ما الإشارة المناسبة؟ ٤٨٦٢ … ٤٨٢٦',['أصغر من','يساوي','أكبر من','زائد'],2,'الألوف والمئات متساوية، نقارن العشرات: ٦ أكبر من ٢، إذن ٤٨٦٢ <b>أكبر من</b> ٤٨٢٦، ونكتب الإشارة وفتحتها نحو العدد الأكبر ٤٨٦٢.'),
+  M('أي الأعداد التالية هو الأصغر؟',['٥٩٩٩','٦٠٠١','٦٠١٠','٦١٠٠'],0,'كلها من ٤ خانات؛ نقارن الألوف: ٥ أصغر من ٦ ← <b>٥٩٩٩</b>.'),
+  M('تقريب العدد ٦٨٧ إلى أقرب عشرة هو:',['٦٠٠','٦٨٠','٧٠٠','٦٩٠'],3,'ننظر للآحاد: ٧ (من ٥ فأكثر) فنزيد العشرات: ٦٨٧ ← <b>٦٩٠</b>.')]},
+ {h:'تدريبات تطبيقية',it:[
+  M('تقريب ٧٤٩ إلى أقرب مئة هو:',['٧٠٠','٧٥٠','٨٠٠','٧٤٠'],0,'ننظر للعشرات: ٤ (أقل من ٥) فتبقى المئات ٧ ← <b>٧٠٠</b>. لا ننظر للرقم ٩!'),
+  M('عدد الحضور في مهرجان ٤٦٢٠ شخصًا. تقريب العدد إلى أقرب ألف هو:',['٤٠٠٠','٥٠٠٠','٤٦٠٠','٤٧٠٠'],1,'ننظر للمئات: ٦ (من ٥ فأكثر) فنزيد الألوف ← <b>٥٠٠٠</b>.')]},
+ {h:'أوجدي الإجابة',tip:'اكتبي الأعداد بالأرقام العربية أو الإنجليزية، ثم اضغطي «تحقّق».',it:[
+  W('اكتبي العدد ٢٥٣٨١ بالصيغة التحليلية.',v=>{const n=nums(v).sort((a,b)=>b-a).join();return n==='20000,5000,300,80,1'},'٢٠٠٠٠ + ٥٠٠٠ + ٣٠٠ + ٨٠ + ١','نكتب قيمة كل رقم حسب منزلته: عشرات ألوف ٢ = ٢٠٠٠٠، ألوف ٥ = ٥٠٠٠، مئات ٣ = ٣٠٠، عشرات ٨ = ٨٠، آحاد ١.','… + … + …'),
+  W('رتّبي الأعداد ٤٢٨، ٤٨٢، ٣٩٥، ٥٠١ ترتيبًا تنازليًا.',v=>nums(v).join()==='501,482,428,395','٥٠١ ، ٤٨٢ ، ٤٢٨ ، ٣٩٥','تنازليًا = من الأكبر للأصغر. أكبرها ٥٠١، ثم ٤٨٢ و٤٢٨ (نقارن العشرات: ٨ &gt; ٢)، وأصغرها ٣٩٥.','… ، … ، … ، …'),
+  W('أكملي: … ، … ، ٢٤ ، ٣٠ ، ٣٦ (اكتبي العددين الناقصين)',v=>{const n=nums(v);return n.includes(12)&&n.includes(18)},'١٢ ، ١٨','قاعدة النمط: <b>نضيف ٦</b> كل مرة (٢٤ ← ٣٠ ← ٣٦)، فنرجع للخلف بطرح ٦: ٢٤ − ٦ = ١٨، ١٨ − ٦ = ١٢.','… ، …'),
+  W('عدد الكتب في المكتبة ٣٥٧٦. قرّبيه إلى أقرب عشرة ثم أقرب مئة.',v=>{const n=nums(v);return n.includes(3580)&&n.includes(3600)},'أقرب عشرة ٣٥٨٠ ، أقرب مئة ٣٦٠٠','لأقرب عشرة ننظر للآحاد ٦ ← نزيد ← <b>٣٥٨٠</b>. لأقرب مئة ننظر للعشرات ٧ ← نزيد ← <b>٣٦٠٠</b>.','… ، …')]}]},
+{t:'الفصل ٢: الجمع',sub:'الخصائص والتقدير والجمع الرأسي',
+ lesson:`<ul>
+ <li><b>الإبدال:</b> تغيير ترتيب العددين لا يغير الناتج: <bdi>٣ + ٥ = ٥ + ٣</bdi></li>
+ <li><b>التجميع:</b> تغيير طريقة تجميع الأعداد لا يغير الناتج: <bdi>(٤ + ٣) + ٢ = ٤ + (٣ + ٢)</bdi></li>
+ <li><b>العنصر المحايد:</b> جمع الصفر لا يغير العدد: <bdi>٧ + ٠ = ٧</bdi></li>
+ <li><b>التقدير:</b> نقرّب العددين ثم نجمعهما: <bdi>٤٦ + ٣٢ ≈ ٥٠ + ٣٠ = ٨٠</bdi>. <b>الدقيق</b> هو الناتج الحقيقي، و<b>التقديري</b> تقريبي.</li>
+ <li><b>الجمع الرأسي:</b> نبدأ بالآحاد ثم العشرات ثم المئات، وإذا بلغ مجموع أي منزلة ١٠ أو أكثر <b>نعيد التجميع</b> إلى المنزلة التي تليها.</li>
+ <li><b>الخطوات الأربع:</b> أفهم ← أخطط ← أحل ← أتحقق.</li></ul>
+ <div class="vert"><div><span>٢٧</span><span>+ ٣٥</span><span class="r">٦٢</span><small>الآحاد: ٧ + ٥ = ١٢ نكتب ٢ ونضيف ١ للعشرات</small></div><div><span>٢٤٨</span><span>+ ١٧٦</span><span class="r">٤٢٤</span><small>الآحاد ١٤، العشرات ١٢ بعد إضافة العشرة، ثم المئات ٤</small></div></div>`,
+ ex:[['تقدير ناتج الجمع','قدّر ١٤٨ + ٢٦٢ إلى أقرب مئة.','نقرّب ١٤٨ إلى ١٠٠، و٢٦٢ إلى ٣٠٠، ثم نجمع: <b>١٠٠ + ٣٠٠ = ٤٠٠</b>.'],
+  ['جمع عددين من رقمين','أوجد ٤٨ + ٢٧.','الآحاد: ٨ + ٧ = ١٥؛ نكتب ٥ ونضيف ١ إلى العشرات. العشرات: ٤ + ٢ + ١ = ٧. الناتج <b>٧٥</b>.'],
+  ['جمع عددين من ثلاثة أرقام','أوجد مجموع ٣٥٦ و٢٧٨.','الآحاد ٦ + ٨ = ١٤. العشرات ٥ + ٧ + ١ = ١٣. المئات ٣ + ٢ + ١ = ٦. الناتج <b>٦٣٤</b>.'],
+  ['مسألة من الحياة','قرأت سارة ١٢٥ صفحة، ثم قرأت ١٧٦ صفحة أخرى. كم صفحة قرأت؟','نستخدم الجمع لأن المطلوب المجموع: <b>١٢٥ + ١٧٦ = ٣٠١</b> صفحة.']],
+ parts:[{h:'تدريبات على الفصل — اختاري الإجابة الصحيحة',it:[
+  M('ما العنصر المحايد في الجمع؟',['صفر','١','١٠','٢'],0,'<b>الصفر</b>: أي عدد + ٠ = العدد نفسه، مثل ٧ + ٠ = ٧.'),
+  M('ما الخاصية في ٨ + ٦ = ٦ + ٨؟',['التجميع','العنصر المحايد','الطرح','الإبدال'],3,'غيّرنا <b>ترتيب</b> العددين فقط والناتج واحد (١٤) ← خاصية <b>الإبدال</b>.'),
+  M('العدد الناقص: (… + ٥) + ٢ = ٣ + (٥ + ٢)',['٢','٣','٥','١٠'],1,'خاصية التجميع: نفس الأعداد مع تغيير الأقواس فقط، فالناقص هو <b>٣</b>. (٣ + ٥) + ٢ = ٣ + (٥ + ٢) = ١٠'),
+  M('تقدير ٢٨ + ٤٦ إلى أقرب عشرة:',['٦٠','٧٠','٨٠','٧٤'],2,'٢٨ ← ٣٠ و ٤٦ ← ٥٠، ثم ٣٠ + ٥٠ = <b>٨٠</b>. (٧٤ هو الناتج الدقيق وليس التقدير)'),
+  M('ناتج ٤٨ + ٣٧ هو:',['٨٥','٧٥','٨٤','٩٥'],0,'الآحاد ٨ + ٧ = ١٥ نكتب ٥ ونضيف ١. العشرات ٤ + ٣ + ١ = ٨ ← <b>٨٥</b>. (٧٥ خطأ من ينسى إعادة التجميع)'),
+  M('ناتج ٣٦٧ + ٢٤٥ هو:',['٥١٢','٦١٢','٦٠٢','٧١٢'],1,'الآحاد ٧ + ٥ = ١٢ (نكتب ٢، ونضيف ١). العشرات ٦ + ٤ + ١ = ١١ (نكتب ١، ونضيف ١). المئات ٣ + ٢ + ١ = ٦ ← <b>٦١٢</b>.'),
+  M('عند جمع ٥٨ و٢٧، مجموع الآحاد قبل إعادة التجميع هو:',['٥','١','٨','١٥'],3,'الآحاد ٨ و ٧، مجموعهما <b>١٥</b>، وبعدها نكتب ٥ ونعيد تجميع ١ للعشرات.'),
+  M('سجل فريق ١٧٥ نقطة ثم ٢٠٦ نقاط. مجموع النقاط:',['٣٧١','٣٨٠','٤٨١','٣٨١'],3,'الآحاد ٥ + ٦ = ١١ (نكتب ١ ونضيف ١). العشرات ٧ + ٠ + ١ = ٨. المئات ١ + ٢ = ٣ ← <b>٣٨١</b>.')]}]}];
+let TOTAL=0,ok=0,done=0;S.forEach(s=>s.parts.forEach(p=>TOTAL+=p.it.length));
+function tone(g){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),v=c.createGain();o.frequency.value=g?660:220;v.gain.value=.08;o.connect(v);v.connect(c.destination);o.start();o.stop(c.currentTime+.15)}catch(e){}}
+function tally(good,card){done++;if(good)ok++;card.classList.add(good?'ok':'no');$('sOk').textContent=ar(ok);$('sDone').textContent=ar(done);$('bar').style.width=(done/TOTAL*100)+'%';tone(good);if(done===TOTAL)endBox()}
+function ex(card,good,txt){const e=card.querySelector('.ex');e.className='ex on '+(good?'g':'r');e.innerHTML=(good?'✅ ':'❌ ')+txt}
+const qtxt=q=>esc(q).replace('…','<span class="blank">……</span>').replace(/&lt;|&gt;/g,m=>m);
+function card(d,n,key){
+ if(d.k==='m')return `<div class="q" data-k="${key}"><div class="qt"><span class="n">${ar(n)}.</span><span>${qtxt(d.q)}</span></div><div class="ops">${d.o.map((o,j)=>`<button class="op" data-j="${j}"><i>${L[j]}</i> <bdi>${esc(o)}</bdi></button>`).join('')}</div><div class="ex"></div></div>`;
+ return `<div class="q" data-k="${key}"><div class="qt"><span class="n">${ar(n)}.</span><span>${esc(d.q)}</span></div><div class="dict"><input inputmode="text" autocomplete="off" placeholder="${esc(d.ph)}" aria-label="الإجابة ${n}"><button class="chk">تحقّق</button></div><div class="ex"></div></div>`}
+function render(){let h='';
+ S.forEach((s,si)=>{h+=`<section class="sec"><h2>${s.t}</h2><div class="ar h">${s.sub}</div><div class="lesson">${s.lesson}</div><details class="sol"><summary>📘 أمثلة محلولة (${ar(s.ex.length)})</summary>${s.ex.map(e=>`<div class="se"><b>${e[0]}</b><p>${e[1]}</p><div class="ans"><b>الحل:</b> ${e[2]}</div></div>`).join('')}</details>`;
+  s.parts.forEach((p,pi)=>{h+=`<h3 class="ph">${p.h}</h3>`;if(p.tip)h+=`<div class="ar h">${p.tip}</div>`;p.it.forEach((d,i)=>h+=card(d,pi===0?i+1:(s.parts.slice(0,pi).reduce((a,x)=>a+x.it.length,0)+i+1),si+'.'+pi+'.'+i))});h+='</section>'});
+ $('main').innerHTML=h+'<div id="endBox"></div>';wire()}
+const get=k=>{const [a,b,c]=k.split('.').map(Number);return S[a].parts[b].it[c]};
+function wire(){document.querySelectorAll('.q[data-k]').forEach(cd=>{const d=get(cd.dataset.k);
+ if(d.k==='m'){const B=[...cd.querySelectorAll('.op')];B.forEach(b=>b.onclick=()=>{const good=+b.dataset.j===d.a;B.forEach(x=>{x.disabled=true;if(x!==b&&x!==B[d.a])x.classList.add('dim')});b.classList.add(good?'ok':'bad');B[d.a].classList.add('ok');
+  const bl=cd.querySelector('.blank');if(bl)bl.textContent=d.o[d.a];ex(cd,good,(good?'':'الصحيح: <b>'+L[d.a]+') '+esc(d.o[d.a])+'</b> — ')+d.e);tally(good,cd)})}
+ else{const inp=cd.querySelector('input'),btn=cd.querySelector('.chk');const go=()=>{if(inp.disabled||!inp.value.trim())return;inp.disabled=btn.disabled=true;const good=d.ck(inp.value);
+  ex(cd,good,(good?'':'كتبتِ: '+esc(inp.value)+'<br>الإجابة: <b>'+esc(d.m)+'</b><br>')+d.e);tally(good,cd)};btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}})}
+function endBox(){$('endBox').innerHTML=`<div class="end"><b>${ar(ok)} / ${ar(TOTAL)}</b><p class="ar" style="text-align:center">${ok/TOTAL>=.9?'ممتاز! أنتِ جاهزة للاختبار 🌟':ok/TOTAL>=.7?'جيد جدًا، راجعي الأسئلة الحمراء مرة ثانية':'راجعي الشرح تحت الأسئلة الحمراء ثم اضغطي «من جديد»'}</p></div>`}
+$('reset').onclick=()=>{ok=0;done=0;$('sOk').textContent='٠';$('sDone').textContent='٠';$('bar').style.width=0;render();scrollTo(0,0)};
+render();
+}
+</script>
+</body>
+</html>
